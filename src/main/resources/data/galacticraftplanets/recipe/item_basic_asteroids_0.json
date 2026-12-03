@@ -1,0 +1,17 @@
+{
+  "result": {
+    "count": 9,
+    "id": "galacticraftplanets:item_basic_asteroids"
+  },
+  "pattern": [
+    "X"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:asteroids_block",
+      "variant": 7
+    }
+  }
+}

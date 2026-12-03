@@ -1,0 +1,17 @@
+{
+  "result": {
+    "id": "galacticraftcore:steel_chestplate"
+  },
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "result": {
+    "count": 9,
+    "id": "galacticraftcore:landing_pad",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "pattern": [
+    "YYY",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "blockIron"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

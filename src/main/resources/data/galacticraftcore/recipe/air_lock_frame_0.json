@@ -1,0 +1,23 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftcore:air_lock_frame"
+  },
+  "pattern": [
+    "XXX",
+    "YZY",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedAluminum"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Z": "galacticraftcore:oxygen_concentrator"
+  }
+}

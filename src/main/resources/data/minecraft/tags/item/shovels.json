@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_shovel",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_spade",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_shovel",
+      "required": false
+    }
+  ]
+}

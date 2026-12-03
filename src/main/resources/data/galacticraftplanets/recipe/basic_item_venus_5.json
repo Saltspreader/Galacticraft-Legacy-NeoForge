@@ -1,0 +1,29 @@
+{
+  "result": {
+    "count": 3,
+    "id": "galacticraftplanets:basic_item_venus",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 5
+      }
+    }
+  },
+  "pattern": [
+    "XXX",
+    "YYY",
+    "ZZZ"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferSolarThin"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 0
+    }
+  }
+}

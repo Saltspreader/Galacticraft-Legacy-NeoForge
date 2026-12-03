@@ -1,0 +1,24 @@
+{
+  "result": {
+    "id": "galacticraftplanets:telepad_short"
+  },
+  "pattern": [
+    "XWX",
+    "ZYZ",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 8
+    },
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "titanium_plate"
+    },
+    "Y": "minecraft:redstone",
+    "Z": "minecraft:ender_pearl"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:4}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/methane_synthesizer"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:8}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftplanets:item/electrolyzer"
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "galacticraftplanets:item/gas_liquefier"
+      }
+    }
+  }
+}

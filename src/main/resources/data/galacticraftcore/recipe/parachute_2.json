@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftcore:parachute",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 2
+      }
+    }
+  },
+  "ingredients": [
+    "minecraft:light_blue_dye",
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:parachute",
+      "variant": 0
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

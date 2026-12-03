@@ -1,0 +1,27 @@
+{
+  "result": {
+    "id": "galacticraftcore:refinery"
+  },
+  "pattern": [
+    " Z ",
+    "WZW",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "stone"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": "minecraft:furnace",
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 1
+    }
+  }
+}

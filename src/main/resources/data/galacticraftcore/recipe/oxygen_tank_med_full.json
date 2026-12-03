@@ -1,0 +1,28 @@
+{
+  "result": {
+    "id": "galacticraftcore:oxygen_tank_med_full",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1800
+      }
+    }
+  },
+  "pattern": [
+    "ZZ",
+    "XX",
+    "YY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    },
+    "Z": "minecraft:orange_wool"
+  }
+}

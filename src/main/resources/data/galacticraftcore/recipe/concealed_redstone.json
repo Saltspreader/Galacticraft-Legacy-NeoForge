@@ -1,0 +1,23 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftcore:concealed_redstone"
+  },
+  "pattern": [
+    " X ",
+    "XYX",
+    " X "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_block_core",
+      "variant": 4
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dustRedstone"
+    }
+  }
+}

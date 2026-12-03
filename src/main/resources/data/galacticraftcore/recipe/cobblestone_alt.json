@@ -1,0 +1,19 @@
+{
+  "result": {
+    "count": 2,
+    "id": "minecraft:cobblestone"
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:asteroids_block",
+      "variant": 0
+    },
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:asteroids_block",
+      "variant": 2
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

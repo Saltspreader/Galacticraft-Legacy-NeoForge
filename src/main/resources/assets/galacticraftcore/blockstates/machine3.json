@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "galacticraftcore:block/painter_model"
+    },
+    "facing=east": {
+      "y": 90,
+      "model": "galacticraftcore:block/painter_model"
+    },
+    "facing=west": {
+      "y": 270,
+      "model": "galacticraftcore:block/painter_model"
+    },
+    "facing=south": {
+      "y": 180,
+      "model": "galacticraftcore:block/painter_model"
+    }
+  }
+}

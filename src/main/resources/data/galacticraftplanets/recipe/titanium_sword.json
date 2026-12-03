@@ -1,0 +1,18 @@
+{
+  "result": {
+    "id": "galacticraftplanets:titanium_sword"
+  },
+  "pattern": [
+    " Y ",
+    " Y ",
+    " X "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:iron_ingot",
+    "Y": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "titanium_plate"
+    }
+  }
+}

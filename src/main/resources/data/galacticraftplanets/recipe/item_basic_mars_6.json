@@ -1,0 +1,32 @@
+{
+  "result": {
+    "id": "galacticraftplanets:item_basic_mars",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 6
+      }
+    }
+  },
+  "pattern": [
+    "MXM",
+    "SWS",
+    "MXM"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "slimeball"
+    },
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_item",
+      "variant": 14
+    },
+    "X": "galacticraftcore:air_fan",
+    "M": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "meteoric_iron_ingot"
+    }
+  }
+}

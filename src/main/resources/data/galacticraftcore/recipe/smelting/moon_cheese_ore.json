@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": {
+    "type": "forge:nbt",
+    "items": "galacticraftcore:basic_block_moon",
+    "nbt": "{GalacticraftVariant:2}",
+    "strict": false
+  },
+  "result": {
+    "id": "galacticraftcore:cheese_curd"
+  }
+}

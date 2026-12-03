@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "connection=x": {
+      "model": "galacticraftcore:block/air_lock_seal_model"
+    },
+    "connection=z": {
+      "model": "galacticraftcore:block/air_lock_seal_model",
+      "y": 90
+    },
+    "connection=flat": {
+      "model": "galacticraftcore:block/air_lock_seal_flat_model"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "galacticraftcore:steel"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "galacticraftcore:steel"
+      }
+    ]
+  }
+}

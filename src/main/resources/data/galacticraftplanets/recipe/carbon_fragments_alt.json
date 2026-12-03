@@ -1,0 +1,13 @@
+{
+  "result": {
+    "count": 32,
+    "id": "galacticraftplanets:carbon_fragments"
+  },
+  "ingredients": [
+    "minecraft:coal",
+    "minecraft:coal",
+    "minecraft:coal",
+    "minecraft:coal"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

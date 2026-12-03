@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftplanets:heavy_nose_cone"
+  },
+  "pattern": [
+    " Y ",
+    " X ",
+    "X X"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 5
+    },
+    "Y": "minecraft:redstone_torch"
+  }
+}

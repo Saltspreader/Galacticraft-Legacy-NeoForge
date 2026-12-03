@@ -1,0 +1,28 @@
+{
+  "result": {
+    "id": "galacticraftcore:oxygen_tank_heavy_full",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 2700
+      }
+    }
+  },
+  "pattern": [
+    "ZZZ",
+    "XXX",
+    "YYY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Z": "minecraft:red_wool"
+  }
+}

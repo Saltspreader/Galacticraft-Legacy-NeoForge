@@ -1,0 +1,28 @@
+{
+  "result": {
+    "id": "galacticraftplanets:item_basic_asteroids",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 2
+      }
+    }
+  },
+  "pattern": [
+    " Y ",
+    "XYX",
+    "X X"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 5
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_mars",
+      "variant": 3
+    }
+  }
+}

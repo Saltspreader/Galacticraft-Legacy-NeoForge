@@ -1,0 +1,19 @@
+{
+  "result": {
+    "count": 5,
+    "id": "galacticraftcore:space_glass_vanilla"
+  },
+  "pattern": [
+    "YXY",
+    "XXX",
+    "YXY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "ingotTin"
+    }
+  }
+}

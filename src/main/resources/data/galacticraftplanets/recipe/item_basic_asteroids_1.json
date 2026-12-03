@@ -1,0 +1,31 @@
+{
+  "result": {
+    "id": "galacticraftplanets:item_basic_asteroids",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "pattern": [
+    " YV",
+    "XWX",
+    "XZX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "V": "minecraft:stone_button",
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 32767
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 5
+    },
+    "Y": "minecraft:flint_and_steel",
+    "Z": "galacticraftcore:air_vent"
+  }
+}

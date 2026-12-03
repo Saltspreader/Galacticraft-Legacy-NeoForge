@@ -1,0 +1,27 @@
+{
+  "result": {
+    "id": "galacticraftcore:buggymat",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 2
+      }
+    }
+  },
+  "pattern": [
+    "XXX",
+    "YZY",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedIron"
+    },
+    "Z": "minecraft:chest"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "result": {
+    "id": "galacticraftcore:flag"
+  },
+  "pattern": [
+    "XYY",
+    "XYY",
+    "X  "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "galacticraftcore:steel_pole",
+    "Y": "galacticraftcore:canvas"
+  }
+}

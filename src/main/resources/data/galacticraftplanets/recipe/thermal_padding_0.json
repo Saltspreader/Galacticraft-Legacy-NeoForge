@@ -1,0 +1,17 @@
+{
+  "result": {
+    "id": "galacticraftplanets:thermal_padding"
+  },
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 7
+    }
+  }
+}

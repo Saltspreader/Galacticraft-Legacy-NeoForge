@@ -1,0 +1,14 @@
+{
+  "result": {
+    "id": "galacticraftcore:fluid_tank"
+  },
+  "pattern": [
+    " X ",
+    "X X",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass_pane"
+  }
+}

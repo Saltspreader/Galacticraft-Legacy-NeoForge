@@ -1,0 +1,18 @@
+{
+  "result": {
+    "id": "minecraft:furnace"
+  },
+  "pattern": [
+    "XXX",
+    "X X",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_block_moon",
+      "variant": 4
+    }
+  }
+}

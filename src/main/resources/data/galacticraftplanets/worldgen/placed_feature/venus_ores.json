@@ -1,0 +1,8 @@
+{
+  "feature": "galacticraftplanets:venus_ores",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

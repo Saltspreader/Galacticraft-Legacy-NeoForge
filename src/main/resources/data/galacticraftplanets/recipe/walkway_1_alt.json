@@ -1,0 +1,23 @@
+{
+  "result": {
+    "id": "galacticraftplanets:walkway",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:walkway",
+      "variant": 0
+    },
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 1
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

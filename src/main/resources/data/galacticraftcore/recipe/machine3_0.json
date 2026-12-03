@@ -1,0 +1,49 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine3"
+  },
+  "pattern": [
+    "ABC",
+    "DEF",
+    "GHI"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeRed"
+    },
+    "B": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeMagenta"
+    },
+    "C": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeBlue"
+    },
+    "D": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeOrange"
+    },
+    "E": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "F": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeCyan"
+    },
+    "G": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeYellow"
+    },
+    "H": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeLime"
+    },
+    "I": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dyeGreen"
+    }
+  }
+}

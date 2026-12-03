@@ -1,0 +1,29 @@
+{
+  "result": {
+    "id": "galacticraftcore:collector"
+  },
+  "pattern": [
+    "WWW",
+    "YXZ",
+    "UVU"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "U": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedAluminum"
+    },
+    "V": "galacticraftcore:oxygen_concentrator",
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    },
+    "Y": "galacticraftcore:air_fan",
+    "Z": "galacticraftcore:air_vent"
+  }
+}

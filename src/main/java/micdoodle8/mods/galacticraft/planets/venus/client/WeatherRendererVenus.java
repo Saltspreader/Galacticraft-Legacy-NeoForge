@@ -1,0 +1,205 @@
+/*
+ * Copyright (c) 2023 Team Galacticraft
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.planets.venus.client;
+
+import com.mojang.blaze3d.framegraph.FramePass;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.resource.ResourceHandle;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.Random;
+import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.util.BlockUtil;
+import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.LevelTargetBundle;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.FramePassManager;
+import net.minecraftforge.client.event.AddFramePassEvent;
+import org.joml.Matrix4f;
+
+public final class WeatherRendererVenus implements FramePassManager.PassDefinition
+{
+    private static final Identifier PASS = Identifier.fromNamespaceAndPath(Constants.MOD_ID_PLANETS, "venus_rain");
+    private static final Identifier RAIN = PASS.withPath("textures/misc/rain_venus.png");
+    private ResourceHandle<RenderTarget> target;
+    private List<RainColumn> columns = List.of();
+
+    public static void register()
+    {
+        AddFramePassEvent.BUS.addListener(new java.util.function.Consumer<AddFramePassEvent>() {
+            private boolean installed;
+
+            @Override
+            public void accept(AddFramePassEvent event)
+            {
+                if (!this.installed)
+                {
+                    event.addPass(PASS, new WeatherRendererVenus());
+                    this.installed = true;
+                }
+            }
+        });
+    }
+
+    @Override
+    public void extracts(LevelTargetBundle bundle, FramePass pass, LevelRenderState state)
+    {
+        this.target = null;
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null || !level.dimension().equals(GCPlanetDimensions.VENUS)
+            || state.cameraRenderState.fogType == FogType.LAVA
+            || state.cameraRenderState.fogType == FogType.POWDER_SNOW)
+        {
+            return;
+        }
+
+        float strength = level.getRainLevel(state.worldPartialTicks);
+        if (strength <= 0F)
+        {
+            return;
+        }
+        this.columns = collectColumns(level, state.cameraRenderState.pos, state.gameTime + (double) state.worldPartialTicks, strength);
+        if (!this.columns.isEmpty())
+        {
+            this.target = bundle.main = pass.readsAndWrites(bundle.main);
+        }
+    }
+
+    static int rainFloor(int surfaceY, float strength)
+    {
+        return surfaceY + 4 - (int) (4.8F * strength);
+    }
+
+    static float columnAlpha(double distance, int radius, float strength)
+    {
+        double fraction = distance / radius;
+        return Mth.clamp((float) ((1D - fraction * fraction * 0.5D) * strength / 0.6D), 0F, 1F);
+    }
+
+    private static List<RainColumn> collectColumns(ClientLevel level, Vec3 camera, double time, float strength)
+    {
+        int radius = Minecraft.getInstance().options.getEffectiveRenderDistance() >= 8 ? 8 : 4;
+        int baseX = Mth.floor(camera.x);
+        int baseY = Mth.floor(camera.y);
+        int baseZ = Mth.floor(camera.z);
+        List<RainColumn> result = new ArrayList<>();
+        Random random = new Random();
+        var pos = new BlockPos.MutableBlockPos();
+
+        for (int z = baseZ - radius; z <= baseZ + radius; z++)
+        {
+            for (int x = baseX - radius; x <= baseX + radius; x++)
+            {
+                if (!level.hasChunk(x >> 4, z >> 4))
+                {
+                    continue;
+                }
+                int floor = rainFloor(level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), strength);
+                int bottom = Math.max(baseY - radius, floor);
+                int top = baseY + radius;
+                double dx = x + 0.5D - camera.x;
+                double dz = z + 0.5D - camera.z;
+                double distance = Math.hypot(dx, dz);
+                float alpha = columnAlpha(distance, radius, strength);
+                if (bottom >= top || alpha == 0F)
+                {
+                    continue;
+                }
+
+                long salt = (long) x * x * 3121 + (long) x * 45238971 ^ (long) z * z * 418711 + (long) z * 13761;
+                random.setSeed(salt);
+                double scroll = -(((long) time + salt & 31) + time % 1D) / 80D * (3D + random.nextDouble());
+                double offset = random.nextDouble() / 1.8D;
+                float sideX = distance < 0.001D ? 0.5F : (float) (-dz * 0.5D / distance);
+                float sideZ = distance < 0.001D ? 0F : (float) (dx * 0.5D / distance);
+                int light = BlockUtil.packedLight(level, pos.set(x, Math.max(floor, baseY), z));
+                result.add(new RainColumn((float) dx, (float) dz, sideX, sideZ,
+                    (float) (bottom - camera.y - offset), (float) (top - camera.y - offset),
+                    (float) (bottom * 0.25D + scroll), (float) (top * 0.25D + scroll), alpha, light));
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public void executes(LevelRenderState state)
+    {
+        if (this.target == null)
+        {
+            return;
+        }
+
+        var pipeline = RenderSystem.getCompiledPipelineNullable(RenderPipelines.WEATHER);
+        if (pipeline == null)
+        {
+            return;
+        }
+
+        Minecraft minecraft = Minecraft.getInstance();
+        var texture = minecraft.getTextureManager().getTexture(RAIN);
+        var indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
+        var transform = RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f(state.cameraRenderState.viewRotationMatrix));
+        var output = this.target.get();
+        int indexCount = this.columns.size() * 6;
+        int byteCount = this.columns.size() * 4 * DefaultVertexFormat.PARTICLE.getVertexSize();
+        try (var storage = ByteBufferBuilder.exactlySized(byteCount))
+        {
+            var meshBuilder = new BufferBuilder(storage, PrimitiveTopology.QUADS, DefaultVertexFormat.PARTICLE);
+            for (RainColumn column : this.columns)
+            {
+                column.addVertices(meshBuilder);
+            }
+
+            try (var mesh = meshBuilder.buildOrThrow();
+                 var buffer = RenderSystem.getDevice().createBuffer(() -> "Venus rain columns", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
+                 var render = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Venus rain",
+                     output.getColorTextureView(), Optional.empty(), output.getDepthTextureView(), OptionalDouble.empty()))
+            {
+                render.setPipeline(pipeline);
+                RenderSystem.bindDefaultUniforms(render);
+                render.setUniform("DynamicTransforms", transform);
+                render.setUniform("Sampler0", texture.getTextureView(), RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
+                render.setUniform("Sampler2", minecraft.gameRenderer.lightmap(),
+                    RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
+                render.setVertexBuffer(0, buffer.slice());
+                render.setIndexBuffer(indices.getBuffer(indexCount), indices.type());
+                render.drawIndexed(indexCount, 1, 0, 0, 0);
+            }
+        }
+    }
+
+    private record RainColumn(float x, float z, float sideX, float sideZ, float bottom, float top, float vTop,
+                              float vBottom, float alpha, int light)
+    {
+        void addVertices(BufferBuilder builder)
+        {
+            builder.addVertex(x - sideX, top, z - sideZ).setUv(0F, vTop).setColor(1F, 1F, 1F, alpha).setLight(light);
+            builder.addVertex(x + sideX, top, z + sideZ).setUv(1F, vTop).setColor(1F, 1F, 1F, alpha).setLight(light);
+            builder.addVertex(x + sideX, bottom, z + sideZ).setUv(1F, vBottom).setColor(1F, 1F, 1F, alpha).setLight(light);
+            builder.addVertex(x - sideX, bottom, z - sideZ).setUv(0F, vBottom).setColor(1F, 1F, 1F, alpha).setLight(light);
+        }
+    }
+}

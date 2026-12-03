@@ -1,0 +1,31 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine_tiered",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 4
+      }
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XZX",
+    "WYW"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedAluminum"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferBasic"
+    },
+    "Z": "minecraft:furnace"
+  }
+}

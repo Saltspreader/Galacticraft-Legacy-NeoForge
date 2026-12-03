@@ -1,0 +1,31 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine2",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 4
+      }
+    }
+  },
+  "pattern": [
+    "WXW",
+    "UYU",
+    "VZV"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "U": "minecraft:stone_button",
+    "V": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 0
+    },
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "ingotAluminum"
+    },
+    "X": "minecraft:lever",
+    "Y": "minecraft:furnace",
+    "Z": "minecraft:redstone_torch"
+  }
+}

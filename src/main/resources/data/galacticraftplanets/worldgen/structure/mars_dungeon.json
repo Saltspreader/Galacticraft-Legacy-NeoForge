@@ -1,0 +1,6 @@
+{
+  "type": "galacticraftplanets:mars_dungeon",
+  "biomes": ["galacticraftplanets:mars"],
+  "spawn_overrides": {},
+  "step": "underground_structures"
+}

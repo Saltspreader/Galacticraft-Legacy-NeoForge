@@ -1,0 +1,6 @@
+{
+  "parent": "galacticraftcore:block/machine_tiered/storage_face",
+  "textures": {
+    "fill": "galacticraftcore:blocks/energy_storage_module_9"
+  }
+}

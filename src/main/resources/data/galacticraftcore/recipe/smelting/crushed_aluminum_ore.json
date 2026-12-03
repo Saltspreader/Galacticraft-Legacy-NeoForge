@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": {
+    "type": "forge:nbt",
+    "items": "galacticraftcore:ic2compat",
+    "nbt": "{GalacticraftVariant:2}",
+    "strict": false
+  },
+  "result": {
+    "id": "galacticraftcore:basic_item",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 5
+      }
+    }
+  },
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "ic2"
+  }
+}

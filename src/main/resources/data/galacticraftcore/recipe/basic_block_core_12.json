@@ -1,0 +1,22 @@
+{
+  "result": {
+    "id": "galacticraftcore:basic_block_core",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 12
+      }
+    }
+  },
+  "pattern": [
+    "YYY",
+    "YYY",
+    "YYY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "Y": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "meteoric_iron_ingot"
+    }
+  }
+}

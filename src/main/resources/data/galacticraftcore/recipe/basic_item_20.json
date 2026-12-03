@@ -1,0 +1,35 @@
+{
+  "result": {
+    "id": "galacticraftcore:basic_item",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 20
+      }
+    }
+  },
+  "pattern": [
+    "WVW",
+    "YXY",
+    "YZY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "V": "galacticraftcore:air_vent",
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dustRedstone"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedBronze"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferBasic"
+    }
+  }
+}

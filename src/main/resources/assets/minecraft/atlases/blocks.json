@@ -1,0 +1,121 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "source": "blocks",
+      "prefix": "blocks/"
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "galacticraftcore",
+        "path": "blocks/oxygentile_[56]"
+      }
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:items/emergency_kit",
+      "sprite": "galacticraftcore:blocks/emergency_box_kit"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/treasure"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftplanets:model/treasure"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftplanets:model/treasure_venus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/darkblue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/darkgray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/darkgreen"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/plain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/teal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/parachute/yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/rocket_t1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/buggy_main"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/buggy_storage"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/buggy_wheels"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/flag0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "galacticraftcore:model/frequency_module"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "galacticraftcore:moon_ores",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

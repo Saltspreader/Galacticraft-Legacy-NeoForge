@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/web_torch_1"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/web_torch_0"
+    }
+  }
+}

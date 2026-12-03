@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": {
+    "type": "forge:nbt",
+    "items": "galacticraftplanets:venus",
+    "nbt": "{GalacticraftVariant:8}",
+    "strict": false
+  },
+  "result": {
+    "id": "galacticraftplanets:basic_item_venus",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  }
+}

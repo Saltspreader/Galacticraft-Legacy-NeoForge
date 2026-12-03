@@ -1,0 +1,20 @@
+{
+  "result": {
+    "id": "galacticraftcore:basic_item",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 17
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    },
+    "minecraft:melon_slice",
+    "minecraft:melon_slice"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

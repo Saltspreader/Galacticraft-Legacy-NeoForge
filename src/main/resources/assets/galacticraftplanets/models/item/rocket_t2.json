@@ -1,0 +1,28 @@
+{
+  "loader": "forge:obj",
+  "model": "galacticraftplanets:models/rocket_t2.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "galacticraftplanets:blocks/rocket_t2"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        23,
+        30,
+        0
+      ],
+      "translation": [
+        0,
+        -4,
+        0
+      ],
+      "scale": [
+        0.18,
+        0.18,
+        0.18
+      ]
+    }
+  }
+}

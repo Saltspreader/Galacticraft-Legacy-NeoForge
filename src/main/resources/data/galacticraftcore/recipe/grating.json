@@ -1,0 +1,13 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftcore:grating"
+  },
+  "ingredients": [
+    "minecraft:iron_bars",
+    "minecraft:iron_bars",
+    "minecraft:iron_bars",
+    "minecraft:iron_bars"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

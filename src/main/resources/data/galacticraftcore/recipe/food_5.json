@@ -1,0 +1,18 @@
+{
+  "result": {
+    "count": 2,
+    "id": "galacticraftcore:food",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 5
+      }
+    }
+  },
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:egg",
+    "minecraft:milk_bucket"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

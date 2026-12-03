@@ -1,0 +1,116 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:3}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/deco_block_0"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:4}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftcore:item/deco_block_1"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:5}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/ore_copper_gc"
+        },
+        "on_false": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "predicate": "minecraft:custom_data",
+          "value": "{GalacticraftVariant:6}",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "galacticraftcore:item/ore_tin_gc"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:component",
+            "predicate": "minecraft:custom_data",
+            "value": "{GalacticraftVariant:7}",
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "galacticraftcore:item/ore_aluminum_gc"
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:component",
+              "predicate": "minecraft:custom_data",
+              "value": "{GalacticraftVariant:8}",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "galacticraftcore:item/ore_silicon"
+              },
+              "on_false": {
+                "type": "minecraft:condition",
+                "property": "minecraft:component",
+                "predicate": "minecraft:custom_data",
+                "value": "{GalacticraftVariant:9}",
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "galacticraftcore:item/block_copper_gc"
+                },
+                "on_false": {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:component",
+                  "predicate": "minecraft:custom_data",
+                  "value": "{GalacticraftVariant:10}",
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "galacticraftcore:item/block_tin_gc"
+                  },
+                  "on_false": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:component",
+                    "predicate": "minecraft:custom_data",
+                    "value": "{GalacticraftVariant:11}",
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "galacticraftcore:item/block_aluminum_gc"
+                    },
+                    "on_false": {
+                      "type": "minecraft:condition",
+                      "property": "minecraft:component",
+                      "predicate": "minecraft:custom_data",
+                      "value": "{GalacticraftVariant:12}",
+                      "on_true": {
+                        "type": "minecraft:model",
+                        "model": "galacticraftcore:item/block_meteoric_iron_gc"
+                      },
+                      "on_false": {
+                        "type": "minecraft:condition",
+                        "property": "minecraft:component",
+                        "predicate": "minecraft:custom_data",
+                        "value": "{GalacticraftVariant:13}",
+                        "on_true": {
+                          "type": "minecraft:model",
+                          "model": "galacticraftcore:item/block_silicon_gc"
+                        },
+                        "on_false": {
+                          "type": "minecraft:model",
+                          "model": "galacticraftcore:item/deco_block_0"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

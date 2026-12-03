@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftcore:aluminum_wire",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 3
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 1
+    },
+    "minecraft:repeater"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

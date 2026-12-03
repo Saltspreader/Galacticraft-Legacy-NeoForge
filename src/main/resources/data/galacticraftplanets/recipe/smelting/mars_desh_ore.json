@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "ingredient": {
+    "type": "forge:nbt",
+    "items": "galacticraftplanets:mars",
+    "nbt": "{GalacticraftVariant:2}",
+    "strict": false
+  },
+  "result": {
+    "id": "galacticraftplanets:item_basic_mars",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 2
+      }
+    }
+  }
+}

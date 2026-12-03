@@ -1,0 +1,26 @@
+{
+  "result": {
+    "id": "galacticraftcore:enclosed",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 14
+      }
+    }
+  },
+  "pattern": [
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_block_core",
+      "variant": 4
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 0
+    }
+  }
+}

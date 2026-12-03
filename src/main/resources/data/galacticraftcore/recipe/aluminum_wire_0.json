@@ -1,0 +1,19 @@
+{
+  "result": {
+    "count": 6,
+    "id": "galacticraftcore:aluminum_wire"
+  },
+  "pattern": [
+    "WWW",
+    "CCC",
+    "WWW"
+  ],
+  "type": "galacticraftcore:configurable_output",
+  "key": {
+    "C": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "ingotAluminum"
+    },
+    "W": "#minecraft:wool"
+  }
+}

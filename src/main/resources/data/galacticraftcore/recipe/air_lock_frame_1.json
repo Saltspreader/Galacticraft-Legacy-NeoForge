@@ -1,0 +1,31 @@
+{
+  "result": {
+    "id": "galacticraftcore:air_lock_frame",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "pattern": [
+    "YYY",
+    "WZW",
+    "YYY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "meteoric_iron_plate"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_item",
+      "variant": 13
+    }
+  }
+}

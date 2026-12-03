@@ -1,0 +1,30 @@
+{
+  "result": {
+    "id": "galacticraftcore:telemetry"
+  },
+  "pattern": [
+    "XFX",
+    "XWX",
+    "YYY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_item",
+      "variant": 19
+    },
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferBasic"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedCopper"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "ingredient": {
+    "type": "forge:nbt",
+    "items": "galacticraftplanets:venus",
+    "nbt": "{GalacticraftVariant:9}",
+    "strict": false
+  },
+  "result": {
+    "id": "minecraft:quartz"
+  }
+}

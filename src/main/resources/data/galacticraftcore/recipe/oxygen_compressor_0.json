@@ -1,0 +1,26 @@
+{
+  "result": {
+    "id": "galacticraftcore:oxygen_compressor"
+  },
+  "pattern": [
+    "XWX",
+    "WZW",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedAluminum"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedBronze"
+    },
+    "Z": "galacticraftcore:oxygen_concentrator"
+  }
+}

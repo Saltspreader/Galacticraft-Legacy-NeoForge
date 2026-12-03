@@ -1,0 +1,22 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine_tiered"
+  },
+  "pattern": [
+    "SSS",
+    "BBB",
+    "SSS"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:battery",
+      "variant": 100
+    },
+    "S": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

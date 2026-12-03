@@ -1,0 +1,38 @@
+/*
+ * Copyright (c) 2023 Team Galacticraft
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.core.client.render.item;
+
+import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+
+public final class ItemModelTransforms
+{
+    private ItemModelTransforms()
+    {
+    }
+
+    public static Matrix4f fitGui(Vector3fc[] extents, Matrix4fc rotation)
+    {
+        Vector3f minimum = new Vector3f(Float.POSITIVE_INFINITY);
+        Vector3f maximum = new Vector3f(Float.NEGATIVE_INFINITY);
+        Vector3f point = new Vector3f();
+        for (Vector3fc corner : extents)
+        {
+            rotation.transformPosition(corner, point);
+            minimum.min(point);
+            maximum.max(point);
+        }
+
+        // The item layer subtracts half a block on each axis before applying this transform.
+        float scale = 0.84F / Math.max(maximum.x - minimum.x, maximum.y - minimum.y);
+        Vector3f offset = minimum.add(maximum).mul(-0.5F * scale).add(0.5F, 0.5F, 0.5F);
+        return new Matrix4f().translation(offset).scale(scale).mul(rotation);
+    }
+}

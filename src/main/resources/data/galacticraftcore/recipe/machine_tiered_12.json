@@ -1,0 +1,32 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine_tiered",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 12
+      }
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XZX",
+    "WYW"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "meteoric_iron_ingot"
+    },
+    "X": "galacticraftcore:heavy_plating",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferAdvanced"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:machine_tiered",
+      "variant": 4
+    }
+  }
+}

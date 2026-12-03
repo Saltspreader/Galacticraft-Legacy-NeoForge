@@ -1,0 +1,14 @@
+{
+  "result": {
+    "count": 8,
+    "id": "galacticraftplanets:carbon_fragments"
+  },
+  "ingredients": [
+    "minecraft:coal"
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "forge:condition": {
+    "type": "galacticraftcore:condition",
+    "data": "aa_loaded"
+  }
+}

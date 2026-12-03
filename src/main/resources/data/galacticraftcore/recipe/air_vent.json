@@ -1,0 +1,24 @@
+{
+  "result": {
+    "id": "galacticraftcore:air_vent"
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    },
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    },
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    },
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

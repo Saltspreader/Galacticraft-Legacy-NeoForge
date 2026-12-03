@@ -1,0 +1,25 @@
+{
+  "result": {
+    "id": "galacticraftcore:air_fan"
+  },
+  "pattern": [
+    "Z Z",
+    " Y ",
+    "ZXZ"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dustRedstone"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferBasic"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

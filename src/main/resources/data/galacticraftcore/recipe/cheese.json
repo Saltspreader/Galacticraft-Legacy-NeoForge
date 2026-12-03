@@ -1,0 +1,18 @@
+{
+  "result": {
+    "id": "galacticraftcore:cheese"
+  },
+  "pattern": [
+    "YYY",
+    "YXY",
+    "YYY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:milk_bucket",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "foodCheese"
+    }
+  }
+}

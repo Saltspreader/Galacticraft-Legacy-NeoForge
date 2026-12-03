@@ -1,0 +1,28 @@
+{
+  "result": {
+    "id": "galacticraftcore:cargo",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 4
+      }
+    }
+  },
+  "pattern": [
+    "XXX",
+    "YZY",
+    "XWX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": "minecraft:hopper",
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedAluminum"
+    },
+    "Z": "minecraft:chest"
+  }
+}

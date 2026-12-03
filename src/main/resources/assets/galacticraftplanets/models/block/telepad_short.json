@@ -1,0 +1,9 @@
+{
+  "loader": "forge:obj",
+  "model": "galacticraftplanets:models/block/telepad_short.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "galacticraftplanets:blocks/telepad_short"
+  }
+}

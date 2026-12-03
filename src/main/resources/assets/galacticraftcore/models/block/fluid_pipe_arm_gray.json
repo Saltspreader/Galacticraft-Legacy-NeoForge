@@ -1,0 +1,7 @@
+{
+  "parent": "galacticraftcore:block/fluid_pipe_arm_template",
+  "textures": {
+    "particle": "galacticraftcore:blocks/pipe_oxygen_gray",
+    "pipeTex": "galacticraftcore:blocks/pipe_oxygen_gray"
+  }
+}

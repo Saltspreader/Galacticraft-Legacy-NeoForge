@@ -1,0 +1,35 @@
+{
+    "display": {
+        "title": {
+            "translate": "advancement.galacticraft.oxygen_compressor.title"
+        },
+        "description": {
+            "translate": "advancement.galacticraft.oxygen_compressor.description"
+        },
+        "icon": {
+            "id": "galacticraftcore:oxygen_compressor"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "oxygen_compressor": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "galacticraftcore:oxygen_compressor"
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "oxygen_compressor"
+        ]
+    ],
+    "parent": "galacticraftcore:galacticraft/oxygen_collector"
+}

@@ -1,0 +1,32 @@
+/*
+ * Copyright (c) 2023 Team Galacticraft
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.api.recipe;
+
+import java.util.List;
+import net.minecraft.world.item.ItemStack;
+
+public interface IRecipeUpdatable extends CompressorRecipe
+{
+
+    /**
+     * Replace all inputs which match ItemStack inputA with a List<ItemStack>
+     * (probably representing OreDict output).
+     * 
+     * @param inputA the current simple ItemStack ingredient
+     * @param inputB the List<ItemStack> to replace it with
+     */
+    public void replaceInput(ItemStack ingredient, List<ItemStack> replacement);
+
+    /**
+     * Replace all inputs which are lists containing ItemStack ingredient with
+     * simple ItemStack of ingredient.
+     * 
+     * @param ingredient
+     */
+    public void replaceInput(ItemStack ingredient);
+}

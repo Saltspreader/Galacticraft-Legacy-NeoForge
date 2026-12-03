@@ -1,0 +1,76 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/asteroid_rock_1"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:2}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftplanets:item/asteroid_rock_2"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:3}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/ore_aluminum_asteroids"
+        },
+        "on_false": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "predicate": "minecraft:custom_data",
+          "value": "{GalacticraftVariant:4}",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "galacticraftplanets:item/ore_ilmenite_asteroids"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:component",
+            "predicate": "minecraft:custom_data",
+            "value": "{GalacticraftVariant:5}",
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "galacticraftplanets:item/ore_iron_asteroids"
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:component",
+              "predicate": "minecraft:custom_data",
+              "value": "{GalacticraftVariant:6}",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "galacticraftplanets:item/asteroid_deco"
+              },
+              "on_false": {
+                "type": "minecraft:condition",
+                "property": "minecraft:component",
+                "predicate": "minecraft:custom_data",
+                "value": "{GalacticraftVariant:7}",
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "galacticraftplanets:item/titanium_block"
+                },
+                "on_false": {
+                  "type": "minecraft:model",
+                  "model": "galacticraftplanets:item/asteroids_block"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_sword",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_sword",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_sword",
+      "required": false
+    }
+  ]
+}

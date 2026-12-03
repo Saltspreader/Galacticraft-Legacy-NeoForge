@@ -1,0 +1,23 @@
+{
+  "result": {
+    "id": "galacticraftcore:distributor"
+  },
+  "pattern": [
+    "WXW",
+    "YZY",
+    "WXW"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "X": "galacticraftcore:air_fan",
+    "Y": "galacticraftcore:air_vent",
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedAluminum"
+    }
+  }
+}

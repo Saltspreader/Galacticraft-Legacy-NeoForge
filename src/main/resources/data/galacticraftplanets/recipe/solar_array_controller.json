@@ -1,0 +1,26 @@
+{
+  "result": {
+    "id": "galacticraftplanets:solar_array_controller"
+  },
+  "pattern": [
+    "X X",
+    "YZY",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 1
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferAdvanced"
+    }
+  }
+}

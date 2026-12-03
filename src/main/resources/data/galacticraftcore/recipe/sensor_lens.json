@@ -1,0 +1,22 @@
+{
+  "result": {
+    "id": "galacticraftcore:sensor_lens"
+  },
+  "pattern": [
+    "ZXZ",
+    "XYX",
+    "ZXZ"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass_pane",
+    "Y": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "meteoric_iron_plate"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dustRedstone"
+    }
+  }
+}

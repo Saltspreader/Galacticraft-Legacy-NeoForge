@@ -1,0 +1,16 @@
+{
+  "result": {
+    "id": "minecraft:slime_ball"
+  },
+  "pattern": [
+    "XFX",
+    "FEF",
+    "XFX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "E": "galacticraftcore:cheese_curd",
+    "F": "minecraft:sugar",
+    "X": "minecraft:green_dye"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "result": {
+    "id": "galacticraftplanets:desh_hoe"
+  },
+  "pattern": [
+    "XX",
+    "Y ",
+    "Y "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "desh_ingot"
+    },
+    "Y": {
+      "type": "forge:nbt",
+      "items": "galacticraftplanets:item_basic_mars",
+      "nbt": "{GalacticraftVariant:1}",
+      "strict": false
+    }
+  }
+}

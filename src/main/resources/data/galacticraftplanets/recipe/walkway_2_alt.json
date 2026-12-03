@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftplanets:walkway",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 2
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:walkway",
+      "variant": 0
+    },
+    "galacticraftcore:fluid_pipe"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

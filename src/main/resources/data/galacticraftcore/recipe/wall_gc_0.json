@@ -1,0 +1,18 @@
+{
+  "result": {
+    "count": 6,
+    "id": "galacticraftcore:wall_gc"
+  },
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_block_core",
+      "variant": 3
+    }
+  }
+}

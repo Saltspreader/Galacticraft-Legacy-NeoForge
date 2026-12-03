@@ -1,0 +1,79 @@
+/*
+ * Copyright (c) 2023 Team Galacticraft
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.core.client.render.entities;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.GCEntityTypes;
+import micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlaySensorGlasses;
+import micdoodle8.mods.galacticraft.core.client.model.ModelAlienVillager;
+import micdoodle8.mods.galacticraft.core.entities.EntityAlienVillager;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.VillagerRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+
+public final class RenderAlienVillager extends MobRenderer<EntityAlienVillager, VillagerRenderState, ModelAlienVillager>
+{
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "textures/model/villager.png");
+
+    public static void register()
+    {
+        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+                event.registerEntityRenderer(GCEntityTypes.ALIEN_VILLAGER.get(), RenderAlienVillager::new));
+    }
+
+    public RenderAlienVillager(EntityRendererProvider.Context context)
+    {
+        super(context, new ModelAlienVillager(), 0.5F);
+        this.addLayer(new RenderLayer<VillagerRenderState, ModelAlienVillager>(this)
+        {
+            @Override
+            public void submit(PoseStack pose, SubmitNodeCollector collector, int light, VillagerRenderState state, float yaw, float pitch)
+            {
+                if (OverlaySensorGlasses.overrideMobTexture())
+                {
+                    collector.submitModel(this.getParentModel(), state, pose, RenderTypes.eyes(OverlaySensorGlasses.altTexture),
+                            LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor);
+                }
+            }
+        });
+    }
+
+    @Override
+    public VillagerRenderState createRenderState()
+    {
+        return new VillagerRenderState();
+    }
+
+    @Override
+    public Identifier getTextureLocation(VillagerRenderState state)
+    {
+        return TEXTURE;
+    }
+
+    @Override
+    public void extractRenderState(EntityAlienVillager entity, VillagerRenderState state, float partialTick)
+    {
+        super.extractRenderState(entity, state, partialTick);
+        state.isUnhappy = entity.getUnhappyCounter() > 0;
+    }
+
+    @Override
+    protected void scale(VillagerRenderState state, PoseStack pose)
+    {
+        float scale = 0.9375F * (state.isBaby ? 0.5F : 1F);
+        pose.scale(scale, scale, scale);
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/ic2_ore_purified_alu"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:2}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftcore:item/ic2_ore_crushed_alu"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:7}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/ic2_dust_small_titanium"
+        },
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/ic2compat"
+        }
+      }
+    }
+  }
+}

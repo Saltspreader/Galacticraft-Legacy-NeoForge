@@ -1,0 +1,15 @@
+{
+  "parent": "galacticraftcore:block/glass/connected/standards4",
+  "textures": {
+    "0": {
+      "sprite": "galacticraftcore:blocks/space_glass_vanilla",
+      "force_translucent": true
+    },
+    "1": "galacticraftcore:blocks/space_glass_frame_tindeco",
+    "edge": {
+      "sprite": "minecraft:block/glass_pane_top",
+      "force_translucent": true
+    },
+    "particle": "minecraft:block/glass"
+  }
+}

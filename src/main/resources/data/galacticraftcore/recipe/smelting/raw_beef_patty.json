@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": {
+    "type": "forge:nbt",
+    "items": "galacticraftcore:food",
+    "nbt": "{GalacticraftVariant:6}",
+    "strict": false
+  },
+  "result": {
+    "id": "galacticraftcore:food",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 7
+      }
+    }
+  }
+}

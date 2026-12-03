@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_helmet",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_helmet",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_helmet",
+      "required": false
+    }
+  ]
+}

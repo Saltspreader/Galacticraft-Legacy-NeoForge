@@ -1,0 +1,9 @@
+{
+  "loader": "forge:obj",
+  "model": "galacticraftcore:models/block/workbench.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "galacticraftcore:blocks/assembly"
+  }
+}

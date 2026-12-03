@@ -1,0 +1,13 @@
+{
+  "result": {
+    "id": "galacticraftcore:rocket_workbench"
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:compact_workbench",
+      "variant": 0
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

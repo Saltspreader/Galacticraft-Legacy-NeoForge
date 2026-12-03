@@ -1,0 +1,45 @@
+{
+    "display": {
+        "title": {
+            "translate": "advancement.galacticraft.advanced_wafer.title"
+        },
+        "description": {
+            "translate": "advancement.galacticraft.advanced_wafer.description"
+        },
+        "icon": {
+            "id": "galacticraftcore:basic_item",
+            "components": {
+                "minecraft:custom_data": {
+                    "GalacticraftVariant": 14
+                }
+            }
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "compressor": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "galacticraftcore:basic_item",
+                        "predicates": {
+                            "minecraft:custom_data": {
+                                "GalacticraftVariant": 14
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "compressor"
+        ]
+    ],
+    "parent": "galacticraftcore:galacticraft/basic_wafer"
+}

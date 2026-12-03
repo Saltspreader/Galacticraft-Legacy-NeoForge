@@ -1,0 +1,6 @@
+{
+  "type": "galacticraftplanets:abandoned_base",
+  "biomes": ["galacticraftplanets:asteroids"],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

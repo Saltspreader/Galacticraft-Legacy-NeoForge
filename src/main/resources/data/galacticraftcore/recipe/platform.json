@@ -1,0 +1,27 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftcore:platform"
+  },
+  "pattern": [
+    "PAP",
+    "BXB",
+    "PAP"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferBasic"
+    },
+    "A": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dustGlowstone"
+    },
+    "B": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "P": "minecraft:piston"
+  }
+}

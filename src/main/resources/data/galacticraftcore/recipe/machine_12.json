@@ -1,0 +1,31 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 12
+      }
+    }
+  },
+  "pattern": [
+    "WXW",
+    "WYW",
+    "WZW"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "ingotAluminum"
+    },
+    "X": "minecraft:anvil",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "ingotCopper"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferBasic"
+    }
+  }
+}

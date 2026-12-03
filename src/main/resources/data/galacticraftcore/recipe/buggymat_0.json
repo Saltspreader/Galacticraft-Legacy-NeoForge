@@ -1,0 +1,21 @@
+{
+  "result": {
+    "id": "galacticraftcore:buggymat"
+  },
+  "pattern": [
+    " W ",
+    "WXW",
+    " W "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "leather"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

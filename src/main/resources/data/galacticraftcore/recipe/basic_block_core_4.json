@@ -1,0 +1,27 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftcore:basic_block_core",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 4
+      }
+    }
+  },
+  "pattern": [
+    "XX ",
+    "XX ",
+    " Y "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "stone"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    }
+  }
+}

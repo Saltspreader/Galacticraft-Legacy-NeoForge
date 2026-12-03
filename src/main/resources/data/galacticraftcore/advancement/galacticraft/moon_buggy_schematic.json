@@ -1,0 +1,35 @@
+{
+    "display": {
+        "title": {
+            "translate": "advancement.galacticraft.moon_buggy_schematic.title"
+        },
+        "description": {
+            "translate": "advancement.galacticraft.moon_buggy_schematic.description"
+        },
+        "icon": {
+            "id": "galacticraftcore:schematic"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "got_schematic": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "galacticraftcore:schematic"
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "got_schematic"
+        ]
+    ],
+    "parent": "galacticraftcore:galacticraft/key_t1"
+}

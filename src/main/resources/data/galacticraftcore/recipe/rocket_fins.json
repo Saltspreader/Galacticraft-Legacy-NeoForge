@@ -1,0 +1,18 @@
+{
+  "result": {
+    "id": "galacticraftcore:rocket_fins"
+  },
+  "pattern": [
+    " Y ",
+    "XYX",
+    "X X"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "galacticraftcore:heavy_plating",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

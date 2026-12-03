@@ -1,0 +1,24 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine"
+  },
+  "pattern": [
+    "WWW",
+    "XZX",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "ingotCopper"
+    },
+    "X": "minecraft:iron_ingot",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 0
+    },
+    "Z": "minecraft:furnace"
+  }
+}

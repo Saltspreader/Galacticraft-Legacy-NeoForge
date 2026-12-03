@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_leggings",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_leggings",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_leggings",
+      "required": false
+    }
+  ]
+}

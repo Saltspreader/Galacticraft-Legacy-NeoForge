@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": "galacticraftcore:meteoric_iron_raw",
+  "result": {
+    "id": "galacticraftcore:item_basic_moon"
+  }
+}

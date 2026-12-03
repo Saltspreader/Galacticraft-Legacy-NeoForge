@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/space_glass_tin_strong"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/space_glass_strong"
+    }
+  }
+}

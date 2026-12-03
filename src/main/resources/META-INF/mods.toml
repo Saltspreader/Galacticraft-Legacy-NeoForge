@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+
+[[mods]]
+modId="galacticraftcore"
+version="${file.jarVersion}"
+displayName="Galacticraft Core"
+authors="Team Galacticraft"
+description="Travel to space with rockets, space stations, oxygen systems, and machines."
+
+[[mods]]
+modId="galacticraftplanets"
+version="${file.jarVersion}"
+displayName="Galacticraft Planets"
+authors="Team Galacticraft"
+description="Adds Mars, the Asteroid Belt, and Venus to Galacticraft."
+
+[[dependencies.galacticraftcore]]
+modId="forge"
+mandatory=true
+versionRange="[66,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.galacticraftcore]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.3,26.4)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.galacticraftplanets]]
+modId="galacticraftcore"
+mandatory=true
+versionRange="[1.0,)"
+ordering="AFTER"
+side="BOTH"

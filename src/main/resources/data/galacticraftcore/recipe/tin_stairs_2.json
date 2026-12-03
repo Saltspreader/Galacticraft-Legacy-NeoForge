@@ -1,0 +1,19 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftcore:tin_stairs_2"
+  },
+  "pattern": [
+    "  X",
+    " XX",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_block_core",
+      "variant": 4
+    }
+  }
+}

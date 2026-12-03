@@ -1,0 +1,156 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/parachute_black"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:2}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftcore:item/parachute_blue"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:3}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/parachute_lime"
+        },
+        "on_false": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "predicate": "minecraft:custom_data",
+          "value": "{GalacticraftVariant:4}",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "galacticraftcore:item/parachute_brown"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:component",
+            "predicate": "minecraft:custom_data",
+            "value": "{GalacticraftVariant:5}",
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "galacticraftcore:item/parachute_darkblue"
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:component",
+              "predicate": "minecraft:custom_data",
+              "value": "{GalacticraftVariant:6}",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "galacticraftcore:item/parachute_darkgray"
+              },
+              "on_false": {
+                "type": "minecraft:condition",
+                "property": "minecraft:component",
+                "predicate": "minecraft:custom_data",
+                "value": "{GalacticraftVariant:7}",
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "galacticraftcore:item/parachute_darkgreen"
+                },
+                "on_false": {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:component",
+                  "predicate": "minecraft:custom_data",
+                  "value": "{GalacticraftVariant:8}",
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "galacticraftcore:item/parachute_gray"
+                  },
+                  "on_false": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:component",
+                    "predicate": "minecraft:custom_data",
+                    "value": "{GalacticraftVariant:9}",
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "galacticraftcore:item/parachute_magenta"
+                    },
+                    "on_false": {
+                      "type": "minecraft:condition",
+                      "property": "minecraft:component",
+                      "predicate": "minecraft:custom_data",
+                      "value": "{GalacticraftVariant:10}",
+                      "on_true": {
+                        "type": "minecraft:model",
+                        "model": "galacticraftcore:item/parachute_orange"
+                      },
+                      "on_false": {
+                        "type": "minecraft:condition",
+                        "property": "minecraft:component",
+                        "predicate": "minecraft:custom_data",
+                        "value": "{GalacticraftVariant:11}",
+                        "on_true": {
+                          "type": "minecraft:model",
+                          "model": "galacticraftcore:item/parachute_pink"
+                        },
+                        "on_false": {
+                          "type": "minecraft:condition",
+                          "property": "minecraft:component",
+                          "predicate": "minecraft:custom_data",
+                          "value": "{GalacticraftVariant:12}",
+                          "on_true": {
+                            "type": "minecraft:model",
+                            "model": "galacticraftcore:item/parachute_purple"
+                          },
+                          "on_false": {
+                            "type": "minecraft:condition",
+                            "property": "minecraft:component",
+                            "predicate": "minecraft:custom_data",
+                            "value": "{GalacticraftVariant:13}",
+                            "on_true": {
+                              "type": "minecraft:model",
+                              "model": "galacticraftcore:item/parachute_red"
+                            },
+                            "on_false": {
+                              "type": "minecraft:condition",
+                              "property": "minecraft:component",
+                              "predicate": "minecraft:custom_data",
+                              "value": "{GalacticraftVariant:14}",
+                              "on_true": {
+                                "type": "minecraft:model",
+                                "model": "galacticraftcore:item/parachute_teal"
+                              },
+                              "on_false": {
+                                "type": "minecraft:condition",
+                                "property": "minecraft:component",
+                                "predicate": "minecraft:custom_data",
+                                "value": "{GalacticraftVariant:15}",
+                                "on_true": {
+                                  "type": "minecraft:model",
+                                  "model": "galacticraftcore:item/parachute_yellow"
+                                },
+                                "on_false": {
+                                  "type": "minecraft:model",
+                                  "model": "galacticraftcore:item/parachute"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

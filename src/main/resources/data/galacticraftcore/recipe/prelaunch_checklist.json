@@ -1,0 +1,10 @@
+{
+  "result": {
+    "id": "galacticraftcore:prelaunch_checklist"
+  },
+  "ingredients": [
+    "minecraft:red_dye",
+    "galacticraftcore:canvas"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

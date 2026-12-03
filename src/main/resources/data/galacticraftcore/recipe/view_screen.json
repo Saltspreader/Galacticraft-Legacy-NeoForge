@@ -1,0 +1,22 @@
+{
+  "result": {
+    "id": "galacticraftcore:view_screen"
+  },
+  "pattern": [
+    "XYX",
+    "YGY",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:glass",
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferBasic"
+    }
+  }
+}

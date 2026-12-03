@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_pickaxe",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_pick",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_pick_slime",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:volcanic_pickaxe",
+      "required": false
+    }
+  ]
+}

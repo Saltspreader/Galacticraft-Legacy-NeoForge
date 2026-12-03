@@ -1,0 +1,15 @@
+{
+  "result": {
+    "count": 6,
+    "id": "galacticraftcore:fluid_pipe"
+  },
+  "pattern": [
+    "XXX",
+    "   ",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass_pane"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_axe",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_axe",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_axe",
+      "required": false
+    }
+  ]
+}

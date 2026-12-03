@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_hoe",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_hoe",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_hoe",
+      "required": false
+    }
+  ]
+}

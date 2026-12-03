@@ -1,0 +1,29 @@
+{
+  "result": {
+    "count": 5,
+    "id": "galacticraftcore:space_glass_vanilla",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "pattern": [
+    "YXY",
+    "XXX",
+    "YXY"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:space_glass_vanilla",
+      "variant": 0
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_block_core",
+      "variant": 4
+    }
+  }
+}

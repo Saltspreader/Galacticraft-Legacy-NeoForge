@@ -1,0 +1,30 @@
+{
+  "result": {
+    "id": "galacticraftcore:machine2",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 12
+      }
+    }
+  },
+  "pattern": [
+    "WCW",
+    "VAV",
+    "WBW"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:anvil",
+    "B": "minecraft:furnace",
+    "C": "minecraft:shears",
+    "V": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 0
+    },
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

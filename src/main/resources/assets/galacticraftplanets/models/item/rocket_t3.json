@@ -1,0 +1,28 @@
+{
+  "loader": "forge:obj",
+  "model": "galacticraftplanets:models/tier3rocket.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "galacticraftplanets:blocks/tier3rocket"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        23,
+        30,
+        0
+      ],
+      "translation": [
+        0,
+        -4,
+        0
+      ],
+      "scale": [
+        0.18,
+        0.18,
+        0.18
+      ]
+    }
+  }
+}

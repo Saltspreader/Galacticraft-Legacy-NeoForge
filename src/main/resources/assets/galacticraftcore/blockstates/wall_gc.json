@@ -1,0 +1,316 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "variant": "tin_1_wall",
+        "up": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_1_wall_post"
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_1_wall",
+        "north": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_1_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_1_wall",
+        "east": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_1_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_1_wall",
+        "south": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_1_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_1_wall",
+        "west": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_1_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_2_wall",
+        "up": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_2_wall_post"
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_2_wall",
+        "north": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_2_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_2_wall",
+        "east": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_2_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_2_wall",
+        "south": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_2_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "variant": "tin_2_wall",
+        "west": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/tin_2_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_stone_wall",
+        "up": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_stone_wall_post"
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_stone_wall",
+        "north": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_stone_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_stone_wall",
+        "east": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_stone_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_stone_wall",
+        "south": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_stone_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_stone_wall",
+        "west": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_stone_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_dungeon_brick_wall",
+        "up": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_dungeon_brick_wall_post"
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_dungeon_brick_wall",
+        "north": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_dungeon_brick_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_dungeon_brick_wall",
+        "east": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_dungeon_brick_wall",
+        "south": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "variant": "moon_dungeon_brick_wall",
+        "west": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/moon_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_cobblestone_wall",
+        "up": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_cobblestone_wall_post"
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_cobblestone_wall",
+        "north": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_cobblestone_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_cobblestone_wall",
+        "east": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_cobblestone_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_cobblestone_wall",
+        "south": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_cobblestone_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_cobblestone_wall",
+        "west": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_cobblestone_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_dungeon_brick_wall",
+        "up": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_dungeon_brick_wall_post"
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_dungeon_brick_wall",
+        "north": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_dungeon_brick_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_dungeon_brick_wall",
+        "east": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_dungeon_brick_wall",
+        "south": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "variant": "mars_dungeon_brick_wall",
+        "west": "true"
+      },
+      "apply": {
+        "model": "galacticraftcore:block/mars_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    }
+  ]
+}

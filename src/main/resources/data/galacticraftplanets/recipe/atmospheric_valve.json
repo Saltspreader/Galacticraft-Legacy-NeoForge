@@ -1,0 +1,18 @@
+{
+  "result": {
+    "id": "galacticraftplanets:atmospheric_valve"
+  },
+  "pattern": [
+    "   ",
+    "XYX",
+    " X "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "desh_ingot"
+    },
+    "Y": "galacticraftcore:air_vent"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredient": {
+    "type": "forge:nbt",
+    "items": "galacticraftplanets:asteroids_block",
+    "nbt": "{GalacticraftVariant:5}",
+    "strict": false
+  },
+  "result": {
+    "id": "minecraft:iron_ingot"
+  }
+}

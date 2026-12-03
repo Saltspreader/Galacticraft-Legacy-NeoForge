@@ -1,0 +1,30 @@
+{
+    "display": {
+        "title": {
+            "translate": "advancement.galacticraft.root.title",
+            "bold": true,
+            "color": "gray"
+        },
+        "description": {
+            "translate": "advancement.galacticraft.root.description"
+        },
+        "icon": {
+            "id": "galacticraftcore:rocket_t1"
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false,
+        "background": "galacticraftcore:gui/advancements/backgrounds/galacticraft"
+    },
+    "criteria": {
+        "tick": {
+            "trigger": "minecraft:tick"
+        }
+    },
+    "requirements": [
+        [
+            "tick"
+        ]
+    ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "galacticraftplanets:venus_dungeon",
+  "biomes": ["galacticraftplanets:venus_flat", "galacticraftplanets:venus_mountain", "galacticraftplanets:venus_valley"],
+  "spawn_overrides": {},
+  "step": "underground_structures"
+}

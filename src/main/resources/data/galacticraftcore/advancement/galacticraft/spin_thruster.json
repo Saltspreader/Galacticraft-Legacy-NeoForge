@@ -1,0 +1,35 @@
+{
+    "display": {
+        "title": {
+            "translate": "advancement.galacticraft.spin_thruster.title"
+        },
+        "description": {
+            "translate": "advancement.galacticraft.spin_thruster.description"
+        },
+        "icon": {
+            "id": "galacticraftcore:spin_thruster"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "spin_thruster": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "galacticraftcore:spin_thruster"
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "spin_thruster"
+        ]
+    ],
+    "parent": "galacticraftcore:galacticraft/create_space_station"
+}

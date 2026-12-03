@@ -1,0 +1,22 @@
+{
+  "result": {
+    "count": 9,
+    "id": "galacticraftplanets:basic_item_venus",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "pattern": [
+    "X"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:venus",
+      "variant": 12
+    }
+  }
+}

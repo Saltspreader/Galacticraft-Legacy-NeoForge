@@ -1,0 +1,61 @@
+{
+  "variants": {
+    "type=solar": {
+      "model": "galacticraftcore:block/block_multi_model"
+    },
+    "type=ss_base": {
+      "model": "galacticraftcore:block/block_multi_model"
+    },
+    "type=rocket_pad": {
+      "model": "galacticraftcore:block/landing_pad_model"
+    },
+    "type=nasa_workbench": {
+      "model": "galacticraftcore:block/block_multi_model"
+    },
+    "type=solar_panel": {
+      "model": "galacticraftcore:block/block_multi_model"
+    },
+    "type=buggy_pad": {
+      "model": "galacticraftcore:block/buggy_pad_model"
+    },
+    "type=miner_base": {
+      "model": "galacticraftcore:block/block_multi_model"
+    },
+    "type=dish_large": {
+      "model": "galacticraftcore:block/block_multi_model"
+    },
+    "type=laser_turret": {
+      "model": "galacticraftcore:block/block_multi_model"
+    },
+    "rendertype=0,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_1"
+    },
+    "rendertype=1,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_1",
+      "y": 90
+    },
+    "rendertype=2,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_1",
+      "y": 180
+    },
+    "rendertype=3,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_1",
+      "y": 270
+    },
+    "rendertype=4,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_2"
+    },
+    "rendertype=5,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_2",
+      "y": 90
+    },
+    "rendertype=6,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_2",
+      "y": 180
+    },
+    "rendertype=7,type=cryo_chamber": {
+      "model": "galacticraftcore:block/cryo_2",
+      "y": 270
+    }
+  }
+}

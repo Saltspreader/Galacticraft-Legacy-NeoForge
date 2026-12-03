@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftcore:emergency_box",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:emergency_box",
+      "variant": 0
+    },
+    "galacticraftcore:emergency_kit"
+  ]
+}

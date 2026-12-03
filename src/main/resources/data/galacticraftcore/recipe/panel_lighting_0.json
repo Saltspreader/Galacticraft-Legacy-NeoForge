@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftcore:panel_lighting"
+  },
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XZX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass_pane",
+    "Y": "galacticraftcore:glowstone_torch",
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

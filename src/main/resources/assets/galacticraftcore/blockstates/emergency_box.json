@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "kit=true": {
+      "model": "galacticraftcore:block/emergency_box"
+    },
+    "kit=false": {
+      "model": "galacticraftcore:block/emergency_box"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "galacticraftplanets:asteroids",
+  "generator": {
+    "type": "galacticraftplanets:asteroids",
+    "biome_source": {
+      "biome": "galacticraftplanets:asteroids"
+    }
+  }
+}

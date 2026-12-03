@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/engine_t2"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:2}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftplanets:item/rocket_fins_t2"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:3}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/shard_iron"
+        },
+        "on_false": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "predicate": "minecraft:custom_data",
+          "value": "{GalacticraftVariant:4}",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "galacticraftplanets:item/shard_titanium"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:component",
+            "predicate": "minecraft:custom_data",
+            "value": "{GalacticraftVariant:5}",
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "galacticraftplanets:item/item_basic_asteroids"
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:component",
+              "predicate": "minecraft:custom_data",
+              "value": "{GalacticraftVariant:6}",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "galacticraftplanets:item/compressed_titanium"
+              },
+              "on_false": {
+                "type": "minecraft:condition",
+                "property": "minecraft:component",
+                "predicate": "minecraft:custom_data",
+                "value": "{GalacticraftVariant:7}",
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "galacticraftplanets:item/thermal_cloth"
+                },
+                "on_false": {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:component",
+                  "predicate": "minecraft:custom_data",
+                  "value": "{GalacticraftVariant:8}",
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "galacticraftplanets:item/beam_core"
+                  },
+                  "on_false": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:component",
+                    "predicate": "minecraft:custom_data",
+                    "value": "{GalacticraftVariant:9}",
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "galacticraftplanets:item/dust_titanium"
+                    },
+                    "on_false": {
+                      "type": "minecraft:model",
+                      "model": "galacticraftplanets:item/ingot_titanium"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

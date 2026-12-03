@@ -1,0 +1,23 @@
+{
+  "result": {
+    "id": "galacticraftplanets:beam_reflector"
+  },
+  "pattern": [
+    " Y ",
+    "ZX ",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "titanium_plate"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 8
+    },
+    "Z": "minecraft:lever"
+  }
+}

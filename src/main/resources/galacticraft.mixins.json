@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "micdoodle8.mods.galacticraft.core.mixin",
+  "mixins": ["SerializableChunkDataMixin", "ReloadableServerResourcesMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

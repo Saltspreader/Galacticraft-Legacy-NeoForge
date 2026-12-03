@@ -1,0 +1,15 @@
+{
+  "result": {
+    "id": "galacticraftcore:oxygen_mask"
+  },
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass_pane",
+    "Y": "minecraft:iron_helmet"
+  }
+}

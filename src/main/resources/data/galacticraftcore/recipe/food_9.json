@@ -1,0 +1,28 @@
+{
+  "result": {
+    "id": "galacticraftcore:food",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 9
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    },
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:food",
+      "variant": 6
+    },
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:food",
+      "variant": 6
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

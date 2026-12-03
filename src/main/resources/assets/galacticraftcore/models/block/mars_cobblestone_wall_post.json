@@ -1,0 +1,8 @@
+{
+  "parent": "galacticraftcore:block/wall_post",
+  "textures": {
+    "wall": "galacticraftplanets:blocks/cobblestone",
+    "wall_bot": "galacticraftplanets:blocks/cobblestone",
+    "wall_top": "galacticraftplanets:blocks/cobblestone"
+  }
+}

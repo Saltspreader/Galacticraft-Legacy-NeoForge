@@ -1,0 +1,36 @@
+/*
+ * Copyright (c) 2023 Team Galacticraft
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.planets.mars.items;
+
+import net.minecraft.network.chat.Component;
+import micdoodle8.mods.galacticraft.core.util.GCItemData;
+import micdoodle8.mods.galacticraft.api.item.GCRarity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+
+public class ItemBlockTintedGlassPane extends BlockItem implements GCRarity
+{
+
+    public ItemBlockTintedGlassPane(Block block, Properties properties)
+    {
+        super(block, properties);
+    }
+
+    @Override
+    public Component getName(ItemStack itemstack)
+    {
+        return Component.translatable((GCItemData.legacyBlockKey(this.getBlock()) + "." + DyeColor.byId(GCItemData.variant(itemstack) & 15).getName()) + ".name");
+    }
+
+    public String getTranslationKey()
+    {
+        return GCItemData.legacyBlockKey(this.getBlock()) + ".0";
+    }
+}

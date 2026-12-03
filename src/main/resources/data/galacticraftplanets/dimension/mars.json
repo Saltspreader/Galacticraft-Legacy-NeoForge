@@ -1,0 +1,9 @@
+{
+  "type": "galacticraftplanets:mars",
+  "generator": {
+    "type": "galacticraftplanets:mars",
+    "biome_source": {
+      "biome": "galacticraftplanets:mars"
+    }
+  }
+}

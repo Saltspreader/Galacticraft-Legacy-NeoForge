@@ -1,0 +1,21 @@
+{
+  "result": {
+    "id": "galacticraftcore:standard_wrench"
+  },
+  "pattern": [
+    "  Y",
+    " X ",
+    "X  "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedBronze"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    }
+  }
+}

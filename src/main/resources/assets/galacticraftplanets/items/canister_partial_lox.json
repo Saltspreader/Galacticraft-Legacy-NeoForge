@@ -1,0 +1,56 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:damage",
+    "normalize": true,
+    "scale": 6,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/canister_partial_lox_6"
+    },
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/canister_partial_lox_5"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/canister_partial_lox_4"
+        }
+      },
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/canister_partial_lox_3"
+        }
+      },
+      {
+        "threshold": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/canister_partial_lox_2"
+        }
+      },
+      {
+        "threshold": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/canister_partial_lox_1"
+        }
+      },
+      {
+        "threshold": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/canister_partial_lox"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:12}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/ingot_compressor"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/coal_generator"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+    "variants": {
+        "type=bottom,variant=tin_slab_1": {
+            "model": "galacticraftcore:block/half_slab_tin_1"
+        },
+        "type=bottom,variant=tin_slab_2": {
+            "model": "galacticraftcore:block/half_slab_tin_2"
+        },
+        "type=bottom,variant=moon_slab": {
+            "model": "galacticraftcore:block/half_slab_moon_stone"
+        },
+        "type=bottom,variant=moon_bricks_slab": {
+            "model": "galacticraftcore:block/half_slab_moon_dungeon_brick"
+        },
+        "type=bottom,variant=mars_slab": {
+            "model": "galacticraftcore:block/half_slab_mars_cobblestone"
+        },
+        "type=bottom,variant=mars_bricks_slab": {
+            "model": "galacticraftcore:block/half_slab_mars_dungeon_brick"
+        },
+        "type=bottom,variant=asteroids_slab": {
+            "model": "galacticraftcore:block/half_slab_asteroid"
+        },
+        "type=top,variant=tin_slab_1": {
+            "model": "galacticraftcore:block/upper_slab_tin_1"
+        },
+        "type=top,variant=tin_slab_2": {
+            "model": "galacticraftcore:block/upper_slab_tin_2"
+        },
+        "type=top,variant=moon_slab": {
+            "model": "galacticraftcore:block/upper_slab_moon_stone"
+        },
+        "type=top,variant=moon_bricks_slab": {
+            "model": "galacticraftcore:block/upper_slab_moon_dungeon_brick"
+        },
+        "type=top,variant=mars_slab": {
+            "model": "galacticraftcore:block/upper_slab_mars_cobblestone"
+        },
+        "type=top,variant=mars_bricks_slab": {
+            "model": "galacticraftcore:block/upper_slab_mars_dungeon_brick"
+        },
+        "type=top,variant=asteroids_slab": {
+            "model": "galacticraftcore:block/upper_slab_asteroid"
+        },
+        "type=double,variant=tin_slab_1": {
+            "model": "galacticraftcore:block/deco_block_0_model"
+        },
+        "type=double,variant=tin_slab_2": {
+            "model": "galacticraftcore:block/deco_block_1_model"
+        },
+        "type=double,variant=moon_slab": {
+            "model": "galacticraftcore:block/moon_stone_model"
+        },
+        "type=double,variant=moon_bricks_slab": {
+            "model": "galacticraftcore:block/moon_dungeon_brick_model"
+        },
+        "type=double,variant=mars_slab": {
+            "model": "galacticraftplanets:block/cobblestone_model"
+        },
+        "type=double,variant=mars_bricks_slab": {
+            "model": "galacticraftplanets:block/dungeon_brick_model"
+        },
+        "type=double,variant=asteroids_slab": {
+            "model": "galacticraftplanets:block/asteroid_deco_model"
+        }
+    }
+}

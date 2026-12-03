@@ -1,0 +1,29 @@
+{
+  "result": {
+    "count": 2,
+    "id": "galacticraftcore:battery",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 100
+      },
+      "minecraft:max_stack_size": 4
+    }
+  },
+  "pattern": [
+    " T ",
+    "TRT",
+    "TCT"
+  ],
+  "type": "galacticraftcore:configurable_output",
+  "key": {
+    "R": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dustRedstone"
+    },
+    "C": "minecraft:coal",
+    "T": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    }
+  }
+}

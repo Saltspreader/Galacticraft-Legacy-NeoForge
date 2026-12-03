@@ -1,0 +1,66 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/ingot_lead"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:2}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftplanets:item/radioisotope_core"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:3}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/thermal_fabric"
+        },
+        "on_false": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "predicate": "minecraft:custom_data",
+          "value": "{GalacticraftVariant:4}",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "galacticraftplanets:item/solar_dust"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:component",
+            "predicate": "minecraft:custom_data",
+            "value": "{GalacticraftVariant:5}",
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "galacticraftplanets:item/solar_module_2"
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:component",
+              "predicate": "minecraft:custom_data",
+              "value": "{GalacticraftVariant:6}",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "galacticraftplanets:item/thin_solar_wafer"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "galacticraftplanets:item/shield_controller"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

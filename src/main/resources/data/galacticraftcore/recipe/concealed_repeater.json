@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftcore:concealed_repeater"
+  },
+  "pattern": [
+    "   ",
+    "XYX",
+    "   "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_block_core",
+      "variant": 4
+    },
+    "Y": "minecraft:repeater"
+  }
+}

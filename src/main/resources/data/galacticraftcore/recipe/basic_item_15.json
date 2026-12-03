@@ -1,0 +1,20 @@
+{
+  "result": {
+    "id": "galacticraftcore:basic_item",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 15
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    },
+    "minecraft:apple",
+    "minecraft:apple"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

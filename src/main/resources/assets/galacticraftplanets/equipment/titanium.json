@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "galacticraftplanets:titanium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "galacticraftplanets:titanium"
+      }
+    ]
+  }
+}

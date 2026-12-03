@@ -1,0 +1,157 @@
+package micdoodle8.mods.galacticraft.core.client.gui;
+
+import micdoodle8.mods.galacticraft.core.inventory.ContainerSchematic;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerBuggyBench;
+import micdoodle8.mods.galacticraft.planets.asteroids.inventory.ContainerSchematicAstroMiner;
+import micdoodle8.mods.galacticraft.planets.asteroids.inventory.ContainerSchematicTier3Rocket;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerSchematicCargoRocket;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerSchematicTier2Rocket;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.gui.GuiSchematicAstroMiner;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.gui.GuiSchematicTier3Rocket;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiSchematicCargoRocket;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiSchematicTier2Rocket;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiSchematicBuggy;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiSchematicInput;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerSchematicTier1Rocket;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiSchematicTier1Rocket;
+import micdoodle8.mods.galacticraft.planets.asteroids.inventory.ContainerAstroMinerDock;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.gui.GuiAstroMinerDock;
+import micdoodle8.mods.galacticraft.planets.venus.inventory.ContainerCrashedProbe;
+import micdoodle8.mods.galacticraft.planets.venus.client.gui.GuiCrashedProbe;
+import micdoodle8.mods.galacticraft.planets.venus.inventory.ContainerSolarArrayController;
+import micdoodle8.mods.galacticraft.planets.venus.client.gui.GuiSolarArrayController;
+import micdoodle8.mods.galacticraft.planets.venus.inventory.ContainerGeothermal;
+import micdoodle8.mods.galacticraft.planets.venus.client.gui.GuiGeothermal;
+import micdoodle8.mods.galacticraft.planets.venus.inventory.ContainerLaserTurret;
+import micdoodle8.mods.galacticraft.planets.venus.client.gui.GuiLaserTurret;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerSolar;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerAirLockController;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerCrafting;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiCrafting;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiAirLockController;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiSolar;
+
+import micdoodle8.mods.galacticraft.core.inventory.ContainerCircuitFabricator;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerDeconstructor;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerElectricIngotCompressor;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerIngotCompressor;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerCoalGenerator;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerPainter;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiPainter;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerEnergyStorageModule;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiEnergyStorageModule;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerElectricFurnace;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiElectricFurnace;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiCoalGenerator;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiIngotCompressor;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiElectricIngotCompressor;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiDeconstructor;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiCircuitFabricator;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerOxygenStorageModule;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiOxygenStorageModule;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerOxygenDecompressor;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiOxygenDecompressor;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerOxygenCompressor;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiOxygenCompressor;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerOxygenSealer;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiOxygenSealer;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerOxygenDistributor;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiOxygenDistributor;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerOxygenCollector;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiOxygenCollector;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerRefinery;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiRefinery;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerFuelLoader;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiFuelLoader;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerCargoLoader;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiCargoLoader;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerExtendedInventory;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiExtendedInventory;
+import micdoodle8.mods.galacticraft.api.client.tabs.TabRegistry;
+import micdoodle8.mods.galacticraft.api.client.tabs.InventoryTabVanilla;
+import micdoodle8.mods.galacticraft.core.client.gui.screen.InventoryTabGalacticraft;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerMethaneSynthesizer;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiMethaneSynthesizer;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerGasLiquefier;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiGasLiquefier;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerElectrolyzer;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiWaterElectrolyzer;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerTerraformer;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiTerraformer;
+import micdoodle8.mods.galacticraft.core.GCMachineMenus;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.gui.GuiShortRangeTelepad;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiLaunchController;
+import micdoodle8.mods.galacticraft.planets.asteroids.inventory.ContainerShortRangeTelepad;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerLaunchController;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiLaunchControllerAdvanced;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerLaunchControllerAdvanced;
+import micdoodle8.mods.galacticraft.planets.mars.inventory.ContainerSlimeling;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiSlimelingInventory;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerRocketInventory;
+import micdoodle8.mods.galacticraft.planets.mars.client.gui.GuiCargoRocket;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiRocketInventory;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiParaChest;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerParaChest;
+import micdoodle8.mods.galacticraft.core.client.gui.container.GuiBuggy;
+import micdoodle8.mods.galacticraft.core.inventory.ContainerBuggy;
+import net.minecraft.client.gui.screens.MenuScreens;
+
+public final class GCMachineScreens
+{
+    private GCMachineScreens() {}
+
+    public static void register()
+    {
+        MenuScreens.<ContainerElectricFurnace, GuiElectricFurnace>register(GCMachineMenus.ELECTRIC_FURNACE.get(), GuiElectricFurnace::new);
+        MenuScreens.<ContainerEnergyStorageModule, GuiEnergyStorageModule>register(GCMachineMenus.ENERGY_STORAGE_MODULE.get(), GuiEnergyStorageModule::new);
+        MenuScreens.<ContainerSchematicTier2Rocket, GuiSchematicTier2Rocket>register(GCMachineMenus.TIER_2_WORKBENCH.get(), GuiSchematicTier2Rocket::new);
+        MenuScreens.<ContainerSchematicCargoRocket, GuiSchematicCargoRocket>register(GCMachineMenus.CARGO_WORKBENCH.get(), GuiSchematicCargoRocket::new);
+        MenuScreens.<ContainerSchematicTier3Rocket, GuiSchematicTier3Rocket>register(GCMachineMenus.TIER_3_WORKBENCH.get(), GuiSchematicTier3Rocket::new);
+        MenuScreens.<ContainerSchematicAstroMiner, GuiSchematicAstroMiner>register(GCMachineMenus.ASTRO_MINER_WORKBENCH.get(), GuiSchematicAstroMiner::new);
+        MenuScreens.<ContainerBuggyBench, GuiSchematicBuggy>register(GCMachineMenus.BUGGY_WORKBENCH.get(), GuiSchematicBuggy::new);
+        MenuScreens.<ContainerSchematic, GuiSchematicInput>register(GCMachineMenus.SCHEMATIC_INPUT.get(), GuiSchematicInput::new);
+        MenuScreens.<ContainerSchematicTier1Rocket, GuiSchematicTier1Rocket>register(GCMachineMenus.NASA_WORKBENCH.get(), GuiSchematicTier1Rocket::new);
+        MenuScreens.<ContainerCrafting, GuiCrafting>register(GCMachineMenus.MAGNETIC_CRAFTING_TABLE.get(), GuiCrafting::new);
+        MenuScreens.<ContainerCrashedProbe, GuiCrashedProbe>register(GCMachineMenus.CRASHED_PROBE.get(), GuiCrashedProbe::new);
+        MenuScreens.<ContainerSolarArrayController, GuiSolarArrayController>register(GCMachineMenus.SOLAR_ARRAY_CONTROLLER.get(), GuiSolarArrayController::new);
+        MenuScreens.<ContainerGeothermal, GuiGeothermal>register(GCMachineMenus.GEOTHERMAL_GENERATOR.get(), GuiGeothermal::new);
+        MenuScreens.<ContainerLaserTurret, GuiLaserTurret>register(GCMachineMenus.LASER_TURRET.get(), GuiLaserTurret::new);
+        MenuScreens.<ContainerAirLockController, GuiAirLockController>register(GCMachineMenus.AIR_LOCK_CONTROLLER.get(), GuiAirLockController::new);
+        MenuScreens.<ContainerSolar, GuiSolar>register(GCMachineMenus.SOLAR.get(), GuiSolar::new);
+        MenuScreens.<ContainerPainter, GuiPainter>register(GCMachineMenus.PAINTER.get(), GuiPainter::new);
+        MenuScreens.<ContainerCoalGenerator, GuiCoalGenerator>register(GCMachineMenus.COAL_GENERATOR.get(), GuiCoalGenerator::new);
+        MenuScreens.<ContainerIngotCompressor, GuiIngotCompressor>register(GCMachineMenus.INGOT_COMPRESSOR.get(), GuiIngotCompressor::new);
+        MenuScreens.<ContainerElectricIngotCompressor, GuiElectricIngotCompressor>register(GCMachineMenus.ELECTRIC_COMPRESSOR.get(), GuiElectricIngotCompressor::new);
+        MenuScreens.<ContainerDeconstructor, GuiDeconstructor>register(GCMachineMenus.DECONSTRUCTOR.get(), GuiDeconstructor::new);
+        MenuScreens.<ContainerCircuitFabricator, GuiCircuitFabricator>register(GCMachineMenus.CIRCUIT_FABRICATOR.get(), GuiCircuitFabricator::new);
+        MenuScreens.<ContainerOxygenStorageModule, GuiOxygenStorageModule>register(GCMachineMenus.OXYGEN_STORAGE.get(), GuiOxygenStorageModule::new);
+        MenuScreens.<ContainerOxygenDecompressor, GuiOxygenDecompressor>register(GCMachineMenus.OXYGEN_DECOMPRESSOR.get(), GuiOxygenDecompressor::new);
+        MenuScreens.<ContainerOxygenCompressor, GuiOxygenCompressor>register(GCMachineMenus.OXYGEN_COMPRESSOR.get(), GuiOxygenCompressor::new);
+        MenuScreens.<ContainerOxygenSealer, GuiOxygenSealer>register(GCMachineMenus.OXYGEN_SEALER.get(), GuiOxygenSealer::new);
+        MenuScreens.<ContainerOxygenDistributor, GuiOxygenDistributor>register(GCMachineMenus.OXYGEN_DISTRIBUTOR.get(), GuiOxygenDistributor::new);
+        MenuScreens.<ContainerOxygenCollector, GuiOxygenCollector>register(GCMachineMenus.OXYGEN_COLLECTOR.get(), GuiOxygenCollector::new);
+        MenuScreens.<ContainerRefinery, GuiRefinery>register(GCMachineMenus.REFINERY.get(), GuiRefinery::new);
+        MenuScreens.<ContainerFuelLoader, GuiFuelLoader>register(GCMachineMenus.FUEL_LOADER.get(), GuiFuelLoader::new);
+        MenuScreens.<ContainerAstroMinerDock, GuiAstroMinerDock>register(GCMachineMenus.ASTRO_MINER_DOCK.get(), GuiAstroMinerDock::new);
+        MenuScreens.<ContainerCargoLoader, GuiCargoLoader>register(GCMachineMenus.CARGO_LOADER.get(), GuiCargoLoader::new);
+        if (TabRegistry.getTabList().isEmpty())
+        {
+            TabRegistry.registerTab(new InventoryTabVanilla());
+        }
+        TabRegistry.registerTab(new InventoryTabGalacticraft());
+        TabRegistry.registerScreenListener();
+        MenuScreens.<ContainerExtendedInventory, GuiExtendedInventory>register(GCMachineMenus.EXTENDED_INVENTORY.get(), GuiExtendedInventory::new);
+        MenuScreens.<ContainerMethaneSynthesizer, GuiMethaneSynthesizer>register(GCMachineMenus.METHANE_SYNTHESIZER.get(), GuiMethaneSynthesizer::new);
+        MenuScreens.<ContainerGasLiquefier, GuiGasLiquefier>register(GCMachineMenus.GAS_LIQUEFIER.get(), GuiGasLiquefier::new);
+        MenuScreens.<ContainerElectrolyzer, GuiWaterElectrolyzer>register(GCMachineMenus.ELECTROLYZER.get(), GuiWaterElectrolyzer::new);
+        MenuScreens.<ContainerTerraformer, GuiTerraformer>register(GCMachineMenus.TERRAFORMER.get(), GuiTerraformer::new);
+        MenuScreens.<ContainerBuggy, GuiBuggy>register(GCMachineMenus.BUGGY.get(), GuiBuggy::new);
+        MenuScreens.<ContainerParaChest, GuiParaChest>register(GCMachineMenus.PARACHEST.get(), GuiParaChest::new);
+        MenuScreens.<ContainerRocketInventory, GuiRocketInventory>register(GCMachineMenus.CREW_ROCKET.get(), GuiRocketInventory::new);
+        MenuScreens.<ContainerRocketInventory, GuiCargoRocket>register(GCMachineMenus.CARGO_ROCKET.get(), GuiCargoRocket::new);
+        MenuScreens.<ContainerSlimeling, GuiSlimelingInventory>register(GCMachineMenus.SLIMELING.get(), GuiSlimelingInventory::new);
+        MenuScreens.<ContainerLaunchController, GuiLaunchController>register(GCMachineMenus.LAUNCH_CONTROLLER.get(), GuiLaunchController::new);
+        MenuScreens.<ContainerLaunchControllerAdvanced, GuiLaunchControllerAdvanced>register(GCMachineMenus.ADVANCED_LAUNCH_CONTROLLER.get(), GuiLaunchControllerAdvanced::new);
+        MenuScreens.<ContainerShortRangeTelepad, GuiShortRangeTelepad>register(GCMachineMenus.SHORT_RANGE_TELEPAD.get(), GuiShortRangeTelepad::new);
+    }
+}

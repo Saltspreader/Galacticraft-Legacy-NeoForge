@@ -1,0 +1,29 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftplanets:miner_base"
+  },
+  "pattern": [
+    "XCX",
+    "W W",
+    "XBX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:machine_tiered",
+      "variant": 0
+    },
+    "C": "minecraft:chest",
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 8
+    },
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "desh_plate"
+    }
+  }
+}

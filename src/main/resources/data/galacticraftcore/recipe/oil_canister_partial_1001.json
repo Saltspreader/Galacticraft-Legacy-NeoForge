@@ -1,0 +1,32 @@
+{
+  "result": {
+    "id": "galacticraftcore:oil_canister_partial",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1001
+      }
+    }
+  },
+  "pattern": [
+    "WXW",
+    "WYW",
+    "WZW"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedTin"
+    },
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedSteel"
+    },
+    "Y": "minecraft:glass",
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "result": {
+    "count": 4,
+    "id": "galacticraftcore:glowstone_torch"
+  },
+  "pattern": [
+    "Y",
+    "X"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "stickWood"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "dustGlowstone"
+    }
+  }
+}

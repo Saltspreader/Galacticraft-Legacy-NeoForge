@@ -1,0 +1,13 @@
+{
+  "result": {
+    "id": "galacticraftcore:magnetic_table"
+  },
+  "ingredients": [
+    "minecraft:crafting_table",
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedIron"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

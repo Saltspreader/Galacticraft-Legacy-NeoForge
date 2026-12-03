@@ -1,0 +1,36 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:4}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/electric_furnace"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:8}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftcore:item/cluster_storage"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:12}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/arc_furnace"
+        },
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/energy_storage"
+        }
+      }
+    }
+  }
+}

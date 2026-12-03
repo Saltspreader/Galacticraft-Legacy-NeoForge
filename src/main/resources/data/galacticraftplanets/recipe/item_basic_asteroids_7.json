@@ -1,0 +1,20 @@
+{
+  "result": {
+    "id": "galacticraftplanets:item_basic_asteroids",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 7
+      }
+    }
+  },
+  "pattern": [
+    " X ",
+    "XYX",
+    " X "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "#minecraft:wool",
+    "Y": "minecraft:redstone"
+  }
+}

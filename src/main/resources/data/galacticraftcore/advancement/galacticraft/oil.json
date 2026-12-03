@@ -1,0 +1,31 @@
+{
+    "display": {
+        "title": {
+            "translate": "advancement.galacticraft.oil.title"
+        },
+        "description": {
+            "translate": "advancement.galacticraft.oil.description"
+        },
+        "icon": {
+            "id": "galacticraftcore:bucket_oil"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "in_oil": {
+            "trigger": "minecraft:enter_block",
+            "conditions": {
+                "blocks": "galacticraftcore:crude_oil_still"
+            }
+        }
+    },
+    "requirements": [
+        [
+            "in_oil"
+        ]
+    ],
+    "parent": "galacticraftcore:galacticraft/compressor"
+}

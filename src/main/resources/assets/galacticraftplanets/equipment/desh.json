@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "galacticraftplanets:desh"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "galacticraftplanets:desh"
+      }
+    ]
+  }
+}

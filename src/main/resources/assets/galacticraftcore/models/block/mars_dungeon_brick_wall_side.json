@@ -1,0 +1,8 @@
+{
+  "parent": "galacticraftcore:block/wall_side",
+  "textures": {
+    "wall": "galacticraftplanets:blocks/brick",
+    "wall_bot": "galacticraftplanets:blocks/brick",
+    "wall_top": "galacticraftplanets:blocks/brick"
+  }
+}

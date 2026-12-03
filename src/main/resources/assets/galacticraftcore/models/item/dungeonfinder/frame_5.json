@@ -1,0 +1,6 @@
+{
+  "parent": "galacticraftcore:item/dungeonfinder",
+  "textures": {
+    "layer0": "galacticraftcore:items/dungeonfinder/frame_5"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {"structure": "galacticraftplanets:abandoned_base", "weight": 1}
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 0,
+    "locate_offset": [8, 0, 8],
+    "salt": 10387310
+  }
+}

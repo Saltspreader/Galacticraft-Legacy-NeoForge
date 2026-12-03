@@ -1,0 +1,50 @@
+{
+  "result": {
+    "id": "galacticraftplanets:orion_drive"
+  },
+  "pattern": [
+    "ABC",
+    "DOE",
+    "FGH"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreDiamond"
+    },
+    "B": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreLapis"
+    },
+    "C": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreGold"
+    },
+    "D": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreRedstone"
+    },
+    "E": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreCoal"
+    },
+    "F": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreCheese"
+    },
+    "G": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreDesh"
+    },
+    "H": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "oreIlmenite"
+    },
+    "O": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 8
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "result": {
+    "count": 2,
+    "id": "galacticraftcore:canister"
+  },
+  "pattern": [
+    "X X",
+    "X X",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "tin_ingot"
+    }
+  },
+  "forge:condition": {
+    "type": "galacticraftcore:condition",
+    "data": "can_default"
+  }
+}

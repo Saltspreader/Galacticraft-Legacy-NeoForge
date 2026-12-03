@@ -1,0 +1,27 @@
+{
+  "result": {
+    "id": "galacticraftplanets:basic_item_venus",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 3
+      }
+    }
+  },
+  "pattern": [
+    "   ",
+    "XYX",
+    "   "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftplanets:item_basic_asteroids",
+      "variant": 7
+    },
+    "Y": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "desh_ingot"
+    }
+  }
+}

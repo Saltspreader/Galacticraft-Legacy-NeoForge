@@ -1,0 +1,18 @@
+{
+  "result": {
+    "id": "galacticraftcore:parachute"
+  },
+  "pattern": [
+    "XXX",
+    "Y Y",
+    " Y "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "galacticraftcore:canvas",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "string"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "type": "forge:compound",
+    "children": [
+      {
+        "type": "forge:difference",
+        "base": "galacticraftcore:meteor_chunk",
+        "subtracted": {
+          "type": "forge:nbt",
+          "items": "galacticraftcore:meteor_chunk",
+          "nbt": "{}",
+          "strict": false
+        }
+      },
+      {
+        "type": "forge:nbt",
+        "items": "galacticraftcore:meteor_chunk",
+        "nbt": "{GalacticraftVariant:0}",
+        "strict": false
+      }
+    ]
+  },
+  "result": {
+    "id": "galacticraftcore:meteor_chunk",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  }
+}

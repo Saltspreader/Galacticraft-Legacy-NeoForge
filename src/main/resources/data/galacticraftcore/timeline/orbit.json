@@ -1,0 +1,22 @@
+{
+  "clock": "galacticraftcore:orbit",
+  "period_ticks": 24000,
+  "time_markers": {
+    "minecraft:day": {"show_in_commands": true, "ticks": 1000},
+    "minecraft:noon": {"show_in_commands": true, "ticks": 6000},
+    "minecraft:night": {"show_in_commands": true, "ticks": 13000},
+    "minecraft:midnight": {"show_in_commands": true, "ticks": 18000},
+    "minecraft:wake_up_from_sleep": 0
+  },
+  "tracks": {
+    "minecraft:visual/sun_angle": {
+      "keyframes": [{"ticks": 6000, "value": 360.0}, {"ticks": 6000, "value": 0.0}]
+    },
+    "minecraft:visual/moon_angle": {
+      "keyframes": [{"ticks": 6000, "value": 540.0}, {"ticks": 6000, "value": 180.0}]
+    },
+    "minecraft:visual/star_angle": {
+      "keyframes": [{"ticks": 6000, "value": 360.0}, {"ticks": 6000, "value": 0.0}]
+    }
+  }
+}

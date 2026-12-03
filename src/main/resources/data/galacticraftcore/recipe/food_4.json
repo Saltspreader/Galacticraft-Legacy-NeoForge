@@ -1,0 +1,15 @@
+{
+  "result": {
+    "count": 6,
+    "id": "galacticraftcore:food",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 4
+      }
+    }
+  },
+  "ingredients": [
+    "galacticraftcore:cheese"
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

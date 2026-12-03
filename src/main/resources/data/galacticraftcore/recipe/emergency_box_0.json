@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftcore:emergency_box"
+  },
+  "pattern": [
+    "XYX",
+    "Y Y",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "galacticraftcore:glowstone_torch",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:basic_item",
+      "variant": 7
+    }
+  }
+}

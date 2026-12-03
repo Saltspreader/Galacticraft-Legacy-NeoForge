@@ -1,0 +1,24 @@
+{
+  "result": {
+    "count": 2,
+    "id": "galacticraftcore:basic_item"
+  },
+  "pattern": [
+    "XXX",
+    "YYY",
+    "ZZZ"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:glass",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "waferSolar"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 0
+    }
+  }
+}

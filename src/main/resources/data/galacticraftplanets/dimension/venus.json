@@ -1,0 +1,11 @@
+{
+  "type": "galacticraftplanets:venus",
+  "generator": {
+    "type": "galacticraftplanets:venus",
+    "biome_source": {
+      "flat": "galacticraftplanets:venus_flat",
+      "mountain": "galacticraftplanets:venus_mountain",
+      "valley": "galacticraftplanets:venus_valley"
+    }
+  }
+}

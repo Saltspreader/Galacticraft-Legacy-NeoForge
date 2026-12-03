@@ -1,0 +1,24 @@
+{
+  "result": {
+    "id": "galacticraftplanets:item_basic_asteroids",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 8
+      }
+    }
+  },
+  "pattern": [
+    "XYX",
+    "YZY",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:redstone",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "compressedIron"
+    },
+    "Z": "minecraft:glass_pane"
+  }
+}

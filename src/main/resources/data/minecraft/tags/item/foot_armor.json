@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_boots",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_boots",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_boots",
+      "required": false
+    }
+  ]
+}

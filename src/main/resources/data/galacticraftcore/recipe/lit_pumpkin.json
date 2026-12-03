@@ -1,0 +1,15 @@
+{
+  "result": {
+    "id": "minecraft:jack_o_lantern"
+  },
+  "pattern": [
+    "P  ",
+    "T  ",
+    "   "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:carved_pumpkin",
+    "T": "galacticraftcore:unlit_torch"
+  }
+}

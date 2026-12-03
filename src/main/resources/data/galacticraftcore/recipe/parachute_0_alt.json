@@ -1,0 +1,14 @@
+{
+  "result": {
+    "id": "galacticraftcore:parachute"
+  },
+  "ingredients": [
+    "minecraft:white_dye",
+    {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:parachute",
+      "variant": 0
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

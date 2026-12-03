@@ -1,0 +1,9 @@
+{
+  "type": "galacticraftcore:moon",
+  "generator": {
+    "type": "galacticraftcore:moon",
+    "biome_source": {
+      "biome": "galacticraftcore:moon"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "galacticraftcore:steel_chestplate",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:desh_chestplate",
+      "required": false
+    },
+    {
+      "id": "galacticraftplanets:titanium_chestplate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "result": {
+    "id": "galacticraftcore:canvas"
+  },
+  "pattern": [
+    " XY",
+    "XXX",
+    "YX "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "string"
+    },
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "stickWood"
+    }
+  }
+}

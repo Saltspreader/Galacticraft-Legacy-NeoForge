@@ -1,0 +1,27 @@
+{
+  "result": {
+    "id": "galacticraftplanets:mars_machine"
+  },
+  "pattern": [
+    "XWX",
+    "XZX",
+    "WVW"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "V": "galacticraftcore:oxygen_concentrator",
+    "W": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "desh_plate"
+    },
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "desh_ingot"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:canister",
+      "variant": 0
+    }
+  }
+}

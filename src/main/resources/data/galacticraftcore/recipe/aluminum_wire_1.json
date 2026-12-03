@@ -1,0 +1,28 @@
+{
+  "result": {
+    "id": "galacticraftcore:aluminum_wire",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 1
+      }
+    }
+  },
+  "pattern": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "#minecraft:wool",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "item": "galacticraftcore:aluminum_wire",
+      "variant": 0
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "ingotAluminum"
+    }
+  }
+}

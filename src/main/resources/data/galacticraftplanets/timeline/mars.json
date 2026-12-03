@@ -1,0 +1,148 @@
+{
+  "clock": "galacticraftplanets:mars",
+  "period_ticks": 24660,
+  "time_markers": {
+    "minecraft:day": {
+      "show_in_commands": true,
+      "ticks": 1028
+    },
+    "minecraft:noon": {
+      "show_in_commands": true,
+      "ticks": 6165
+    },
+    "minecraft:night": {
+      "show_in_commands": true,
+      "ticks": 13358
+    },
+    "minecraft:midnight": {
+      "show_in_commands": true,
+      "ticks": 18495
+    },
+    "minecraft:wake_up_from_sleep": 0
+  },
+  "tracks": {
+    "minecraft:visual/sky_light_factor": {
+      "keyframes": [
+        {
+          "ticks": 137,
+          "value": 1.0
+        },
+        {
+          "ticks": 12193,
+          "value": 1.0
+        },
+        {
+          "ticks": 14046,
+          "value": 0.24
+        },
+        {
+          "ticks": 22944,
+          "value": 0.24
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sun_angle": {
+      "keyframes": [
+        {
+          "ticks": 6165,
+          "value": 360
+        },
+        {
+          "ticks": 6165,
+          "value": 0
+        }
+      ],
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      }
+    },
+    "minecraft:visual/moon_angle": {
+      "keyframes": [
+        {
+          "ticks": 6165,
+          "value": 540
+        },
+        {
+          "ticks": 6165,
+          "value": 180
+        }
+      ],
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      }
+    },
+    "minecraft:visual/star_angle": {
+      "keyframes": [
+        {
+          "ticks": 6165,
+          "value": 360
+        },
+        {
+          "ticks": 6165,
+          "value": 0
+        }
+      ],
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      }
+    },
+    "minecraft:gameplay/sky_light_level": {
+      "keyframes": [
+        {
+          "ticks": 137,
+          "value": 1.0
+        },
+        {
+          "ticks": 12193,
+          "value": 1.0
+        },
+        {
+          "ticks": 14046,
+          "value": 0.26666668
+        },
+        {
+          "ticks": 22944,
+          "value": 0.26666668
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/star_brightness": {
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 0.3
+        },
+        {
+          "ticks": 6165,
+          "value": 0.3
+        },
+        {
+          "ticks": 12330,
+          "value": 0.3
+        },
+        {
+          "ticks": 18495,
+          "value": 0.8
+        }
+      ],
+      "modifier": "maximum"
+    }
+  }
+}

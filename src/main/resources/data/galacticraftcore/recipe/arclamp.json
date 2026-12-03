@@ -1,0 +1,19 @@
+{
+  "result": {
+    "id": "galacticraftcore:arclamp"
+  },
+  "pattern": [
+    "XYX",
+    "YZY",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "desh_ingot"
+    },
+    "Y": "minecraft:glowstone_dust",
+    "Z": "galacticraftcore:battery"
+  }
+}

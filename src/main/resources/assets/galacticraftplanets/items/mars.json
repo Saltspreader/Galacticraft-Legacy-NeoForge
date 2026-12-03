@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{GalacticraftVariant:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:block/ore_tin_mars_model"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:custom_data",
+      "value": "{GalacticraftVariant:2}",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "galacticraftplanets:block/ore_desh_mars_model"
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:custom_data",
+        "value": "{GalacticraftVariant:3}",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:block/ore_iron_mars_model"
+        },
+        "on_false": {
+          "type": "minecraft:condition",
+          "property": "minecraft:component",
+          "predicate": "minecraft:custom_data",
+          "value": "{GalacticraftVariant:4}",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "galacticraftplanets:block/cobblestone_model"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:component",
+            "predicate": "minecraft:custom_data",
+            "value": "{GalacticraftVariant:5}",
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "galacticraftplanets:block/mars_surface_model"
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:component",
+              "predicate": "minecraft:custom_data",
+              "value": "{GalacticraftVariant:6}",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "galacticraftplanets:block/mars_middle_model"
+              },
+              "on_false": {
+                "type": "minecraft:condition",
+                "property": "minecraft:component",
+                "predicate": "minecraft:custom_data",
+                "value": "{GalacticraftVariant:7}",
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "galacticraftplanets:block/dungeon_brick_model"
+                },
+                "on_false": {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:component",
+                  "predicate": "minecraft:custom_data",
+                  "value": "{GalacticraftVariant:8}",
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "galacticraftplanets:block/desh_block_model"
+                  },
+                  "on_false": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:component",
+                    "predicate": "minecraft:custom_data",
+                    "value": "{GalacticraftVariant:9}",
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "galacticraftplanets:block/mars_stone_model"
+                    },
+                    "on_false": {
+                      "type": "minecraft:model",
+                      "model": "galacticraftplanets:block/ore_copper_mars_model"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

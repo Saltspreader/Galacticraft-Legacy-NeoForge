@@ -1,0 +1,56 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:damage",
+    "normalize": true,
+    "scale": 6,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/oil_canister_partial_6"
+    },
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/oil_canister_partial_5"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/oil_canister_partial_4"
+        }
+      },
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/oil_canister_partial_3"
+        }
+      },
+      {
+        "threshold": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/oil_canister_partial_2"
+        }
+      },
+      {
+        "threshold": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/oil_canister_partial_1"
+        }
+      },
+      {
+        "threshold": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/oil_canister_partial"
+        }
+      }
+    ]
+  }
+}

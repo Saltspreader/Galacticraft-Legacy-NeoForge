@@ -1,0 +1,26 @@
+{
+  "result": {
+    "id": "galacticraftcore:sensor_glasses"
+  },
+  "pattern": [
+    "ZWZ",
+    "Z Z",
+    "XYX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "gemDiamond"
+    },
+    "X": "galacticraftcore:sensor_lens",
+    "Y": {
+      "type": "galacticraftcore:advanced_metal",
+      "metal": "meteoric_iron_ingot"
+    },
+    "Z": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "string"
+    }
+  }
+}

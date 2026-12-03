@@ -1,0 +1,25 @@
+{
+  "result": {
+    "id": "galacticraftplanets:item_basic_mars",
+    "components": {
+      "minecraft:custom_data": {
+        "GalacticraftVariant": 4
+      }
+    }
+  },
+  "pattern": [
+    "XWX",
+    "XYX",
+    " Z "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": "minecraft:diamond",
+    "X": "minecraft:leather",
+    "Y": {
+      "type": "galacticraftcore:legacy_stack",
+      "ore": "slimeball"
+    },
+    "Z": "minecraft:chest"
+  }
+}

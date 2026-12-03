@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {"structure": "galacticraftplanets:mars_dungeon", "weight": 1}
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 0,
+    "locate_offset": [2, 0, 2],
+    "salt": 10387311
+  }
+}
