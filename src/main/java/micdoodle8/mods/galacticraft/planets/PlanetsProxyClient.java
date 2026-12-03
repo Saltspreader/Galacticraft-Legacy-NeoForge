@@ -10,7 +10,7 @@ package micdoodle8.mods.galacticraft.planets;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsModuleClient;
 import micdoodle8.mods.galacticraft.planets.mars.MarsModuleClient;
 import micdoodle8.mods.galacticraft.planets.venus.VenusModuleClient;
-import net.minecraftforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
 public class PlanetsProxyClient extends PlanetsProxy
 {

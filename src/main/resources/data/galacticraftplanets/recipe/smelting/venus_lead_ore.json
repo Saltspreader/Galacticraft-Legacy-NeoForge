@@ -3,10 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredient": {
-    "type": "forge:nbt",
-    "items": "galacticraftplanets:venus",
-    "nbt": "{GalacticraftVariant:8}",
-    "strict": false
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftplanets:venus",
+    "variant": 8
   },
   "result": {
     "id": "galacticraftplanets:basic_item_venus",

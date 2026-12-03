@@ -7,7 +7,7 @@
 
 package micdoodle8.mods.galacticraft.api.item;
 
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import net.minecraft.world.entity.player.Player;
 
 public interface IPaintable

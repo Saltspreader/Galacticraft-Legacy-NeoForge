@@ -10,14 +10,14 @@ package micdoodle8.mods.galacticraft.core.client.sounds;
 import micdoodle8.mods.galacticraft.core.Constants;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
 
 public final class GCSounds
 {
     private static final DeferredRegister<SoundEvent> SOUNDS =
-            DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Constants.ASSET_PREFIX);
+            DeferredRegister.create(Registries.SOUND_EVENT, Constants.ASSET_PREFIX);
 
     public static final SoundEvent bossDeath = sound("entity.bossdeath");
     public static final SoundEvent bossLaugh = sound("entity.bosslaugh");
@@ -44,8 +44,8 @@ public final class GCSounds
         return sound;
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SOUNDS.register(context.getModBusGroup());
+        SOUNDS.register(modBus);
     }
 }

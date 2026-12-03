@@ -7,10 +7,14 @@
 
 package micdoodle8.mods.galacticraft.core.fluid;
 
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+
+import micdoodle8.mods.galacticraft.core.wrappers.FluidHandlerWrapper;
+
 import micdoodle8.mods.galacticraft.core.network.GalacticraftChannelHandler.TargetPoint;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.fml.LogicalSide;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -29,8 +33,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
 import micdoodle8.mods.galacticraft.api.transmission.grid.IGridNetwork;
@@ -185,7 +189,7 @@ public class FluidNetwork implements IGridNetwork<FluidNetwork, IBufferTransmitt
             return;
         }
 
-        if (buffer.isFluidEqual(stack))
+        if (FluidStack.isSameFluidSameComponents(buffer, stack))
         {
             // Add transmitter fluid to network buffer
             buffer.grow(stack.getAmount());
@@ -279,9 +283,34 @@ public class FluidNetwork implements IGridNetwork<FluidNetwork, IBufferTransmitt
         return totalSend;
     }
 
+    private final SnapshotJournal<FluidStack> fluidJournal = new SnapshotJournal<>()
+    {
+        @Override
+        protected FluidStack createSnapshot()
+        {
+            return buffer == null ? null : buffer.copy();
+        }
+
+        @Override
+        protected void revertToSnapshot(FluidStack snapshot)
+        {
+            buffer = snapshot;
+        }
+    };
+
+    public int insertFluid(FluidStack stack, TransactionContext transaction)
+    {
+        if (emitToBuffer(stack, false) <= 0)
+        {
+            return 0;
+        }
+        this.fluidJournal.updateSnapshots(transaction);
+        return emitToBuffer(stack, true);
+    }
+
     public int emitToBuffer(FluidStack toSend, boolean doTransfer)
     {
-        if (toSend == null || toSend.isEmpty() || (buffer != null && !buffer.isEmpty() && !buffer.isFluidEqual(toSend)))
+        if (toSend == null || toSend.isEmpty() || (buffer != null && !buffer.isEmpty() && !FluidStack.isSameFluidSameComponents(buffer, toSend)))
         {
             return 0;
         }
@@ -474,7 +503,7 @@ public class FluidNetwork implements IGridNetwork<FluidNetwork, IBufferTransmitt
             Fluid fluidToSend = toSend.getFluid();
             for (Direction side : sides)
             {
-                handler = tile.getCapability(ForgeCapabilities.FLUID_HANDLER, side).orElse(null);
+                handler = FluidHandlerWrapper.find(tile, side);
                 if (handler != null && handler.fill(new FluidStack(fluidToSend, 1), FluidAction.SIMULATE) > 0)
                 {
                     handlers.put(side, handler);
@@ -572,7 +601,7 @@ public class FluidNetwork implements IGridNetwork<FluidNetwork, IBufferTransmitt
                     if (!(acceptor instanceof IBufferTransmitter) && acceptor != null)
                     {
                         Direction facing = Direction.from3DDataValue(i).getOpposite();
-                        IFluidHandler handler = acceptor.getCapability(ForgeCapabilities.FLUID_HANDLER, facing).orElse(null);
+                        IFluidHandler handler = FluidHandlerWrapper.find(acceptor, facing);
                         if (handler != null)
                         {
                             BlockPos acceptorPos = tile.getBlockPos().relative(facing.getOpposite());

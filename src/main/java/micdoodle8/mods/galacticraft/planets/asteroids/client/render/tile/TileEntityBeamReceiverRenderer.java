@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids.client.render.tile;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import micdoodle8.mods.galacticraft.planets.asteroids.client.render.NetworkRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -25,7 +27,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityBeamReceiverRenderer implements BlockEntityRenderer<TileEntityBeamReceiver, TileEntityBeamReceiverRenderer.State>
 {
@@ -47,7 +49,7 @@ public final class TileEntityBeamReceiverRenderer implements BlockEntityRenderer
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerBlockEntityRenderer(GCBlockEntities.BEAM_RECEIVER.get(), context -> new TileEntityBeamReceiverRenderer()));
     }
 

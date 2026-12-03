@@ -10,13 +10,13 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "U": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedAluminum"
     },
     "X": "galacticraftcore:air_fan",
     "Y": "galacticraftcore:air_vent",
     "Z": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     }
   }

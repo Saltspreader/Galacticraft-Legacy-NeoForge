@@ -7,14 +7,17 @@
 
 package micdoodle8.mods.galacticraft.core.dimension;
 
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraftforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -101,8 +104,8 @@ public class SpinManager
 
     public static void register()
     {
-        TickEvent.LevelTickEvent.Post.BUS.addListener(event -> {
-            if (event.level() instanceof ServerLevel level)
+        NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> {
+            if (event.getLevel() instanceof ServerLevel level)
             {
                 SpinManager spin = get(level);
                 if (spin != null)
@@ -111,7 +114,7 @@ public class SpinManager
                 }
             }
         });
-        LevelEvent.Unload.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Unload.class, event -> {
             if (event.getLevel() instanceof Level level)
             {
                 BY_LEVEL.remove(level);

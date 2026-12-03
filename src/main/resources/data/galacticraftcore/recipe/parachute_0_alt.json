@@ -5,7 +5,7 @@
   "ingredients": [
     "minecraft:white_dye",
     {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:parachute",
       "variant": 0
     }

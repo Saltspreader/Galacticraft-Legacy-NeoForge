@@ -12,11 +12,11 @@
   "key": {
     "X": "minecraft:glass",
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "waferSolar"
     },
     "Z": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:aluminum_wire",
       "variant": 0
     }

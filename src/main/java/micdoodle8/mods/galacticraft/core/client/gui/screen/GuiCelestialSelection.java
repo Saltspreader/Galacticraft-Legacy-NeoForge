@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.gui.screen;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsModule;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
@@ -1224,7 +1226,7 @@ public class GuiCelestialSelection extends Screen
             }
 
             var event = new CelestialBodyRenderEvent.Pre(body, body.getBodyIcon(), 16);
-            if (!CelestialBodyRenderEvent.Pre.BUS.post(event) && event.celestialBodyTexture != null && event.textureSize > 0)
+            if (!NeoForge.EVENT_BUS.post(event).isCanceled() && event.celestialBodyTexture != null && event.textureSize > 0)
             {
                 Vector3f center = world.transformPosition(this.getCelestialBodyPosition(body));
                 float scale = (1.1F + this.zoom) * (body instanceof IChildBody ? 0.25F : 1F);
@@ -1257,7 +1259,7 @@ public class GuiCelestialSelection extends Screen
                 }
                 this.planetPosMap.put(body, new Vector3f(center.x, center.y, size / 2F));
             }
-            CelestialBodyRenderEvent.Post.BUS.post(new CelestialBodyRenderEvent.Post(body));
+            NeoForge.EVENT_BUS.post(new CelestialBodyRenderEvent.Post(body));
         }
     }
 
@@ -2006,7 +2008,7 @@ public class GuiCelestialSelection extends Screen
                 offset = this.getCelestialBodyPosition(planet.getParentSolarSystem().getMainStar());
             }
             var event = new CelestialBodyRenderEvent.CelestialRingRenderEvent.Pre(body, offset);
-            if (!CelestialBodyRenderEvent.CelestialRingRenderEvent.Pre.BUS.post(event))
+            if (!NeoForge.EVENT_BUS.post(event).isCanceled())
             {
                 float radius = this.getScale(body);
                 if (body == AsteroidsModule.planetAsteroids)
@@ -2031,7 +2033,7 @@ public class GuiCelestialSelection extends Screen
                     this.drawOrbit(graphics, world, offset, radius, color);
                 }
             }
-            CelestialBodyRenderEvent.CelestialRingRenderEvent.Post.BUS.post(
+            NeoForge.EVENT_BUS.post(
                 new CelestialBodyRenderEvent.CelestialRingRenderEvent.Post(body));
         }
     }

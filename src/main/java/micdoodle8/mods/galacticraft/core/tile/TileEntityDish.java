@@ -13,7 +13,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.client.multiplayer.ClientLevel;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.LinkedList;

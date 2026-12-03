@@ -99,41 +99,41 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class GCMachineMenus
 {
     private static final DeferredRegister<MenuType<?>> CORE_TYPES =
-        DeferredRegister.create(ForgeRegistries.MENU_TYPES, Constants.MOD_ID_CORE);
+        DeferredRegister.create(Registries.MENU, Constants.MOD_ID_CORE);
 
-    public static final RegistryObject<MenuType<ContainerExtendedInventory>> EXTENDED_INVENTORY =
-        CORE_TYPES.register("extended_inventory", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerExtendedInventory>> EXTENDED_INVENTORY =
+        CORE_TYPES.register("extended_inventory", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerExtendedInventory(id, inventory.player, new InventoryExtended())));
 
     private static final DeferredRegister<MenuType<?>> TYPES =
-        DeferredRegister.create(ForgeRegistries.MENU_TYPES, Constants.MOD_ID_PLANETS);
+        DeferredRegister.create(Registries.MENU, Constants.MOD_ID_PLANETS);
 
-    public static final RegistryObject<MenuType<ContainerLaunchController>> LAUNCH_CONTROLLER =
-        TYPES.register("launch_controller", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerLaunchController>> LAUNCH_CONTROLLER =
+        TYPES.register("launch_controller", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerLaunchController(id, inventory,
                 requireTile(inventory, buffer.readBlockPos(), TileEntityLaunchController.class))));
 
-    public static final RegistryObject<MenuType<ContainerShortRangeTelepad>> SHORT_RANGE_TELEPAD =
-        TYPES.register("short_range_telepad", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerShortRangeTelepad>> SHORT_RANGE_TELEPAD =
+        TYPES.register("short_range_telepad", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerShortRangeTelepad(id, inventory,
                 requireTile(inventory, buffer.readBlockPos(), TileEntityShortRangeTelepad.class))));
 
-    public static final RegistryObject<MenuType<ContainerLaunchControllerAdvanced>> ADVANCED_LAUNCH_CONTROLLER =
-        TYPES.register("advanced_launch_controller", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerLaunchControllerAdvanced>> ADVANCED_LAUNCH_CONTROLLER =
+        TYPES.register("advanced_launch_controller", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerLaunchControllerAdvanced(id, inventory,
                 requireTile(inventory, buffer.readBlockPos(), TileEntityLaunchController.class))));
 
-    public static final RegistryObject<MenuType<ContainerSlimeling>> SLIMELING =
-        TYPES.register("slimeling", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSlimeling>> SLIMELING =
+        TYPES.register("slimeling", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
         {
             int entityId = buffer.readVarInt();
             if (inventory.player.level().getEntity(entityId) instanceof EntitySlimeling slimeling)
@@ -143,8 +143,8 @@ public final class GCMachineMenus
             throw new IllegalStateException("Expected a Slimeling with entity ID " + entityId);
         }));
 
-    public static final RegistryObject<MenuType<ContainerRocketInventory>> CARGO_ROCKET =
-        TYPES.register("cargo_rocket", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerRocketInventory>> CARGO_ROCKET =
+        TYPES.register("cargo_rocket", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
         {
             int entityId = buffer.readVarInt();
             EnumRocketType rocketType = buffer.readEnum(EnumRocketType.class);
@@ -155,8 +155,8 @@ public final class GCMachineMenus
             throw new IllegalStateException("Expected a cargo rocket with entity ID " + entityId);
         }));
 
-    public static final RegistryObject<MenuType<ContainerRocketInventory>> CREW_ROCKET =
-        TYPES.register("crew_rocket", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerRocketInventory>> CREW_ROCKET =
+        TYPES.register("crew_rocket", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
         {
             int entityId = buffer.readVarInt();
             EnumRocketType rocketType = buffer.readEnum(EnumRocketType.class);
@@ -181,8 +181,8 @@ public final class GCMachineMenus
         }
     }
 
-    public static final RegistryObject<MenuType<ContainerParaChest>> PARACHEST =
-        TYPES.register("parachest", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerParaChest>> PARACHEST =
+        TYPES.register("parachest", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerParaChest(id, inventory, new SimpleContainer(buffer.readVarInt()))));
 
     public static void openParaChest(ServerPlayer player, Container chest, Component title)
@@ -194,8 +194,8 @@ public final class GCMachineMenus
         }
     }
 
-    public static final RegistryObject<MenuType<ContainerBuggy>> BUGGY =
-        TYPES.register("buggy", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerBuggy>> BUGGY =
+        TYPES.register("buggy", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
         {
             int entityId = buffer.readVarInt();
             int cargoModules = buffer.readVarInt();
@@ -220,8 +220,8 @@ public final class GCMachineMenus
         }
     }
 
-    public static final RegistryObject<MenuType<ContainerTerraformer>> TERRAFORMER =
-        TYPES.register("terraformer", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerTerraformer>> TERRAFORMER =
+        TYPES.register("terraformer", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerTerraformer(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityTerraformer.class))));
 
     public static void openTerraformer(ServerPlayer player, TileEntityTerraformer tile)
@@ -230,8 +230,8 @@ public final class GCMachineMenus
             Component.translatable("container.tile_terraformer.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerElectrolyzer>> ELECTROLYZER =
-        TYPES.register("electrolyzer", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerElectrolyzer>> ELECTROLYZER =
+        TYPES.register("electrolyzer", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerElectrolyzer(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityElectrolyzer.class))));
 
     public static void openElectrolyzer(ServerPlayer player, TileEntityElectrolyzer tile)
@@ -240,8 +240,8 @@ public final class GCMachineMenus
             Component.translatable("tile.mars_machine.6.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerGasLiquefier>> GAS_LIQUEFIER =
-        TYPES.register("gas_liquefier", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerGasLiquefier>> GAS_LIQUEFIER =
+        TYPES.register("gas_liquefier", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerGasLiquefier(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityGasLiquefier.class))));
 
     public static void openGasLiquefier(ServerPlayer player, TileEntityGasLiquefier tile)
@@ -250,8 +250,8 @@ public final class GCMachineMenus
             Component.translatable("tile.mars_machine.4.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerMethaneSynthesizer>> METHANE_SYNTHESIZER =
-        TYPES.register("methane_synthesizer", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerMethaneSynthesizer>> METHANE_SYNTHESIZER =
+        TYPES.register("methane_synthesizer", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerMethaneSynthesizer(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityMethaneSynthesizer.class))));
 
     public static void openMethaneSynthesizer(ServerPlayer player, TileEntityMethaneSynthesizer tile)
@@ -260,8 +260,8 @@ public final class GCMachineMenus
             Component.translatable("tile.mars_machine.5.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerCargoLoader>> CARGO_LOADER =
-        CORE_TYPES.register("cargo_loader", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerCargoLoader>> CARGO_LOADER =
+        CORE_TYPES.register("cargo_loader", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
         {
             BlockPos pos = buffer.readBlockPos();
             BlockEntity tile = inventory.player.level().getBlockEntity(pos);
@@ -279,8 +279,8 @@ public final class GCMachineMenus
             tile.getDisplayName()), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerFuelLoader>> FUEL_LOADER =
-        CORE_TYPES.register("fuel_loader", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerFuelLoader>> FUEL_LOADER =
+        CORE_TYPES.register("fuel_loader", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerFuelLoader(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityFuelLoader.class))));
 
     public static void openFuelLoader(ServerPlayer player, TileEntityFuelLoader tile)
@@ -289,8 +289,8 @@ public final class GCMachineMenus
             Component.translatable("container.fuelloader.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerRefinery>> REFINERY =
-        CORE_TYPES.register("refinery", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerRefinery>> REFINERY =
+        CORE_TYPES.register("refinery", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerRefinery(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityRefinery.class))));
 
     public static void openRefinery(ServerPlayer player, TileEntityRefinery tile)
@@ -299,8 +299,8 @@ public final class GCMachineMenus
             Component.translatable("container.refinery.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerOxygenCollector>> OXYGEN_COLLECTOR =
-        CORE_TYPES.register("oxygen_collector", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerOxygenCollector>> OXYGEN_COLLECTOR =
+        CORE_TYPES.register("oxygen_collector", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerOxygenCollector(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityOxygenCollector.class))));
 
     public static void openOxygenCollector(ServerPlayer player, TileEntityOxygenCollector tile)
@@ -309,8 +309,8 @@ public final class GCMachineMenus
             Component.translatable("container.oxygencollector.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerOxygenDistributor>> OXYGEN_DISTRIBUTOR =
-        CORE_TYPES.register("oxygen_distributor", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerOxygenDistributor>> OXYGEN_DISTRIBUTOR =
+        CORE_TYPES.register("oxygen_distributor", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerOxygenDistributor(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityOxygenDistributor.class))));
 
     public static void openOxygenDistributor(ServerPlayer player, TileEntityOxygenDistributor tile)
@@ -319,8 +319,8 @@ public final class GCMachineMenus
             Component.translatable("container.oxygendistributor.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerOxygenSealer>> OXYGEN_SEALER =
-        CORE_TYPES.register("oxygen_sealer", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerOxygenSealer>> OXYGEN_SEALER =
+        CORE_TYPES.register("oxygen_sealer", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerOxygenSealer(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityOxygenSealer.class))));
 
     public static void openOxygenSealer(ServerPlayer player, TileEntityOxygenSealer tile)
@@ -329,8 +329,8 @@ public final class GCMachineMenus
             Component.translatable("container.oxygensealer.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerOxygenCompressor>> OXYGEN_COMPRESSOR =
-        CORE_TYPES.register("oxygen_compressor", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerOxygenCompressor>> OXYGEN_COMPRESSOR =
+        CORE_TYPES.register("oxygen_compressor", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerOxygenCompressor(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityOxygenCompressor.class))));
 
     public static void openOxygenCompressor(ServerPlayer player, TileEntityOxygenCompressor tile)
@@ -339,8 +339,8 @@ public final class GCMachineMenus
             Component.translatable("container.oxygencompressor.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerOxygenDecompressor>> OXYGEN_DECOMPRESSOR =
-        CORE_TYPES.register("oxygen_decompressor", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerOxygenDecompressor>> OXYGEN_DECOMPRESSOR =
+        CORE_TYPES.register("oxygen_decompressor", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerOxygenDecompressor(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityOxygenDecompressor.class))));
 
     public static void openOxygenDecompressor(ServerPlayer player, TileEntityOxygenDecompressor tile)
@@ -349,8 +349,8 @@ public final class GCMachineMenus
             Component.translatable("container.oxygendecompressor.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerElectricFurnace>> ELECTRIC_FURNACE =
-        CORE_TYPES.register("electric_furnace", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerElectricFurnace>> ELECTRIC_FURNACE =
+        CORE_TYPES.register("electric_furnace", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerElectricFurnace(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityElectricFurnace.class))));
 
     public static void openElectricFurnace(ServerPlayer player, TileEntityElectricFurnace tile)
@@ -360,8 +360,8 @@ public final class GCMachineMenus
             Component.translatable(title)), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerEnergyStorageModule>> ENERGY_STORAGE_MODULE =
-        CORE_TYPES.register("energy_storage_module", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerEnergyStorageModule>> ENERGY_STORAGE_MODULE =
+        CORE_TYPES.register("energy_storage_module", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerEnergyStorageModule(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityEnergyStorageModule.class))));
 
     public static void openEnergyStorageModule(ServerPlayer player, TileEntityEnergyStorageModule tile)
@@ -371,8 +371,8 @@ public final class GCMachineMenus
             Component.translatable(title)), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerSchematicTier1Rocket>> NASA_WORKBENCH =
-        CORE_TYPES.register("rocket_workbench", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSchematicTier1Rocket>> NASA_WORKBENCH =
+        CORE_TYPES.register("rocket_workbench", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSchematicTier1Rocket(id, inventory, buffer.readBlockPos())));
 
     public static void openNasaWorkbench(ServerPlayer player, BlockPos pos)
@@ -381,28 +381,28 @@ public final class GCMachineMenus
             Component.translatable("schematic.rocket_t1.name")), pos);
     }
 
-    public static final RegistryObject<MenuType<ContainerBuggyBench>> BUGGY_WORKBENCH =
-        CORE_TYPES.register("buggy_workbench", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerBuggyBench>> BUGGY_WORKBENCH =
+        CORE_TYPES.register("buggy_workbench", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerBuggyBench(id, inventory, buffer.readBlockPos())));
 
-    public static final RegistryObject<MenuType<ContainerSchematic>> SCHEMATIC_INPUT =
-        CORE_TYPES.register("schematic_input", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSchematic>> SCHEMATIC_INPUT =
+        CORE_TYPES.register("schematic_input", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSchematic(id, inventory, buffer.readBlockPos())));
 
-    public static final RegistryObject<MenuType<ContainerSchematicTier2Rocket>> TIER_2_WORKBENCH =
-        TYPES.register("tier_2_workbench", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSchematicTier2Rocket>> TIER_2_WORKBENCH =
+        TYPES.register("tier_2_workbench", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSchematicTier2Rocket(id, inventory, buffer.readBlockPos())));
 
-    public static final RegistryObject<MenuType<ContainerSchematicCargoRocket>> CARGO_WORKBENCH =
-        TYPES.register("cargo_workbench", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSchematicCargoRocket>> CARGO_WORKBENCH =
+        TYPES.register("cargo_workbench", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSchematicCargoRocket(id, inventory, buffer.readBlockPos())));
 
-    public static final RegistryObject<MenuType<ContainerSchematicTier3Rocket>> TIER_3_WORKBENCH =
-        TYPES.register("tier_3_workbench", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSchematicTier3Rocket>> TIER_3_WORKBENCH =
+        TYPES.register("tier_3_workbench", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSchematicTier3Rocket(id, inventory, buffer.readBlockPos())));
 
-    public static final RegistryObject<MenuType<ContainerSchematicAstroMiner>> ASTRO_MINER_WORKBENCH =
-        TYPES.register("astro_miner_workbench", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSchematicAstroMiner>> ASTRO_MINER_WORKBENCH =
+        TYPES.register("astro_miner_workbench", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSchematicAstroMiner(id, inventory, buffer.readBlockPos())));
 
     public static boolean isWorkbenchUsable(Player player, BlockPos pos)
@@ -453,8 +453,8 @@ public final class GCMachineMenus
         }
     }
 
-    public static final RegistryObject<MenuType<ContainerCrafting>> MAGNETIC_CRAFTING_TABLE =
-        CORE_TYPES.register("magnetic_crafting_table", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerCrafting>> MAGNETIC_CRAFTING_TABLE =
+        CORE_TYPES.register("magnetic_crafting_table", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerCrafting(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityCrafting.class))));
 
     public static void openMagneticCraftingTable(ServerPlayer player, TileEntityCrafting tile)
@@ -463,8 +463,8 @@ public final class GCMachineMenus
             Component.translatable("container.magneticcrafting.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerAstroMinerDock>> ASTRO_MINER_DOCK =
-        TYPES.register("astro_miner_dock", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerAstroMinerDock>> ASTRO_MINER_DOCK =
+        TYPES.register("astro_miner_dock", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerAstroMinerDock(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityMinerBase.class))));
 
     public static void openAstroMinerDock(ServerPlayer player, TileEntityMinerBase dock)
@@ -473,8 +473,8 @@ public final class GCMachineMenus
             Component.translatable("tile.miner_base.name")), dock.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerCrashedProbe>> CRASHED_PROBE =
-        TYPES.register("crashed_probe", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerCrashedProbe>> CRASHED_PROBE =
+        TYPES.register("crashed_probe", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerCrashedProbe(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityCrashedProbe.class))));
 
     public static void openCrashedProbe(ServerPlayer player, TileEntityCrashedProbe probe)
@@ -484,8 +484,8 @@ public final class GCMachineMenus
             Component.translatable("container.crashed_probe.name")), probe.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerSolarArrayController>> SOLAR_ARRAY_CONTROLLER =
-        TYPES.register("solar_array_controller", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSolarArrayController>> SOLAR_ARRAY_CONTROLLER =
+        TYPES.register("solar_array_controller", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSolarArrayController(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntitySolarArrayController.class))));
 
     public static void openSolarArrayController(ServerPlayer player, TileEntitySolarArrayController tile)
@@ -494,8 +494,8 @@ public final class GCMachineMenus
             Component.translatable("container.solar_array_controller.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerGeothermal>> GEOTHERMAL_GENERATOR =
-        TYPES.register("geothermal_generator", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerGeothermal>> GEOTHERMAL_GENERATOR =
+        TYPES.register("geothermal_generator", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerGeothermal(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityGeothermalGenerator.class))));
 
     public static void openGeothermalGenerator(ServerPlayer player, TileEntityGeothermalGenerator tile)
@@ -504,8 +504,8 @@ public final class GCMachineMenus
             Component.translatable("container.geothermal_generator.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerLaserTurret>> LASER_TURRET =
-        TYPES.register("laser_turret", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerLaserTurret>> LASER_TURRET =
+        TYPES.register("laser_turret", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerLaserTurret(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityLaserTurret.class))));
 
     public static void openLaserTurret(ServerPlayer player, TileEntityLaserTurret tile)
@@ -514,8 +514,8 @@ public final class GCMachineMenus
             Component.translatable("tile.laser_turret.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerAirLockController>> AIR_LOCK_CONTROLLER =
-        CORE_TYPES.register("air_lock_controller", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerAirLockController>> AIR_LOCK_CONTROLLER =
+        CORE_TYPES.register("air_lock_controller", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
         {
             TileEntityAirLockController controller = requireTile(inventory, buffer.readBlockPos(), TileEntityAirLockController.class);
             controller.ownerName = buffer.readUtf();
@@ -549,8 +549,8 @@ public final class GCMachineMenus
         });
     }
 
-    public static final RegistryObject<MenuType<ContainerSolar>> SOLAR =
-        CORE_TYPES.register("solar", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSolar>> SOLAR =
+        CORE_TYPES.register("solar", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerSolar(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntitySolar.class))));
 
     public static void openSolar(ServerPlayer player, TileEntitySolar tile)
@@ -560,8 +560,8 @@ public final class GCMachineMenus
             Component.translatable(key)), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerPainter>> PAINTER =
-        CORE_TYPES.register("painter", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerPainter>> PAINTER =
+        CORE_TYPES.register("painter", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerPainter(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityPainter.class))));
 
     public static void openPainter(ServerPlayer player, TileEntityPainter tile)
@@ -570,8 +570,8 @@ public final class GCMachineMenus
             Component.translatable("tile.machine3.9.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerCoalGenerator>> COAL_GENERATOR =
-        CORE_TYPES.register("coal_generator", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerCoalGenerator>> COAL_GENERATOR =
+        CORE_TYPES.register("coal_generator", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerCoalGenerator(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityCoalGenerator.class))));
 
     public static void openCoalGenerator(ServerPlayer player, TileEntityCoalGenerator tile)
@@ -580,8 +580,8 @@ public final class GCMachineMenus
             Component.translatable("tile.machine.0.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerIngotCompressor>> INGOT_COMPRESSOR =
-        CORE_TYPES.register("ingot_compressor", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerIngotCompressor>> INGOT_COMPRESSOR =
+        CORE_TYPES.register("ingot_compressor", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerIngotCompressor(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityIngotCompressor.class))));
 
     public static void openIngotCompressor(ServerPlayer player, TileEntityIngotCompressor tile)
@@ -590,8 +590,8 @@ public final class GCMachineMenus
             Component.translatable("tile.machine.3.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerElectricIngotCompressor>> ELECTRIC_COMPRESSOR =
-        CORE_TYPES.register("electric_compressor", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerElectricIngotCompressor>> ELECTRIC_COMPRESSOR =
+        CORE_TYPES.register("electric_compressor", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerElectricIngotCompressor(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityElectricIngotCompressor.class))));
 
     public static void openElectricCompressor(ServerPlayer player, TileEntityElectricIngotCompressor tile)
@@ -601,8 +601,8 @@ public final class GCMachineMenus
             Component.translatable(title)), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerDeconstructor>> DECONSTRUCTOR =
-        CORE_TYPES.register("deconstructor", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerDeconstructor>> DECONSTRUCTOR =
+        CORE_TYPES.register("deconstructor", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerDeconstructor(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityDeconstructor.class))));
 
     public static void openDeconstructor(ServerPlayer player, TileEntityDeconstructor tile)
@@ -611,8 +611,8 @@ public final class GCMachineMenus
             Component.translatable("tile.machine2.10.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerCircuitFabricator>> CIRCUIT_FABRICATOR =
-        CORE_TYPES.register("circuit_fabricator", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerCircuitFabricator>> CIRCUIT_FABRICATOR =
+        CORE_TYPES.register("circuit_fabricator", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerCircuitFabricator(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityCircuitFabricator.class))));
 
     public static void openCircuitFabricator(ServerPlayer player, TileEntityCircuitFabricator tile)
@@ -621,8 +621,8 @@ public final class GCMachineMenus
             Component.translatable("tile.machine2.5.name")), tile.getBlockPos());
     }
 
-    public static final RegistryObject<MenuType<ContainerOxygenStorageModule>> OXYGEN_STORAGE =
-        CORE_TYPES.register("oxygen_storage", () -> IForgeMenuType.create((id, inventory, buffer) ->
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerOxygenStorageModule>> OXYGEN_STORAGE =
+        CORE_TYPES.register("oxygen_storage", () -> IMenuTypeExtension.create((id, inventory, buffer) ->
             new ContainerOxygenStorageModule(id, inventory, requireTile(inventory, buffer.readBlockPos(), TileEntityOxygenStorageModule.class))));
 
     public static void openOxygenStorage(ServerPlayer player, TileEntityOxygenStorageModule tile)
@@ -633,10 +633,10 @@ public final class GCMachineMenus
 
     private GCMachineMenus() {}
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        CORE_TYPES.register(context.getModBusGroup());
-        TYPES.register(context.getModBusGroup());
+        CORE_TYPES.register(modBus);
+        TYPES.register(modBus);
     }
 
     public static void openLaunchController(ServerPlayer player, TileEntityLaunchController controller)

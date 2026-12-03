@@ -8,13 +8,10 @@
 package micdoodle8.mods.galacticraft.core.client.render.entities;
 
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
+import net.neoforged.bus.api.Event;
 
-public final class RotatePlayerEvent extends MutableEvent implements PlayerEvent
+public final class RotatePlayerEvent extends Event
 {
-    public static final EventBus<RotatePlayerEvent> BUS = EventBus.create(RotatePlayerEvent.class);
 
     private final AbstractClientPlayer player;
     public Boolean shouldRotate;
@@ -25,7 +22,6 @@ public final class RotatePlayerEvent extends MutableEvent implements PlayerEvent
         this.player = player;
     }
 
-    @Override
     public AbstractClientPlayer getEntity()
     {
         return this.player;

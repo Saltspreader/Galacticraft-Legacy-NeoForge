@@ -12,7 +12,7 @@ import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.tags.BlockTags;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.EnumSet;
 
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,7 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.BlockPos;
 
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import micdoodle8.mods.miccore.Annotations.NetworkedField;
 

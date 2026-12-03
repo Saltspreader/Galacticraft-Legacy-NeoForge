@@ -8,23 +8,16 @@
 package micdoodle8.mods.galacticraft.core.items;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
-public class ItemCanisterGenericHandler implements IFluidHandlerItem, ICapabilityProvider
+public class ItemCanisterGenericHandler implements IFluidHandlerItem
 {
-    private final LazyOptional<IFluidHandlerItem> capability = LazyOptional.of(() -> this);
     private ItemStack container;
 
     public ItemCanisterGenericHandler(@Nonnull ItemStack container)
@@ -115,7 +108,7 @@ public class ItemCanisterGenericHandler implements IFluidHandlerItem, ICapabilit
     public FluidStack drain(FluidStack resource, FluidAction action)
     {
         FluidStack stored = this.getFluidInTank(0);
-        if (resource.isEmpty() || !stored.isFluidEqual(resource))
+        if (resource.isEmpty() || !FluidStack.isSameFluidSameComponents(stored, resource))
         {
             return FluidStack.EMPTY;
         }
@@ -141,12 +134,7 @@ public class ItemCanisterGenericHandler implements IFluidHandlerItem, ICapabilit
             }
             GCItemData.setLegacyMetadata(this.container, ItemCanisterGeneric.EMPTY - remaining);
         }
-        return new FluidStack(stored, drained);
+        return stored.copyWithAmount(drained);
     }
 
-    @Override
-    public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> capability, @Nullable Direction facing)
-    {
-        return ForgeCapabilities.FLUID_HANDLER_ITEM.orEmpty(capability, this.capability);
-    }
 }

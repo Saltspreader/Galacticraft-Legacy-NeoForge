@@ -7,11 +7,13 @@
 
 package micdoodle8.mods.galacticraft.planets.mars;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.planets.mars.tile.TileEntityCryogenicChamber;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraftforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.List;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -46,8 +48,8 @@ public class MarsModuleClient implements IPlanetsModuleClient
     @Override
     public void preInit()
     {
-        RotatePlayerEvent.BUS.addListener(EventHandlerMars::onPlayerRotate);
-        ViewportEvent.ComputeCameraAngles.BUS.addListener(MarsModuleClient::orientCryogenicCamera);
+        NeoForge.EVENT_BUS.addListener(RotatePlayerEvent.class, EventHandlerMars::onPlayerRotate);
+        NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeCameraAngles.class, MarsModuleClient::orientCryogenicCamera);
 
     }
 

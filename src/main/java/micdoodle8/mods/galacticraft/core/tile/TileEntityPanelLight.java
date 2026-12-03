@@ -17,7 +17,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import java.util.ArrayList;
 
 import net.minecraft.world.level.block.Block;
@@ -32,7 +32,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 
 import micdoodle8.mods.galacticraft.core.network.GalacticraftPacketBuffer;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;

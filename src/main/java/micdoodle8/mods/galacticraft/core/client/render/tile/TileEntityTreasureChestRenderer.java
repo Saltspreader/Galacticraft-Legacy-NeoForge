@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.tile;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -23,7 +25,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityTreasureChestRenderer
     implements BlockEntityRenderer<TileEntityTreasureChest, TileEntityTreasureChestRenderer.RenderState>
@@ -39,7 +41,7 @@ public final class TileEntityTreasureChestRenderer
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
         {
             event.registerBlockEntityRenderer(GCBlockEntities.TREASURE_CHEST.get(), context -> new TileEntityTreasureChestRenderer());
             event.registerBlockEntityRenderer(GCBlockEntities.TREASURE_CHEST_TIER_2.get(), context -> new TileEntityTreasureChestRenderer());

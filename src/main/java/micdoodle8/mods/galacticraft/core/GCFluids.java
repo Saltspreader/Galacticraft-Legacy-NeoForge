@@ -7,10 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core;
 
-import java.util.function.Consumer;
 import micdoodle8.mods.galacticraft.core.blocks.BlockFluidGC;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
@@ -19,14 +17,18 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fluids.ForgeFlowingFluid;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
@@ -51,22 +53,26 @@ import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 public class GCFluids
 {
 
-    private static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_CORE);
-    private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, Constants.MOD_ID_CORE);
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Constants.MOD_ID_CORE);
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MOD_ID_CORE);
+    private static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_CORE);
+    private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, Constants.MOD_ID_CORE);
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, Constants.MOD_ID_CORE);
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_CORE);
 
     public static final Petroleum OIL = new Petroleum("oil", "crude_oil_still", 800, 1500, 8, false);
     public static final Petroleum FUEL = new Petroleum("fuel", "fuel", 400, 900, 5, true);
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        var bus = context.getModBusGroup();
+        var bus = modBus;
         TYPES.register(bus);
         FLUIDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
-        FMLCommonSetupEvent.getBus(bus).addListener(event -> event.enqueueWork(() -> {
+        registerClientTextures(modBus, OIL.type, id("blocks/fluids/oil_still"),
+                id("blocks/fluids/oil_flow"), id("textures/misc/underoil.png"));
+        registerClientTextures(modBus, FUEL.type, id("blocks/fluids/fuel_still"),
+                id("blocks/fluids/fuel_flow"), id("textures/misc/underfuel.png"));
+        bus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
             var bucketBehavior = DispenserBlock.DISPENSER_REGISTRY.get(Items.WATER_BUCKET);
             DispenserBlock.registerBehavior(OIL.bucket.get(), bucketBehavior);
             DispenserBlock.registerBehavior(FUEL.bucket.get(), bucketBehavior);
@@ -74,45 +80,57 @@ public class GCFluids
         }));
     }
 
-    public static final class Petroleum
+    public static void registerClientTextures(IEventBus modBus, DeferredHolder<FluidType, FluidType> type,
+            Identifier still, Identifier flowing, Identifier overlay)
     {
-        private final RegistryObject<FluidType> type;
-        public final RegistryObject<ForgeFlowingFluid.Source> source;
-        private final RegistryObject<ForgeFlowingFluid.Flowing> flowing;
-        public final RegistryObject<BlockFluidGC> block;
-        public final RegistryObject<Item> bucket;
-
-        private Petroleum(String name, String blockName, int density, int viscosity, int tickRate, boolean fuel)
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
-            this.type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create().density(density).viscosity(viscosity))
-            {
-                @Override
-                public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer)
-                {
-                    consumer.accept(new IClientFluidTypeExtensions()
+            ClientTextures.register(modBus, type, still, flowing, overlay);
+        }
+    }
+
+    private static final class ClientTextures
+    {
+        private static void register(IEventBus modBus, DeferredHolder<FluidType, FluidType> type,
+                Identifier still, Identifier flowing, Identifier overlay)
+        {
+            modBus.addListener(RegisterClientExtensionsEvent.class, event ->
+                    event.registerFluidType(new IClientFluidTypeExtensions()
                     {
                         @Override
                         public Identifier getStillTexture()
                         {
-                            return id("blocks/fluids/" + name + "_still");
+                            return still;
                         }
 
                         @Override
                         public Identifier getFlowingTexture()
                         {
-                            return id("blocks/fluids/" + name + "_flow");
+                            return flowing;
                         }
 
                         @Override
                         public Identifier getRenderOverlayTexture(Minecraft minecraft)
                         {
-                            return id("textures/misc/under" + name + ".png");
+                            return overlay;
                         }
-                    });
-                }
-            });
-            this.source = FLUIDS.register(name, () -> new ForgeFlowingFluid.Source(this.fluidProperties(tickRate)));
-            this.flowing = FLUIDS.register("flowing_" + name, () -> new ForgeFlowingFluid.Flowing(this.fluidProperties(tickRate)));
+                    }, type));
+        }
+    }
+
+    public static final class Petroleum
+    {
+        private final DeferredHolder<FluidType, FluidType> type;
+        public final DeferredHolder<Fluid, BaseFlowingFluid.Source> source;
+        private final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing;
+        public final DeferredHolder<Block, BlockFluidGC> block;
+        public final DeferredHolder<Item, Item> bucket;
+
+        private Petroleum(String name, String blockName, int density, int viscosity, int tickRate, boolean fuel)
+        {
+            this.type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create().density(density).viscosity(viscosity)));
+            this.source = FLUIDS.register(name, () -> new BaseFlowingFluid.Source(this.fluidProperties(tickRate)));
+            this.flowing = FLUIDS.register("flowing_" + name, () -> new BaseFlowingFluid.Flowing(this.fluidProperties(tickRate)));
             this.block = BLOCKS.register(blockName, () -> new BlockFluidGC(this.source.get(), fuel,
                 BlockUtil.properties(Constants.MOD_ID_CORE, blockName).mapColor(MapColor.COLOR_BROWN)
                     .noCollision().replaceable().strength(100F).noLootTable().liquid()));
@@ -121,9 +139,9 @@ public class GCFluids
                 new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(bucketName))).stacksTo(1)));
         }
 
-        private ForgeFlowingFluid.Properties fluidProperties(int tickRate)
+        private BaseFlowingFluid.Properties fluidProperties(int tickRate)
         {
-            return new ForgeFlowingFluid.Properties(this.type, this.source, this.flowing).block(this.block).bucket(this.bucket)
+            return new BaseFlowingFluid.Properties(this.type, this.source, this.flowing).block(this.block).bucket(this.bucket)
                 .slopeFindDistance(2).levelDecreasePerBlock(3).tickRate(tickRate);
         }
     }

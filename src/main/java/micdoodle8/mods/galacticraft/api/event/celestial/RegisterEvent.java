@@ -8,13 +8,11 @@
 package micdoodle8.mods.galacticraft.api.event.celestial;
 
 import micdoodle8.mods.galacticraft.api.galaxies.ICelestial;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
-import net.minecraftforge.fml.ModContainer;
+import net.neoforged.bus.api.Event;
+import net.neoforged.fml.ModContainer;
 
-public final class RegisterEvent extends MutableEvent
+public final class RegisterEvent extends Event
 {
-    public static final EventBus<RegisterEvent> BUS = EventBus.create(RegisterEvent.class);
 
     public ICelestial celestialObject;
 

@@ -10,21 +10,21 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "V": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:aluminum_wire",
       "variant": 0
     },
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     },
     "X": "minecraft:anvil",
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedBronze"
     },
     "Z": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "waferAdvanced"
     }
   }

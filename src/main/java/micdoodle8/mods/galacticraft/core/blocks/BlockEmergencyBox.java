@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import micdoodle8.mods.galacticraft.api.block.IBlockFaceSupport;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -40,7 +40,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import micdoodle8.mods.galacticraft.api.block.IPartialSealableBlock;
 import micdoodle8.mods.galacticraft.core.items.IShiftDescription;

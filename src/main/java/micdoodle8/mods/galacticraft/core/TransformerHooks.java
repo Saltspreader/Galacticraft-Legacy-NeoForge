@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.core.dimension.GCWorldProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.core.Direction;
@@ -251,7 +253,7 @@ public class TransformerHooks
 
     public static void renderFootprints(float partialTicks)
     {
-        ClientProxyCore.EventSpecialRender.BUS.post(new ClientProxyCore.EventSpecialRender(partialTicks));
+        NeoForge.EVENT_BUS.post(new ClientProxyCore.EventSpecialRender(partialTicks));
     }
 
     public static double getCameraZoom(double previous)

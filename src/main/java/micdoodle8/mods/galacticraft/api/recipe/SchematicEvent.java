@@ -9,15 +9,14 @@ package micdoodle8.mods.galacticraft.api.recipe;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
+import net.neoforged.bus.api.Event;
 
 /**
  * These events are used internally to perform actions when Galacticraft is
  * installed, without needing to include unnecessary classes. There is no need
  * to subscribe to these events.
  */
-public abstract class SchematicEvent extends MutableEvent
+public abstract class SchematicEvent extends Event
 {
 
     public ISchematicPage page;
@@ -29,7 +28,6 @@ public abstract class SchematicEvent extends MutableEvent
 
     public static final class Unlock extends SchematicEvent
     {
-        public static final EventBus<Unlock> BUS = EventBus.create(Unlock.class);
 
         public ServerPlayer player;
 
@@ -42,7 +40,6 @@ public abstract class SchematicEvent extends MutableEvent
 
     public static final class FlipPage extends SchematicEvent
     {
-        public static final EventBus<FlipPage> BUS = EventBus.create(FlipPage.class);
 
         public int index;
         public int direction;

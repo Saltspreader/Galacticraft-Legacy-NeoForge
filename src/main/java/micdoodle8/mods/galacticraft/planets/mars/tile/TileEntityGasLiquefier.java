@@ -7,19 +7,21 @@
 
 package micdoodle8.mods.galacticraft.planets.mars.tile;
 
+import java.util.List;
+
 import micdoodle8.mods.galacticraft.core.fluid.GCProcessFluids;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.ArrayList;
 import micdoodle8.mods.galacticraft.annotations.ForRemoval;
 import micdoodle8.mods.galacticraft.annotations.ReplaceWith;
@@ -52,8 +54,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 public class TileEntityGasLiquefier extends TileBaseElectricBlockWithInventory implements IDisableableMachine, IFluidHandlerWrapper, IOxygenReceiver
@@ -200,7 +202,7 @@ public class TileEntityGasLiquefier extends TileBaseElectricBlockWithInventory i
                     }
                 } else
                 {
-                    FluidStack liquid = net.minecraftforge.fluids.FluidUtil.getFluidContained(inputCanister).orElse(FluidStack.EMPTY);
+                    FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(inputCanister).orElse(FluidStack.EMPTY);
                     if (liquid != null && liquid.getAmount() > 0)
                     {
                         String inputName = FluidRegistryLookup.name(liquid);
@@ -615,7 +617,7 @@ public class TileEntityGasLiquefier extends TileBaseElectricBlockWithInventory i
 
         if (from == getGasInputDirection().getOpposite())
         {
-            if (resource != null && resource.isFluidEqual(this.liquidTank.getFluid()))
+            if (resource != null && FluidStack.isSameFluidSameComponents(resource, this.liquidTank.getFluid()))
             {
                 return this.liquidTank.drain(resource.getAmount(), doDrain ? FluidAction.EXECUTE : FluidAction.SIMULATE);
             }
@@ -665,6 +667,12 @@ public class TileEntityGasLiquefier extends TileBaseElectricBlockWithInventory i
         }
 
         return used;
+    }
+
+    @Override
+    public List<FluidTank> getTransferTanks()
+    {
+        return List.of(gasTank, liquidTank);
     }
 
     @Override

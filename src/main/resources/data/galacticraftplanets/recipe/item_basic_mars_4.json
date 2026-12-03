@@ -17,7 +17,7 @@
     "W": "minecraft:diamond",
     "X": "minecraft:leather",
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "slimeball"
     },
     "Z": "minecraft:chest"

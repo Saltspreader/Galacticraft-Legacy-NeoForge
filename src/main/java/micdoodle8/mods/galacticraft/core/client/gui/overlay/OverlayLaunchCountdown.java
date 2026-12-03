@@ -7,22 +7,23 @@
 
 package micdoodle8.mods.galacticraft.core.client.gui.overlay;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase;
 import micdoodle8.mods.galacticraft.core.Constants;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
-import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 public final class OverlayLaunchCountdown
 {
     public static void register()
     {
-        AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().addAbove(
-                ForgeLayeredDraw.PRE_SLEEP_STACK,
-                Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "launch_countdown"), ForgeLayeredDraw.CAMERA_OVERLAY, OverlayLaunchCountdown::extractHud));
+        GalacticraftCore.modEventBus().addListener(RegisterGuiLayersEvent.class, event -> event.registerAbove(
+                VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "launch_countdown"), OverlayLaunchCountdown::extractHud));
     }
 
     private static void extractHud(GuiGraphicsExtractor graphics, DeltaTracker delta)

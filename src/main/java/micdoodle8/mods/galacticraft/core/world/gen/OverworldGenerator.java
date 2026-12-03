@@ -23,8 +23,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class OverworldGenerator implements Feature
 {
@@ -38,9 +38,9 @@ public final class OverworldGenerator implements Feature
         TYPES.register("overworld_ores", () -> CODEC);
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        TYPES.register(context.getModBusGroup());
+        TYPES.register(modBus);
     }
 
     @Override

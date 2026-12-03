@@ -7,12 +7,18 @@
 
 package micdoodle8.mods.galacticraft.core.tick;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
 import micdoodle8.mods.galacticraft.planets.asteroids.entities.EntityAstroMiner;
 import micdoodle8.mods.galacticraft.planets.asteroids.client.sounds.SoundUpdaterMiner;
 import micdoodle8.mods.galacticraft.core.client.sounds.SoundUpdaterRocket;
 import net.minecraft.world.entity.EquipmentSlot;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -28,9 +34,8 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.LevelEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
@@ -39,7 +44,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
 import micdoodle8.mods.galacticraft.api.item.ISensorGlassesArmor;
@@ -203,13 +208,13 @@ public class TickHandlerClient
     public static void register()
     {
         TickHandlerClient handler = new TickHandlerClient();
-        TickEvent.ClientTickEvent.Pre.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Pre.class, event -> {
             tickFluidNetworks();
             handler.onClientTick();
         });
-        TickEvent.RenderTickEvent.Pre.BUS.addListener(handler::onRenderTick);
-        ScreenEvent.Init.Post.BUS.addListener(handler::onScreenInitialized);
-        LevelEvent.Unload.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, handler::onRenderTick);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, handler::onScreenInitialized);
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Unload.class, event -> {
             if (event.getLevel() instanceof ClientLevel)
             {
                 clearLiquidNetworks();
@@ -229,7 +234,7 @@ public class TickHandlerClient
         }
     }
 
-    private void onRenderTick(TickEvent.RenderTickEvent.Pre event)
+    private void onRenderTick(RenderFrameEvent.Pre event)
     {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -238,7 +243,7 @@ public class TickHandlerClient
             return;
         }
 
-        float partialTick = event.timer().getGameTimeDeltaPartialTick(false);
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         ClientProxyCore.playerPosX = player.xo + (player.getX() - player.xo) * partialTick;
         ClientProxyCore.playerPosY = player.yo + (player.getY() - player.yo) * partialTick;
         ClientProxyCore.playerPosZ = player.zo + (player.getZ() - player.zo) * partialTick;

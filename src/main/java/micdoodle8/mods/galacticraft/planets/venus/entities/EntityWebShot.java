@@ -23,7 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 
 public class EntityWebShot extends Projectile
 {
@@ -69,7 +69,7 @@ public class EntityWebShot extends Projectile
         }
 
         HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-        if (hit.getType() != HitResult.Type.MISS && !ForgeEventFactory.onProjectileImpact(this, hit))
+        if (hit.getType() != HitResult.Type.MISS && !EventHooks.onProjectileImpact(this, hit))
         {
             this.hitTargetOrDeflectSelf(hit);
             if (this.isRemoved())

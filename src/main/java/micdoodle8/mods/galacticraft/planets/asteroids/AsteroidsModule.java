@@ -7,8 +7,10 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.lang.reflect.Method;
 import java.util.List;
 import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
@@ -52,9 +54,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public class AsteroidsModule implements IPlanetsModule
 {
@@ -65,7 +67,7 @@ public class AsteroidsModule implements IPlanetsModule
     @Override
     public void preInit()
     {
-        RegisterCommandsEvent.BUS.addListener(commands -> new CommandGCAstroMiner().register(commands.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, commands -> new CommandGCAstroMiner().register(commands.getDispatcher()));
         AsteroidsModule.planetAsteroids = new Planet("asteroids").setParentSolarSystem(GalacticraftCore.solarSystemSol);
     }
 

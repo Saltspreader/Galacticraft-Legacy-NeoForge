@@ -27,7 +27,7 @@ import net.minecraft.util.Mth;
 import micdoodle8.mods.galacticraft.core.util.GCMath;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -79,7 +79,7 @@ public class EntityEvolvedSkeleton extends Skeleton implements IEntityBreathable
         }
 
         this.needsSync = true;
-        ForgeHooks.onLivingJump(this);
+        CommonHooks.onLivingJump(this);
     }
 
     protected void addRandomDrop()

@@ -12,7 +12,7 @@
     "X": "minecraft:glass_pane",
     "Y": "galacticraftcore:glowstone_torch",
     "Z": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     }
   }

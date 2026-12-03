@@ -21,7 +21,7 @@ import micdoodle8.mods.galacticraft.planets.asteroids.client.gui.GuiSchematicTie
 import micdoodle8.mods.galacticraft.planets.asteroids.client.gui.GuiSchematicAstroMiner;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import micdoodle8.mods.galacticraft.planets.GuiIdsPlanets;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import net.minecraft.network.chat.Component;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntityTieredRocket;
 import micdoodle8.mods.galacticraft.api.recipe.ISchematicPage;

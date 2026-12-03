@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.tile;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -23,7 +25,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityDishRenderer implements BlockEntityRenderer<TileEntityDish, TileEntityDishRenderer.State>
 {
@@ -45,7 +47,7 @@ public final class TileEntityDishRenderer implements BlockEntityRenderer<TileEnt
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerBlockEntityRenderer(GCBlockEntities.RADIO_TELESCOPE.get(), context -> new TileEntityDishRenderer()));
     }
 

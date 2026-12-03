@@ -15,7 +15,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "Y": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "meteoric_iron_ingot"
     }
   }

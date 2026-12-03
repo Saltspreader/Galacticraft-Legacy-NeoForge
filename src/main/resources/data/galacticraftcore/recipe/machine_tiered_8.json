@@ -15,16 +15,16 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:machine_tiered",
       "variant": 0
     },
     "S": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     },
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "waferAdvanced"
     }
   }

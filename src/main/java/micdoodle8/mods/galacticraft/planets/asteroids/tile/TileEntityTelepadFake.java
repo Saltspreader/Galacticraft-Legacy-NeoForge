@@ -12,7 +12,7 @@ import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import micdoodle8.mods.galacticraft.annotations.ForRemoval;

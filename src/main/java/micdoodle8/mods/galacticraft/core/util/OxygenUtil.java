@@ -7,9 +7,10 @@
 
 package micdoodle8.mods.galacticraft.core.util;
 
+import micdoodle8.mods.galacticraft.core.wrappers.FluidHandlerWrapper;
+
 import micdoodle8.mods.galacticraft.core.dimension.GCOrbit;
 import micdoodle8.mods.galacticraft.api.block.IBlockFaceSupport;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import net.minecraft.client.Minecraft;
@@ -489,7 +490,7 @@ public class OxygenUtil
                 connectable = ignoreConnect || ((IConnector) tileEntity).canConnect(direction.getOpposite(), NetworkType.FLUID);
             } else if (tileEntity != null)
             {
-                connectable = tileEntity.getCapability(ForgeCapabilities.FLUID_HANDLER, direction.getOpposite()).isPresent();
+                connectable = FluidHandlerWrapper.find(tileEntity, direction.getOpposite()) != null;
             }
 
             if (connectable)

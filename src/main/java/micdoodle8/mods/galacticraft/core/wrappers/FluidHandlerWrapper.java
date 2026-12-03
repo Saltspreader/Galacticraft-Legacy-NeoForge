@@ -7,12 +7,11 @@
 
 package micdoodle8.mods.galacticraft.core.wrappers;
 
-import java.util.HashMap;
-import java.util.Map;
 import net.minecraft.core.Direction;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public final class FluidHandlerWrapper implements IFluidHandler
 {
@@ -57,7 +56,7 @@ public final class FluidHandlerWrapper implements IFluidHandler
     {
         FluidTankSnapshot tank = this.tank(index);
         return tank != null && !resource.isEmpty() && this.wrapper.canFill(this.side, resource.getFluid())
-            && (tank.fluid() == null || tank.fluid().isEmpty() || tank.fluid().isFluidEqual(resource));
+            && (tank.fluid() == null || tank.fluid().isEmpty() || FluidStack.isSameFluidSameComponents(tank.fluid(), resource));
     }
 
     @Override
@@ -89,20 +88,16 @@ public final class FluidHandlerWrapper implements IFluidHandler
         return drained == null ? FluidStack.EMPTY : drained;
     }
 
-    public static final class Sided
+    public static IFluidHandler find(BlockEntity entity, Direction side)
     {
-        private final Map<Direction, LazyOptional<IFluidHandler>> handlers = new HashMap<>();
-
-        public LazyOptional<IFluidHandler> get(IFluidHandlerWrapper wrapper, Direction side)
+        if (entity == null || entity.isRemoved() || entity.getLevel() == null)
         {
-            return this.handlers.computeIfAbsent(side, key -> LazyOptional.of(() -> new FluidHandlerWrapper(wrapper, key)));
+            return null;
         }
-
-        public void invalidate()
+        if (entity instanceof IFluidHandlerWrapper local)
         {
-            var invalidated = java.util.List.copyOf(this.handlers.values());
-            this.handlers.clear();
-            invalidated.forEach(LazyOptional::invalidate);
+            return new FluidHandlerWrapper(local, side);
         }
+        return FluidUtil.getFluidHandler(entity.getLevel(), entity.getBlockPos(), side).orElse(null);
     }
 }

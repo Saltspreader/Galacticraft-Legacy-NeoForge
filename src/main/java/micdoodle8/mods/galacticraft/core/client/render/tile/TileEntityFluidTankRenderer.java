@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.tile;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
@@ -25,9 +27,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class TileEntityFluidTankRenderer
     implements BlockEntityRenderer<TileEntityFluidTank, TileEntityFluidTankRenderer.RenderState>
@@ -43,7 +45,7 @@ public final class TileEntityFluidTankRenderer
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerBlockEntityRenderer(GCBlockEntities.FLUID_TANK.get(), context -> new TileEntityFluidTankRenderer(context.sprites())));
     }
 

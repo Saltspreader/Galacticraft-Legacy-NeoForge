@@ -9,12 +9,12 @@
   },
   "ingredients": [
     {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftplanets:walkway",
       "variant": 0
     },
     {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:aluminum_wire",
       "variant": 1
     }

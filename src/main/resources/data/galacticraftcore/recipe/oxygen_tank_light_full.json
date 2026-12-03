@@ -15,12 +15,12 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "X": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:canister",
       "variant": 0
     },
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedCopper"
     },
     "Z": "minecraft:lime_wool"

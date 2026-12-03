@@ -7,8 +7,10 @@
     "minecraft:coal"
   ],
   "type": "minecraft:crafting_shapeless",
-  "forge:condition": {
-    "type": "galacticraftcore:condition",
-    "data": "aa_loaded"
-  }
+  "neoforge:conditions": [
+    {
+      "type": "galacticraftcore:condition",
+      "data": "aa_loaded"
+    }
+  ]
 }

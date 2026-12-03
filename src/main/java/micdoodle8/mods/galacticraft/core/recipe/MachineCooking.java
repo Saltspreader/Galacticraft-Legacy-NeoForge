@@ -25,7 +25,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.ForgeEventFactory;
 
 public final class MachineCooking
 {
@@ -73,8 +72,7 @@ public final class MachineCooking
             .withParameter(LootContextParams.CONTAINER, machine)
             .create(LootContextParamSets.CONTAINER_PROCESS);
         LootContext context = new LootContext.Builder(params).create(Optional.empty());
-        int vanillaTime = ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
-        return ForgeEventFactory.getItemBurnTime(stack, vanillaTime, RecipeType.SMELTING);
+        return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
     }
 
     public static <T extends BlockEntity & Container> boolean isFuel(T machine, ItemStack stack)

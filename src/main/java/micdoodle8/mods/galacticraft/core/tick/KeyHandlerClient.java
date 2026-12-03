@@ -7,6 +7,10 @@
 
 package micdoodle8.mods.galacticraft.core.tick;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntityAutoRocket;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase.EnumLaunchPhase;
@@ -26,8 +30,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import com.mojang.blaze3d.platform.InputConstants;
 
 public final class KeyHandlerClient
@@ -38,8 +41,8 @@ public final class KeyHandlerClient
 
     public static void register()
     {
-        RegisterKeyMappingsEvent.BUS.addListener(KeyHandlerClient::registerMappings);
-        TickEvent.ClientTickEvent.Post.BUS.addListener(event -> tick());
+        GalacticraftCore.modEventBus().addListener(RegisterKeyMappingsEvent.class, KeyHandlerClient::registerMappings);
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> tick());
     }
 
     private static void registerMappings(RegisterKeyMappingsEvent event)

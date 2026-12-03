@@ -8,7 +8,7 @@
 package micdoodle8.mods.galacticraft.planets.venus;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.List;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import micdoodle8.mods.galacticraft.core.Constants;

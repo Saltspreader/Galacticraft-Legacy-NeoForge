@@ -5,12 +5,12 @@
   },
   "ingredients": [
     {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftplanets:asteroids_block",
       "variant": 1
     },
     {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftplanets:asteroids_block",
       "variant": 2
     }

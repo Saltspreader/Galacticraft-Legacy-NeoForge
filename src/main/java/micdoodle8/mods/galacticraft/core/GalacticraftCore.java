@@ -7,18 +7,25 @@
 
 package micdoodle8.mods.galacticraft.core;
 
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import micdoodle8.mods.galacticraft.core.entities.player.PlayerServer;
 import net.minecraft.world.level.Level;
 import micdoodle8.mods.galacticraft.core.dimension.SpinManager;
 import net.minecraft.core.registries.Registries;
-import net.minecraftforge.registries.RegisterEvent;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.minecraft.server.level.ServerPlayer;
 import micdoodle8.mods.galacticraft.planets.venus.event.EventHandlerVenus;
 import micdoodle8.mods.galacticraft.planets.asteroids.event.AsteroidsEventHandler;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
-import net.minecraftforge.event.TickEvent;
 import micdoodle8.mods.galacticraft.planets.mars.blocks.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 import micdoodle8.mods.galacticraft.planets.venus.VenusBlocks;
@@ -40,7 +47,7 @@ import micdoodle8.mods.galacticraft.core.blocks.BlockFallenMeteor;
 import micdoodle8.mods.galacticraft.core.client.render.entities.RenderMeteor;
 import micdoodle8.mods.galacticraft.core.client.render.entities.RenderFlag;
 import micdoodle8.mods.galacticraft.core.client.render.entities.RenderSchematic;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import micdoodle8.mods.galacticraft.core.client.render.entities.RenderMeteorChunk;
 import micdoodle8.mods.galacticraft.core.client.render.tile.TileEntityScreenRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.tile.TileEntityPanelLightRenderer;
@@ -71,11 +78,10 @@ import micdoodle8.mods.galacticraft.core.recipe.IngredientAdvancedMetal;
 import micdoodle8.mods.galacticraft.core.recipe.IngredientSilicon;
 import micdoodle8.mods.galacticraft.core.recipe.LegacyStackIngredient;
 import micdoodle8.mods.galacticraft.planets.asteroids.recipe.CanisterRecipes;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import micdoodle8.mods.galacticraft.core.recipe.NasaWorkbenchRecipes;
-import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
 import micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlaySensorGlasses;
 import micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlayOxygenTanks;
 import micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlayLaunchCountdown;
@@ -100,23 +106,24 @@ import micdoodle8.mods.galacticraft.planets.mars.client.render.entity.RenderCree
 import micdoodle8.mods.galacticraft.planets.mars.client.render.entity.RenderSlimeling;
 import micdoodle8.mods.galacticraft.planets.mars.client.render.entity.RenderSludgeling;
 import micdoodle8.mods.galacticraft.planets.mars.EventHandlerMars;
-import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 import micdoodle8.mods.galacticraft.core.client.render.tile.TileEntityBubbleProviderRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import micdoodle8.mods.galacticraft.planets.asteroids.client.render.entity.RenderTier3Rocket;
 import micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlayRocket;
 import micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlayDockingRocket;
-import net.minecraftforge.event.AnvilUpdateEvent;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import micdoodle8.mods.galacticraft.core.items.ItemGCArmor;
 import micdoodle8.mods.galacticraft.planets.venus.VenusAcid;
 import micdoodle8.mods.galacticraft.planets.mars.MarsSludge;
 import micdoodle8.mods.galacticraft.core.fluid.GCProcessFluids;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.io.File;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.FMLPaths;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -132,18 +139,16 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.Identifier;
 
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.minecraft.client.player.LocalPlayer;
 import micdoodle8.mods.galacticraft.core.entities.player.GCCapabilities;
-import micdoodle8.mods.galacticraft.core.entities.player.CapabilityProviderStatsClient;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 import micdoodle8.mods.galacticraft.annotations.ReplaceWith;
 import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
@@ -273,32 +278,40 @@ public class GalacticraftCore
 
     public static GalacticLog                logger;
 
-    public GalacticraftCore(FMLJavaModLoadingContext context)
+    private static IEventBus modBus;
+
+    public static IEventBus modEventBus()
     {
+        return modBus;
+    }
+
+    public GalacticraftCore(IEventBus modBus, ModContainer container)
+    {
+        GalacticraftCore.modBus = modBus;
         instance = this;
-        proxy = FMLEnvironment.dist == Dist.CLIENT ? new ClientProxyCore() : new CommonProxyCore();
+        proxy = FMLEnvironment.getDist() == Dist.CLIENT ? new ClientProxyCore() : new CommonProxyCore();
         logger = new GalacticLog(this);
         GCPermissions.register();
         SpinManager.register();
         GCWorldProperties.register();
         PlayerServer.register();
-        ServerStartingEvent.BUS.addListener(this::onServerStarting);
-        ServerStoppingEvent.BUS.addListener(this::onServerStopping);
-        ServerStoppedEvent.BUS.addListener(this::onServerStop);
-        ModConfigEvent.Loading.getBus(context.getModBusGroup()).addListener(EnergyConfigHandler::loadConfig);
-        ModConfigEvent.Reloading.getBus(context.getModBusGroup()).addListener(EnergyConfigHandler::loadConfig);
-        context.registerConfig(ModConfig.Type.COMMON, EnergyConfigHandler.SPEC, "galacticraft-energy.toml");
-        packetPipeline = GalacticraftChannelHandler.init();
+        NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, this::onServerStarting);
+        NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, this::onServerStopping);
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, this::onServerStop);
+        modBus.addListener(ModConfigEvent.Loading.class, EnergyConfigHandler::loadConfig);
+        modBus.addListener(ModConfigEvent.Reloading.class, EnergyConfigHandler::loadConfig);
+        container.registerConfig(ModConfig.Type.COMMON, EnergyConfigHandler.SPEC, "galacticraft-energy.toml");
+        packetPipeline = GalacticraftChannelHandler.init(modBus);
         ConnectionEvents.register();
         registerCoreGameScreens();
         handler = new GCPlayerHandler();
-        PlayerEvent.PlayerLoggedInEvent.BUS.addListener(handler::onPlayerLogin);
-        PlayerEvent.Clone.BUS.addListener(handler::onPlayerCloned);
-        AttachCapabilitiesEvent.Entities.BUS.addListener(handler::onAttachCapability);
-        GCPlayerHandler.ThermalArmorEvent.BUS.addListener(AsteroidsEventHandler::onThermalArmorEvent);
-        GCPlayerHandler.ThermalArmorEvent.BUS.addListener(EventHandlerVenus::onThermalArmorEvent);
-        TickEvent.PlayerTickEvent.Post.BUS.addListener(event -> {
-            if (event.player() instanceof ServerPlayer player)
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, handler::onPlayerLogin);
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.Clone.class, handler::onPlayerCloned);
+        GCCapabilities.register(modBus);
+        NeoForge.EVENT_BUS.addListener(GCPlayerHandler.ThermalArmorEvent.class, AsteroidsEventHandler::onThermalArmorEvent);
+        NeoForge.EVENT_BUS.addListener(GCPlayerHandler.ThermalArmorEvent.class, EventHandlerVenus::onThermalArmorEvent);
+        NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player)
             {
                 GCPlayerStats stats = GCPlayerStats.get(player);
                 if (stats != null)
@@ -307,63 +320,62 @@ public class GalacticraftCore
                 }
             }
         });
-        SchematicEvent.Unlock.BUS.addListener(EventHandlerGC::schematicUnlocked);
+        NeoForge.EVENT_BUS.addListener(SchematicEvent.Unlock.class, EventHandlerGC::schematicUnlocked);
         this.preInit();
-        RegisterEvent.getBus(context.getModBusGroup()).addListener(GalacticraftCore::registerBlocksAndItems);
-        FMLCommonSetupEvent.getBus(context.getModBusGroup()).addListener(event -> event.enqueueWork(() -> {
+        modBus.addListener(RegisterEvent.class, GalacticraftCore::registerBlocksAndItems);
+        modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
             this.init();
             BlockUnlitTorch.register(GCBlocks.SPACE_TORCH_UNLIT.get(), GCBlocks.SPACE_TORCH_LIT.get(), Blocks.TORCH);
         }));
-        FMLLoadCompleteEvent.getBus(context.getModBusGroup()).addListener(event -> event.enqueueWork(this::postInit));
+        modBus.addListener(FMLLoadCompleteEvent.class, event -> event.enqueueWork(this::postInit));
         TickHandlerServer.register();
-        CreativeTabGC.register(context);
-        AsteroidBlocks.registerMachines(context);
-        GCBlocks.registerMachines(context);
+        CreativeTabGC.register(modBus);
+        AsteroidBlocks.registerMachines(modBus);
+        GCBlocks.registerMachines(modBus);
         BlockUnlitTorch.registerPlayerUpdates();
-        GCItems.registerDeferredItems(context);
-        GCBlockEntities.register(context);
+        GCItems.registerDeferredItems(modBus);
+        GCBlockEntities.register(modBus);
         AsteroidsTickHandlerServer.register();
         AsteroidsPlayerHandler.register();
-        VenusAcid.register(context);
-        MarsSludge.register(context);
-        GCProcessFluids.register(context);
-        GCFluids.register(context);
-        micdoodle8.mods.galacticraft.core.world.gen.OilDepositFeature.register(context);
-        OverworldGenerator.register(context);
-        GCTriggers.register(context);
-        micdoodle8.mods.galacticraft.core.world.gen.MoonChunkGenerator.register(context);
-        micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.register(context);
-        micdoodle8.mods.galacticraft.core.world.gen.dungeon.PlanetDungeonStructure.registerMoon(context);
-        micdoodle8.mods.galacticraft.core.world.gen.BiomeDecoratorMoon.register(context);
-        BlockGrating.register(context);
-        GCMachineMenus.register(context);
-        PlayerWakeUpEvent.BUS.addListener(EventHandlerMars::onPlayerWakeUp);
-        GCEntityTypes.register(context);
-        GCSounds.register(context);
-        CanisterRecipes.register(context);
-        EmergencyKitRecipe.register(context);
-        IngredientAdvancedMetal.register(context);
-        IngredientSilicon.register(context);
-        LegacyStackIngredient.register(context);
-        ConditionEnabled.register(context);
-        ConfigurableOutputRecipe.register(context);
-        AnvilUpdateEvent.BUS.addListener(ItemGCArmor::onAnvilUpdate);
-        if (FMLEnvironment.dist == Dist.CLIENT)
+        VenusAcid.register(modBus);
+        MarsSludge.register(modBus);
+        GCProcessFluids.register(modBus);
+        GCFluids.register(modBus);
+        micdoodle8.mods.galacticraft.core.world.gen.OilDepositFeature.register(modBus);
+        OverworldGenerator.register(modBus);
+        GCTriggers.register(modBus);
+        micdoodle8.mods.galacticraft.core.world.gen.MoonChunkGenerator.register(modBus);
+        micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.register(modBus);
+        micdoodle8.mods.galacticraft.core.world.gen.dungeon.PlanetDungeonStructure.registerMoon(modBus);
+        micdoodle8.mods.galacticraft.core.world.gen.BiomeDecoratorMoon.register(modBus);
+        BlockGrating.register(modBus);
+        GCMachineMenus.register(modBus);
+        NeoForge.EVENT_BUS.addListener(PlayerWakeUpEvent.class, EventHandlerMars::onPlayerWakeUp);
+        GCEntityTypes.register(modBus);
+        GCSounds.register(modBus);
+        CanisterRecipes.register(modBus);
+        EmergencyKitRecipe.register(modBus);
+        IngredientAdvancedMetal.register(modBus);
+        IngredientSilicon.register(modBus);
+        LegacyStackIngredient.register(modBus);
+        ConditionEnabled.register(modBus);
+        ConfigurableOutputRecipe.register(modBus);
+        NeoForge.EVENT_BUS.addListener(AnvilUpdateEvent.class, ItemGCArmor::onAnvilUpdate);
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
+            NeoForge.EVENT_BUS.addListener(SubmitCustomGeometryEvent.class, event -> {
+                var camera = event.getLevelRenderState().cameraRenderState;
+                if (camera != null && camera.pos != null)
+                {
+                    micdoodle8.mods.galacticraft.core.client.FootprintRenderer.submit(event.getSubmitNodeCollector(), camera.pos);
+                    micdoodle8.mods.galacticraft.planets.venus.client.TickHandlerClientVenus.submitLightning(event.getSubmitNodeCollector(), camera.pos);
+                }
+            });
             EventHandlerGC.Client.registerItemDataInitialization();
             micdoodle8.mods.galacticraft.core.client.SkyProviderOrbit.register();
             micdoodle8.mods.galacticraft.core.client.PlanetSky.register();
             micdoodle8.mods.galacticraft.core.client.SkyProviderOverworld.register();
             EventHandlerGC.Client.register();
-            AttachCapabilitiesEvent.Entities.BUS.addListener(attachEvent ->
-            {
-                if (attachEvent.getObject() instanceof LocalPlayer)
-                {
-                    CapabilityProviderStatsClient provider = new CapabilityProviderStatsClient();
-                    attachEvent.addCapability(GCCapabilities.GC_PLAYER_CLIENT_PROP, provider);
-                    attachEvent.addListener(provider::invalidate);
-                }
-            });
             TickHandlerClient.register();
             KeyHandlerClient.register();
             AtmosphericSounds.register();
@@ -373,7 +385,7 @@ public class GalacticraftCore
             OverlayLaunchCountdown.register();
             OverlayLander.register();
             micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlaySubmergedFluid.register();
-            FMLClientSetupEvent.getBus(context.getModBusGroup())
+            FMLClientSetupEvent.getBus(modBus)
                 .addListener(event -> event.enqueueWork(GCMachineScreens::register));
             RenderLander.register();
             RenderMeteor.register();
@@ -381,7 +393,7 @@ public class GalacticraftCore
             RenderSchematic.register();
             micdoodle8.mods.galacticraft.core.client.render.entities.RenderPlayerGC.register();
             ClientProxyCore.registerBlockColors();
-            RegisterColorHandlersEvent.Block.BUS.addListener(event ->
+            modBus.addListener(RegisterColorHandlersEvent.BlockTintSources.class, event ->
                 event.register(List.of(BlockFallenMeteor::colorMultiplier),
                     GCBlocks.FALLEN_METEOR.get()));
             RenderMeteorChunk.register();
@@ -413,10 +425,10 @@ public class GalacticraftCore
             RenderCreeperBoss.register();
             RenderSlimeling.register();
             RenderSludgeling.register();
-            EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+            modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
                     event.registerEntityRenderer(GCEntityTypes.PROJECTILE_TNT.get(), ThrownItemRenderer::new));
             RenderTier3Rocket.register();
-            net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+            modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
                     event.registerEntityRenderer(GCEntityTypes.CELESTIAL_SCREEN.get(), net.minecraft.client.renderer.entity.NoopRenderer::new));
             OverlayRocket.register();
             OverlayDockingRocket.register();
@@ -437,7 +449,7 @@ public class GalacticraftCore
             TileEntityFluidTankRenderer.register();
             TileEntityFluidPipeRenderer.register();
         }
-        RegisterCommandsEvent.BUS.addListener(GalacticraftCore::registerCommands);
+        NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, GalacticraftCore::registerCommands);
     }
 
     private static boolean itemDataInitialized;
@@ -491,7 +503,7 @@ public class GalacticraftCore
             AsteroidBlocks.registerBlocks();
             VenusBlocks.initBlocks();
             GCBlocks.doOtherModsTorches();
-            GCBlocks.registerBlocks(event.getForgeRegistry());
+            event.register(Registries.BLOCK, GCBlocks::registerBlocks);
             CompatibilityManager.registerMicroBlocks();
         }
         else if (event.getRegistryKey().equals(Registries.ITEM))
@@ -501,7 +513,7 @@ public class GalacticraftCore
             MarsItems.initItems();
             AsteroidsItems.initItems();
             VenusItems.initItems();
-            GCItems.registerItems(event.getForgeRegistry());
+            event.register(Registries.ITEM, GCItems::registerItems);
         }
     }
 
@@ -565,7 +577,7 @@ public class GalacticraftCore
         GalacticraftCore.satelliteSpaceStation.setAtmosphere(new AtmosphereInfo(false, false, false, 0.0F, 0.1F, 0.02F));
         GalacticraftCore.satelliteSpaceStation.addChecklistKeys("equip_oxygen_suit", "create_grapple");
 
-        ServerStartedEvent.BUS.addListener(ChunkLoadingCallback::restoreControllers);
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, ChunkLoadingCallback::restoreControllers);
 
         ChunkPowerHandler.initiate();
 
@@ -621,7 +633,7 @@ public class GalacticraftCore
             GalacticraftCore.planetNeptune.setRingColorRGB(0.1F, 0.9F, 0.6F).setPhaseShift(1.0F).setRelativeDistanceFromCenter(new CelestialBody.ScalableDistance(2.25F, 2.25F)).setRelativeOrbitTime(164.84118291347207009857612267251F);
         }
 
-        GCCoreEventPopulate.Post.BUS.addListener(new OreGenOtherMods()::onPlanetDecorated);
+        NeoForge.EVENT_BUS.addListener(GCCoreEventPopulate.Post.class, new OreGenOtherMods()::onPlanetDecorated);
 
         GalacticraftCore.proxy.postInit();
 
@@ -788,7 +800,7 @@ public class GalacticraftCore
 
     private static void registerCoreGameScreens()
     {
-        if (FMLEnvironment.dist == Dist.CLIENT)
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
             IGameScreen rendererBasic = new GameScreenBasic();
             IGameScreen rendererCelest = new GameScreenCelestial();

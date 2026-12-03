@@ -11,7 +11,7 @@
   "key": {
     "V": "minecraft:stone_button",
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:canister",
       "variant": 32767
     },

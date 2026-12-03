@@ -25,7 +25,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 import micdoodle8.mods.galacticraft.annotations.ForRemoval;

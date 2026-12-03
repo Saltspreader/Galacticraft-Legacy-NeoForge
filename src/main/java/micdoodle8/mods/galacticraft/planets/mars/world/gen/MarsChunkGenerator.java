@@ -33,8 +33,8 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class MarsChunkGenerator extends ChunkGenerator
 {
@@ -53,9 +53,9 @@ public final class MarsChunkGenerator extends ChunkGenerator
         super(biomeSource);
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        TYPES.register(context.getModBusGroup());
+        TYPES.register(modBus);
     }
 
     @Override

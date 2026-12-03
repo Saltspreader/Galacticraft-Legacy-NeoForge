@@ -12,7 +12,7 @@ import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;

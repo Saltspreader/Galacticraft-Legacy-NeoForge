@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.gui.overlay;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import java.util.Locale;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntityAutoRocket;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase.EnumLaunchPhase;
@@ -17,8 +19,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
-import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 public final class OverlayDockingRocket
 {
@@ -26,9 +28,8 @@ public final class OverlayDockingRocket
 
     public static void register()
     {
-        AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().addAbove(
-                ForgeLayeredDraw.PRE_SLEEP_STACK,
-                Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "rocket_docking"), ForgeLayeredDraw.CAMERA_OVERLAY, OverlayDockingRocket::extractHud));
+        GalacticraftCore.modEventBus().addListener(RegisterGuiLayersEvent.class, event -> event.registerAbove(
+                VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "rocket_docking"), OverlayDockingRocket::extractHud));
     }
 
     private static void extractHud(GuiGraphicsExtractor graphics, DeltaTracker delta)

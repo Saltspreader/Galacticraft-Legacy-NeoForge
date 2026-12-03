@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.venus.client.render.tile;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -29,7 +31,7 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityLaserTurretRenderer
     implements BlockEntityRenderer<TileEntityLaserTurret, TileEntityLaserTurretRenderer.RenderState>
@@ -61,7 +63,7 @@ public final class TileEntityLaserTurretRenderer
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerBlockEntityRenderer(GCBlockEntities.LASER_TURRET.get(),
                 context -> new TileEntityLaserTurretRenderer(Minecraft.getInstance().getResourceManager())));
     }

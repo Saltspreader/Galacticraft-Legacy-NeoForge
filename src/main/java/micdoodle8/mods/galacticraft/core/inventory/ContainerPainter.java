@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import micdoodle8.mods.galacticraft.core.GCMachineMenus;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;

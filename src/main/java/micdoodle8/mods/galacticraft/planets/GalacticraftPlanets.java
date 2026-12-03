@@ -7,22 +7,25 @@
 
 package micdoodle8.mods.galacticraft.planets;
 
-import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -52,36 +55,36 @@ public class GalacticraftPlanets
 
     public static GalacticLog logger;
 
-    public GalacticraftPlanets(FMLJavaModLoadingContext context)
+    public GalacticraftPlanets(IEventBus modBus, ModContainer container)
     {
         instance = this;
-        proxy = FMLEnvironment.dist == Dist.CLIENT ? new PlanetsProxyClient() : new PlanetsProxy();
+        proxy = FMLEnvironment.getDist() == Dist.CLIENT ? new PlanetsProxyClient() : new PlanetsProxy();
         logger = new GalacticLog(this);
         commonModules.add(new MarsModule());
-        micdoodle8.mods.galacticraft.core.world.gen.dungeon.PlanetDungeonStructure.registerMars(context);
-        micdoodle8.mods.galacticraft.planets.mars.world.gen.MarsChunkGenerator.register(context);
-        micdoodle8.mods.galacticraft.planets.mars.world.gen.MarsOreFeature.register(context);
+        micdoodle8.mods.galacticraft.core.world.gen.dungeon.PlanetDungeonStructure.registerMars(modBus);
+        micdoodle8.mods.galacticraft.planets.mars.world.gen.MarsChunkGenerator.register(modBus);
+        micdoodle8.mods.galacticraft.planets.mars.world.gen.MarsOreFeature.register(modBus);
         commonModules.add(new AsteroidsModule());
-        micdoodle8.mods.galacticraft.planets.asteroids.world.gen.ChunkProviderAsteroids.register(context);
-        micdoodle8.mods.galacticraft.planets.asteroids.world.gen.base.MapGenAbandonedBase.register(context);
+        micdoodle8.mods.galacticraft.planets.asteroids.world.gen.ChunkProviderAsteroids.register(modBus);
+        micdoodle8.mods.galacticraft.planets.asteroids.world.gen.base.MapGenAbandonedBase.register(modBus);
         commonModules.add(new VenusModule());
-        micdoodle8.mods.galacticraft.planets.venus.world.gen.ChunkProviderVenus.register(context);
-        micdoodle8.mods.galacticraft.planets.venus.world.gen.BiomeDecoratorVenus.register(context);
-        micdoodle8.mods.galacticraft.planets.venus.world.gen.dungeon.MapGenDungeonVenus.register(context);
-        ServerStartingEvent.BUS.addListener(this::serverStarting);
-        ServerStartedEvent.BUS.addListener(this::serverInit);
-        this.registerConfig(context);
+        micdoodle8.mods.galacticraft.planets.venus.world.gen.ChunkProviderVenus.register(modBus);
+        micdoodle8.mods.galacticraft.planets.venus.world.gen.BiomeDecoratorVenus.register(modBus);
+        micdoodle8.mods.galacticraft.planets.venus.world.gen.dungeon.MapGenDungeonVenus.register(modBus);
+        NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, this::serverStarting);
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, this::serverInit);
+        this.registerConfig(modBus, container);
         GalacticraftPlanets.proxy.preInit();
-        FMLCommonSetupEvent.getBus(context.getModBusGroup()).addListener(event -> event.enqueueWork(this::init));
-        FMLLoadCompleteEvent.getBus(context.getModBusGroup()).addListener(event -> event.enqueueWork(this::postInit));
+        modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(this::init));
+        modBus.addListener(FMLLoadCompleteEvent.class, event -> event.enqueueWork(this::postInit));
     }
 
-    private void registerConfig(FMLJavaModLoadingContext context)
+    private void registerConfig(IEventBus modBus, ModContainer container)
     {
         Path config = FMLPaths.CONFIGDIR.get();
         Path combined = config.resolve(Constants.PLANETS_CONFIG_FILE);
         Path previous = config.resolve("Galacticraft/planets.conf");
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.push("mars");
         ConfigManagerMars.define(builder, new PlanetConfigMigration(List.of(combined, previous, config.resolve("Galacticraft/mars.conf"))));
         builder.pop();
@@ -92,13 +95,13 @@ public class GalacticraftPlanets
         ConfigManagerVenus.define(builder, new PlanetConfigMigration(List.of(combined, previous, config.resolve("Galacticraft/venus.conf"))));
         builder.pop();
 
-        ForgeConfigSpec spec = builder.build();
-        ModConfigEvent.Loading.getBus(context.getModBusGroup()).addListener(event -> loadConfig(event, spec));
-        ModConfigEvent.Reloading.getBus(context.getModBusGroup()).addListener(event -> loadConfig(event, spec));
-        context.registerConfig(ModConfig.Type.COMMON, spec, "galacticraft-planets.toml");
+        ModConfigSpec spec = builder.build();
+        modBus.addListener(ModConfigEvent.Loading.class, event -> loadConfig(event, spec));
+        modBus.addListener(ModConfigEvent.Reloading.class, event -> loadConfig(event, spec));
+        container.registerConfig(ModConfig.Type.COMMON, spec, "galacticraft-planets.toml");
     }
 
-    private static void loadConfig(ModConfigEvent event, ForgeConfigSpec spec)
+    private static void loadConfig(ModConfigEvent event, ModConfigSpec spec)
     {
         if (event.getConfig().getSpec() == spec)
         {

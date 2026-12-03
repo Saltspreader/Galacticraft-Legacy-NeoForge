@@ -9,7 +9,7 @@ package micdoodle8.mods.galacticraft.planets.venus;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.planets.PlanetConfigMigration;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ConfigManagerVenus
 {
@@ -23,21 +23,21 @@ public final class ConfigManagerVenus
     public static boolean disableTinGen = false;
     public static boolean disableSolarGen = false;
 
-    private static ForgeConfigSpec.IntValue dimensionIDVenusValue;
-    private static ForgeConfigSpec.BooleanValue disableAmbientLightningValue;
-    private static ForgeConfigSpec.BooleanValue disableAluminumGenValue;
-    private static ForgeConfigSpec.BooleanValue disableCopperGenValue;
-    private static ForgeConfigSpec.BooleanValue disableGalenaGenValue;
-    private static ForgeConfigSpec.BooleanValue disableQuartzGenValue;
-    private static ForgeConfigSpec.BooleanValue disableSiliconGenValue;
-    private static ForgeConfigSpec.BooleanValue disableTinGenValue;
-    private static ForgeConfigSpec.BooleanValue disableSolarGenValue;
+    private static ModConfigSpec.IntValue dimensionIDVenusValue;
+    private static ModConfigSpec.BooleanValue disableAmbientLightningValue;
+    private static ModConfigSpec.BooleanValue disableAluminumGenValue;
+    private static ModConfigSpec.BooleanValue disableCopperGenValue;
+    private static ModConfigSpec.BooleanValue disableGalenaGenValue;
+    private static ModConfigSpec.BooleanValue disableQuartzGenValue;
+    private static ModConfigSpec.BooleanValue disableSiliconGenValue;
+    private static ModConfigSpec.BooleanValue disableTinGenValue;
+    private static ModConfigSpec.BooleanValue disableSolarGenValue;
 
     private ConfigManagerVenus()
     {
     }
 
-    public static void define(ForgeConfigSpec.Builder builder, PlanetConfigMigration migration)
+    public static void define(ModConfigSpec.Builder builder, PlanetConfigMigration migration)
     {
         dimensionIDVenus = migration.readInt(Constants.CONFIG_CATEGORY_DIMENSIONS, "dimensionIDVenus", null, -31);
         dimensionIDVenusValue = builder.comment("Dimension ID for Venus")

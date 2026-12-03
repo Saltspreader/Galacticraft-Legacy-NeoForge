@@ -3,10 +3,9 @@
   "cookingtime": 200,
   "experience": 0.2,
   "ingredient": {
-    "type": "forge:nbt",
-    "items": "galacticraftplanets:mars",
-    "nbt": "{GalacticraftVariant:3}",
-    "strict": false
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftplanets:mars",
+    "variant": 3
   },
   "result": {
     "id": "minecraft:iron_ingot"

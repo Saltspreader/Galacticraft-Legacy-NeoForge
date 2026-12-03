@@ -7,12 +7,15 @@
 
 package micdoodle8.mods.galacticraft.planets.venus.tick;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
 import com.google.common.collect.Lists;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import micdoodle8.mods.galacticraft.planets.venus.tile.SolarModuleNetwork;
 import micdoodle8.mods.galacticraft.planets.venus.tile.TileEntitySolarTransmitter;
 
@@ -34,8 +37,8 @@ public class VenusTickHandlerServer
 
     public static void register()
     {
-        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> tickSolarNetworks());
-        ServerStoppedEvent.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> tickSolarNetworks());
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> {
             solarModuleNetworks.clear();
             solarTransmitterUpdates.clear();
         });

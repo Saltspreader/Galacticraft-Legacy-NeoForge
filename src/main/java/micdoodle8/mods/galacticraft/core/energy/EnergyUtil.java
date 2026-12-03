@@ -8,16 +8,16 @@
 package micdoodle8.mods.galacticraft.core.energy;
 
 import java.util.List;
+import java.util.Optional;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
@@ -61,7 +61,7 @@ public class EnergyUtil
 
     private static boolean forgeEnergyConnects(BlockEntity tile, Direction side)
     {
-        return tile.getCapability(ForgeCapabilities.ENERGY, side).map(storage ->
+        return Optional.ofNullable(getBlockEnergy(tile, side)).map(storage ->
             !EnergyConfigHandler.disableFEInput && storage.canExtract()
                 || !EnergyConfigHandler.disableFEOutput && storage.canReceive()).orElse(false);
     }
@@ -93,7 +93,7 @@ public class EnergyUtil
             }
             else if (!EnergyConfigHandler.disableFEOutput)
             {
-                neighbor.getCapability(ForgeCapabilities.ENERGY, side).ifPresent(storage -> {
+                Optional.ofNullable(getBlockEnergy(neighbor, side)).ifPresent(storage -> {
                     if (storage.canReceive())
                     {
                         connectedAcceptors.add(storage);
@@ -126,7 +126,7 @@ public class EnergyUtil
 
     public static float otherModsEnergyTransfer(BlockEntity tile, Direction side, float energy, boolean simulate)
     {
-        IEnergyStorage storage = getCapability(tile, ForgeCapabilities.ENERGY, side);
+        IEnergyStorage storage = getBlockEnergy(tile, side);
         return storage == null ? 0F : transferForgeEnergy(storage, energy, simulate);
     }
 
@@ -137,7 +137,7 @@ public class EnergyUtil
         {
             return 0F;
         }
-        IEnergyStorage storage = getCapability(tile, ForgeCapabilities.ENERGY, side);
+        IEnergyStorage storage = getBlockEnergy(tile, side);
         int requested = (int) Math.min(Integer.MAX_VALUE, (double) energy * ratio);
         if (storage == null || !storage.canExtract() || requested <= 0)
         {
@@ -152,7 +152,7 @@ public class EnergyUtil
         {
             return false;
         }
-        IEnergyStorage storage = getCapability(tile, ForgeCapabilities.ENERGY, side);
+        IEnergyStorage storage = getBlockEnergy(tile, side);
         return storage != null && storage.canReceive();
     }
 
@@ -162,7 +162,7 @@ public class EnergyUtil
         {
             return false;
         }
-        IEnergyStorage storage = getCapability(tile, ForgeCapabilities.ENERGY, side);
+        IEnergyStorage storage = getBlockEnergy(tile, side);
         return storage != null && storage.canExtract();
     }
 
@@ -170,7 +170,7 @@ public class EnergyUtil
     {
         return stack != null && !stack.isEmpty() &&
             (stack.getItem() instanceof IItemElectric ||
-                stack.getCapability(ForgeCapabilities.ENERGY).isPresent());
+                getItemEnergy(stack).isPresent());
     }
 
     public static boolean isChargedElectricItem(ItemStack stack)
@@ -184,7 +184,7 @@ public class EnergyUtil
             return item.getElectricityStored(stack) > 0;
         }
 
-        return !EnergyConfigHandler.disableFEInput && stack.getCapability(ForgeCapabilities.ENERGY)
+        return !EnergyConfigHandler.disableFEInput && getItemEnergy(stack)
             .map(battery -> battery.canExtract() && battery.getEnergyStored() > 0).orElse(false);
     }
 
@@ -199,18 +199,28 @@ public class EnergyUtil
             return item.getElectricityStored(stack) < item.getMaxElectricityStored(stack);
         }
 
-        return !EnergyConfigHandler.disableFEOutput && stack.getCapability(ForgeCapabilities.ENERGY)
+        return !EnergyConfigHandler.disableFEOutput && getItemEnergy(stack)
             .map(battery -> battery.canReceive() && battery.getEnergyStored() < battery.getMaxEnergyStored())
             .orElse(false);
     }
 
-    public static boolean hasCapability(ICapabilityProvider provider, Capability<?> capability, Direction side)
+    private static IEnergyStorage getBlockEnergy(BlockEntity tile, Direction side)
     {
-        return provider != null && capability != null && provider.getCapability(capability, side).isPresent();
+        if (tile == null || tile.isRemoved() || tile.getLevel() == null)
+        {
+            return null;
+        }
+        var handler = tile.getLevel().getCapability(Capabilities.Energy.BLOCK, tile.getBlockPos(), side);
+        return handler == null ? null : IEnergyStorage.of(handler);
     }
 
-    public static <T> T getCapability(ICapabilityProvider provider, Capability<T> capability, Direction side)
+    public static Optional<IEnergyStorage> getItemEnergy(ItemStack stack)
     {
-        return (provider == null || capability == null) ? null : provider.getCapability(capability, side).orElse(null);
+        if (stack.isEmpty())
+        {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM))
+                .map(IEnergyStorage::of);
     }
 }

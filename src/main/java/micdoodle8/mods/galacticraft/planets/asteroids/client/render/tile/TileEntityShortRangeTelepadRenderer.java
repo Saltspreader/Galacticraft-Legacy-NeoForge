@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids.client.render.tile;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
@@ -20,7 +22,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityShortRangeTelepadRenderer
     implements BlockEntityRenderer<TileEntityShortRangeTelepad, BlockEntityRenderState>
@@ -41,7 +43,7 @@ public final class TileEntityShortRangeTelepadRenderer
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerBlockEntityRenderer(GCBlockEntities.SHORT_RANGE_TELEPAD.get(),
                 context -> new TileEntityShortRangeTelepadRenderer()));
     }

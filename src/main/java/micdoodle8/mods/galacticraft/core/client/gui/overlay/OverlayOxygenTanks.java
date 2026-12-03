@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.gui.overlay;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStatsClient;
 import micdoodle8.mods.galacticraft.core.tick.TickHandlerClient;
@@ -20,8 +22,8 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
-import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 public final class OverlayOxygenTanks
 {
@@ -29,9 +31,8 @@ public final class OverlayOxygenTanks
 
     public static void register()
     {
-        AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().addAbove(
-                ForgeLayeredDraw.PRE_SLEEP_STACK,
-                Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "oxygen_tanks"), ForgeLayeredDraw.CAMERA_OVERLAY, OverlayOxygenTanks::extractHud));
+        GalacticraftCore.modEventBus().addListener(RegisterGuiLayersEvent.class, event -> event.registerAbove(
+                VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "oxygen_tanks"), OverlayOxygenTanks::extractHud));
     }
 
     private static void extractHud(GuiGraphicsExtractor graphics, DeltaTracker delta)

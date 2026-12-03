@@ -10,12 +10,12 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:battery",
       "variant": 100
     },
     "S": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     }
   }

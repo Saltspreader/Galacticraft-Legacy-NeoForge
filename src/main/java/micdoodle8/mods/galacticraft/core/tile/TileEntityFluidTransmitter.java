@@ -7,9 +7,10 @@
 
 package micdoodle8.mods.galacticraft.core.tile;
 
+import micdoodle8.mods.galacticraft.core.wrappers.FluidHandlerWrapper;
+
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -18,8 +19,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
 import micdoodle8.mods.galacticraft.api.transmission.grid.IGridNetwork;
@@ -119,7 +120,7 @@ public abstract class TileEntityFluidTransmitter extends TileEntityAdvanced impl
 
                     if (sideTile != null && !(sideTile instanceof IBufferTransmitter))
                     {
-                        IFluidHandler handler = sideTile.getCapability(ForgeCapabilities.FLUID_HANDLER, side.getOpposite()).orElse(null);
+                        IFluidHandler handler = FluidHandlerWrapper.find(sideTile, side.getOpposite());
 
                         if (handler != null)
                         {

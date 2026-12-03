@@ -9,8 +9,8 @@ package micdoodle8.mods.galacticraft.core.util;
 
 import java.util.Optional;
 
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.forgespi.language.IModInfo;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforgespi.language.IModInfo;
 
 public enum Compatibility
 {
@@ -57,7 +57,7 @@ public enum Compatibility
 
     private Optional<IModInfo> modInfo(String id)
     {
-        return ModList.getMods().stream().filter(mod -> mod.getModId().equals(id)).findFirst();
+        return ModList.get().getMods().stream().filter(mod -> mod.getModId().equals(id)).findFirst();
     }
 
     private Optional<IModInfo> modInfo()
@@ -72,7 +72,7 @@ public enum Compatibility
 
     public boolean isLoaded()
     {
-        return ModList.isLoaded(this.modid) || ModList.isLoaded(this.alternateId);
+        return ModList.get().isLoaded(this.modid) || ModList.get().isLoaded(this.alternateId);
     }
 
     public String getVersion()

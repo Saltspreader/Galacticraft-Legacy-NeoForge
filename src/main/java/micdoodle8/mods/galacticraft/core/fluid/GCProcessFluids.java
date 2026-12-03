@@ -17,57 +17,58 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** Fluids used in machine tanks, with no corresponding world block or bucket. */
 public final class GCProcessFluids
 {
-    private static final DeferredRegister<Fluid> CORE_FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, Constants.MOD_ID_CORE);
-    private static final DeferredRegister<FluidType> CORE_TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_CORE);
-    private static final DeferredRegister<Fluid> PLANET_FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, Constants.MOD_ID_PLANETS);
-    private static final DeferredRegister<FluidType> PLANET_TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_PLANETS);
+    private static final DeferredRegister<Fluid> CORE_FLUIDS = DeferredRegister.create(Registries.FLUID, Constants.MOD_ID_CORE);
+    private static final DeferredRegister<FluidType> CORE_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_CORE);
+    private static final DeferredRegister<Fluid> PLANET_FLUIDS = DeferredRegister.create(Registries.FLUID, Constants.MOD_ID_PLANETS);
+    private static final DeferredRegister<FluidType> PLANET_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_PLANETS);
 
-    public static final RegistryObject<Fluid> OXYGEN = registerFluid(CORE_FLUIDS, CORE_TYPES, Constants.MOD_ID_CORE, "oxygen", "oxygen_gas", -1, 13, 295);
-    public static final RegistryObject<Fluid> HYDROGEN = registerFluid(CORE_FLUIDS, CORE_TYPES, Constants.MOD_ID_CORE, "hydrogen", "hydrogen_gas", -1, 1, 295);
-    public static final RegistryObject<Fluid> METHANE = planetFluid("methane", -1, 11, 295);
-    public static final RegistryObject<Fluid> ATMOSPHERIC_GASES = planetFluid("atmosphericgases", -1, 13, 295);
-    public static final RegistryObject<Fluid> LIQUID_METHANE = planetFluid("liquidmethane", 450, 120, 109);
-    public static final RegistryObject<Fluid> LIQUID_OXYGEN = planetFluid("liquidoxygen", 1141, 140, 90);
-    public static final RegistryObject<Fluid> LIQUID_NITROGEN = planetFluid("liquidnitrogen", 808, 130, 90);
-    public static final RegistryObject<Fluid> NITROGEN = planetFluid("nitrogen", -1, 12, 295);
-    public static final RegistryObject<Fluid> CARBON_DIOXIDE = planetFluid("carbondioxide", -2, 20, 295);
-    public static final RegistryObject<Fluid> ARGON = planetFluid("argon", -1, 4, 295);
-    public static final RegistryObject<Fluid> LIQUID_ARGON = planetFluid("liquidargon", 900, 100, 87);
-    public static final RegistryObject<Fluid> HELIUM = planetFluid("helium", -1, 1, 295);
+    public static final DeferredHolder<Fluid, Fluid> OXYGEN = registerFluid(CORE_FLUIDS, CORE_TYPES, Constants.MOD_ID_CORE, "oxygen", "oxygen_gas", -1, 13, 295);
+    public static final DeferredHolder<Fluid, Fluid> HYDROGEN = registerFluid(CORE_FLUIDS, CORE_TYPES, Constants.MOD_ID_CORE, "hydrogen", "hydrogen_gas", -1, 1, 295);
+    public static final DeferredHolder<Fluid, Fluid> METHANE = planetFluid("methane", -1, 11, 295);
+    public static final DeferredHolder<Fluid, Fluid> ATMOSPHERIC_GASES = planetFluid("atmosphericgases", -1, 13, 295);
+    public static final DeferredHolder<Fluid, Fluid> LIQUID_METHANE = planetFluid("liquidmethane", 450, 120, 109);
+    public static final DeferredHolder<Fluid, Fluid> LIQUID_OXYGEN = planetFluid("liquidoxygen", 1141, 140, 90);
+    public static final DeferredHolder<Fluid, Fluid> LIQUID_NITROGEN = planetFluid("liquidnitrogen", 808, 130, 90);
+    public static final DeferredHolder<Fluid, Fluid> NITROGEN = planetFluid("nitrogen", -1, 12, 295);
+    public static final DeferredHolder<Fluid, Fluid> CARBON_DIOXIDE = planetFluid("carbondioxide", -2, 20, 295);
+    public static final DeferredHolder<Fluid, Fluid> ARGON = planetFluid("argon", -1, 4, 295);
+    public static final DeferredHolder<Fluid, Fluid> LIQUID_ARGON = planetFluid("liquidargon", 900, 100, 87);
+    public static final DeferredHolder<Fluid, Fluid> HELIUM = planetFluid("helium", -1, 1, 295);
 
     private GCProcessFluids()
     {
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        var bus = context.getModBusGroup();
+        var bus = modBus;
         CORE_TYPES.register(bus);
         PLANET_TYPES.register(bus);
         CORE_FLUIDS.register(bus);
         PLANET_FLUIDS.register(bus);
     }
 
-    private static RegistryObject<Fluid> planetFluid(String name, int density, int viscosity, int temperature)
+    private static DeferredHolder<Fluid, Fluid> planetFluid(String name, int density, int viscosity, int temperature)
     {
         return registerFluid(PLANET_FLUIDS, PLANET_TYPES, Constants.MOD_ID_PLANETS, name, name, density, viscosity, temperature);
     }
 
-    private static RegistryObject<Fluid> registerFluid(DeferredRegister<Fluid> fluids, DeferredRegister<FluidType> types, String namespace,
+    private static DeferredHolder<Fluid, Fluid> registerFluid(DeferredRegister<Fluid> fluids, DeferredRegister<FluidType> types, String namespace,
         String name, String textureName, int density, int viscosity, int temperature)
     {
         Identifier texture = Identifier.fromNamespaceAndPath(namespace, "blocks/fluids/" + textureName);
-        RegistryObject<FluidType> type = types.register(name, () -> new FluidType(FluidType.Properties.create()
+        DeferredHolder<FluidType, FluidType> type = types.register(name, () -> new FluidType(FluidType.Properties.create()
             .descriptionId("fluid." + name).density(density).viscosity(viscosity).temperature(temperature))
         {
             @Override

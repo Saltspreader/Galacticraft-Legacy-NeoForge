@@ -13,15 +13,14 @@ import micdoodle8.mods.galacticraft.core.tile.TileEntityPlatform;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 
-import net.minecraftforge.common.capabilities.AutoRegisterCapability;
+import net.minecraft.world.entity.player.Player;
 
-@AutoRegisterCapability
 public abstract class GCPlayerStatsClient
 {
 
     public static GCPlayerStatsClient get(Entity entity)
     {
-        return entity.getCapability(GCCapabilities.GC_STATS_CLIENT_CAPABILITY).orElse(null);
+        return entity instanceof Player && entity.level().isClientSide() ? entity.getData(GCCapabilities.CLIENT_PLAYER_STATS) : null;
     }
 
     public abstract void setGravity(EnumGravity newGravity);

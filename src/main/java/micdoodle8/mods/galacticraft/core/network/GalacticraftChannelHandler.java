@@ -7,78 +7,73 @@
 
 package micdoodle8.mods.galacticraft.core.network;
 
-import micdoodle8.mods.galacticraft.planets.venus.network.PacketSimpleVenus;
+import io.netty.handler.codec.DecoderException;
+import io.netty.handler.codec.EncoderException;
+import java.util.List;
 import java.util.function.Supplier;
-
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.planets.asteroids.network.PacketSimpleAsteroids;
 import micdoodle8.mods.galacticraft.planets.mars.network.PacketSimpleMars;
-import net.minecraft.network.Connection;
+import micdoodle8.mods.galacticraft.planets.venus.network.PacketSimpleVenus;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.network.ChannelBuilder;
-import net.minecraftforge.network.NetworkProtocol;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.SimpleChannel;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class GalacticraftChannelHandler
 {
-    private final SimpleChannel channel;
+    private static final List<PacketType<?>> PACKET_TYPES = List.of(
+            new PacketType<>(PacketSimple.class, PacketSimple::new),
+            new PacketType<>(PacketRotateRocket.class, PacketRotateRocket::new),
+            new PacketType<>(PacketDynamic.class, PacketDynamic::new),
+            new PacketType<>(PacketFluidNetworkUpdate.class, PacketFluidNetworkUpdate::new),
+            new PacketType<>(PacketEntityUpdate.class, PacketEntityUpdate::new),
+            new PacketType<>(PacketDynamicInventory.class, PacketDynamicInventory::new),
+            new PacketType<>(PacketSimpleMars.class, PacketSimpleMars::new),
+            new PacketType<>(PacketSimpleAsteroids.class, PacketSimpleAsteroids::new),
+            new PacketType<>(PacketSimpleVenus.class, PacketSimpleVenus::new));
+
     private final GalacticraftPacketHandler handler = new GalacticraftPacketHandler();
 
-    private GalacticraftChannelHandler()
+    private GalacticraftChannelHandler(IEventBus modBus)
     {
-        this.channel = ChannelBuilder.named(Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "main"))
-                .networkProtocolVersion(2)
-                .simpleChannel();
-        this.register(0, PacketSimple.class, PacketSimple::new);
-        this.register(1, PacketRotateRocket.class, PacketRotateRocket::new);
-        this.register(2, PacketDynamic.class, PacketDynamic::new);
-        this.register(3, PacketFluidNetworkUpdate.class, PacketFluidNetworkUpdate::new);
-        this.register(4, PacketEntityUpdate.class, PacketEntityUpdate::new);
-        this.register(5, PacketDynamicInventory.class, PacketDynamicInventory::new);
-        this.register(6, PacketSimpleMars.class, PacketSimpleMars::new);
-        this.register(7, PacketSimpleAsteroids.class, PacketSimpleAsteroids::new);
-        this.register(8, PacketSimpleVenus.class, PacketSimpleVenus::new);
-        this.channel.build();
+        modBus.addListener(RegisterPayloadHandlersEvent.class, this::registerPayload);
     }
 
-    private <T extends IPacket> void register(int id, Class<T> type, Supplier<T> factory)
+    public static GalacticraftChannelHandler init(IEventBus modBus)
     {
-        this.channel.messageBuilder(type, id, NetworkProtocol.PLAY)
-                .encoder(IPacket::encodeInto)
-                .decoder(buffer -> {
-                    T packet = factory.get();
-                    packet.decodeInto(buffer);
-                    return packet;
-                })
-                .consumerMainThread(this.handler::receive)
-                .add();
+        return new GalacticraftChannelHandler(modBus);
     }
 
-    public static GalacticraftChannelHandler init()
+    private void registerPayload(RegisterPayloadHandlersEvent event)
     {
-        return new GalacticraftChannelHandler();
+        event.registrar("2").playBidirectional(Payload.TYPE, Payload.CODEC, this::receive, this::receive);
+    }
+
+    private void receive(Payload payload, IPayloadContext context)
+    {
+        this.handler.receive(payload.packet(), context);
     }
 
     public void sendToAll(IPacket message)
     {
-        this.channel.send(message, PacketDistributor.ALL.noArg());
+        PacketDistributor.sendToAllPlayers(new Payload(message));
     }
 
     public void sendTo(IPacket message, ServerPlayer player)
     {
-        if (player.connection != null)
+        if (player.connection != null && player.connection.getConnection().isConnected())
         {
-            Connection connection = player.connection.getConnection();
-            if (connection.isConnected())
-            {
-                this.channel.send(message, connection);
-            }
+            PacketDistributor.sendToPlayer(player, new Payload(message));
         }
     }
 
@@ -88,8 +83,8 @@ public final class GalacticraftChannelHandler
         {
             if (GCCoreUtil.getDimensionID(level) == point.dimensionId())
             {
-                this.channel.send(message, PacketDistributor.NEAR.with(new PacketDistributor.TargetPoint(
-                        point.x(), point.y(), point.z(), point.radius(), level.dimension())));
+                PacketDistributor.sendToPlayersNear(level, null, point.x(), point.y(), point.z(),
+                        point.radius(), new Payload(message));
                 return;
             }
         }
@@ -101,7 +96,7 @@ public final class GalacticraftChannelHandler
         {
             if (GCCoreUtil.getDimensionID(level) == dimensionId)
             {
-                this.channel.send(message, PacketDistributor.DIMENSION.with(level.dimension()));
+                PacketDistributor.sendToPlayersInDimension(level, new Payload(message));
                 return;
             }
         }
@@ -109,25 +104,63 @@ public final class GalacticraftChannelHandler
 
     public void sendToServer(IPacket message)
     {
-        if (FMLEnvironment.dist == Dist.CLIENT)
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
-            ClientPackets.send(this.channel, message);
+            ClientPackets.send(new Payload(message));
         }
     }
 
     private static final class ClientPackets
     {
-        private static void send(SimpleChannel channel, IPacket message)
+        private static void send(Payload payload)
         {
             var listener = net.minecraft.client.Minecraft.getInstance().getConnection();
-            if (listener != null)
+            if (listener != null && listener.getConnection().isConnected())
             {
-                Connection connection = listener.getConnection();
-                if (connection.isConnected())
+                net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(payload);
+            }
+        }
+    }
+
+    private record PacketType<T extends IPacket>(Class<T> type, Supplier<T> factory) { }
+
+    private record Payload(IPacket packet) implements CustomPacketPayload
+    {
+        private static final Type<Payload> TYPE =
+                new Type<>(Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "main"));
+        private static final StreamCodec<RegistryFriendlyByteBuf, Payload> CODEC =
+                StreamCodec.of((buffer, payload) -> payload.write(buffer), Payload::read);
+
+        @Override
+        public Type<Payload> type()
+        {
+            return TYPE;
+        }
+
+        private void write(RegistryFriendlyByteBuf buffer)
+        {
+            for (int id = 0; id < PACKET_TYPES.size(); id++)
+            {
+                if (PACKET_TYPES.get(id).type() == this.packet.getClass())
                 {
-                    channel.send(message, connection);
+                    buffer.writeVarInt(id);
+                    this.packet.encodeInto(buffer);
+                    return;
                 }
             }
+            throw new EncoderException("Unregistered Galacticraft packet: " + this.packet.getClass().getName());
+        }
+
+        private static Payload read(RegistryFriendlyByteBuf buffer)
+        {
+            int id = buffer.readVarInt();
+            if (id < 0 || id >= PACKET_TYPES.size())
+            {
+                throw new DecoderException("Unknown Galacticraft packet ID: " + id);
+            }
+            IPacket packet = PACKET_TYPES.get(id).factory().get();
+            packet.decodeInto(buffer);
+            return new Payload(packet);
         }
     }
 

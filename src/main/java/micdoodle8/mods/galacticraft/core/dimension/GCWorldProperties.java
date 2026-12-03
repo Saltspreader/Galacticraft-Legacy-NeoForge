@@ -7,6 +7,10 @@
 
 package micdoodle8.mods.galacticraft.core.dimension;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
 import micdoodle8.mods.galacticraft.api.entity.IAntiGrav;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
 import micdoodle8.mods.galacticraft.api.world.AtmosphereInfo;
@@ -19,13 +23,13 @@ import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
 
 public final class GCWorldProperties
 {
@@ -44,9 +48,8 @@ public final class GCWorldProperties
 
     public static void register()
     {
-        LivingTickEvent.BUS.addListener(event -> {
-            var entity = event.getEntity();
-            if (entity.level().isClientSide())
+        NeoForge.EVENT_BUS.addListener(EntityTickEvent.Post.class, event -> {
+            if (!(event.getEntity() instanceof LivingEntity entity) || entity.level().isClientSide())
             {
                 return;
             }

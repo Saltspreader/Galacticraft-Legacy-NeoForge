@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.sounds;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.core.proxy.ClientProxyCore;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
@@ -23,13 +25,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.client.event.sound.PlaySoundEvent;
+import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 
 public final class AtmosphericSounds
 {
     public static void register()
     {
-        PlaySoundEvent.BUS.addListener(AtmosphericSounds::onSoundPlayed);
+        NeoForge.EVENT_BUS.addListener(PlaySoundEvent.class, AtmosphericSounds::onSoundPlayed);
     }
 
     private static void onSoundPlayed(PlaySoundEvent event)

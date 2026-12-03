@@ -15,24 +15,24 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:basic_item",
       "variant": 6
     },
     "T": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:oxygen_tank_heavy_full",
       "variant": 2700
     },
     "V": "galacticraftcore:air_vent",
     "F": "galacticraftcore:fluid_pipe",
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftplanets:item_basic_mars",
       "variant": 6
     },
     "X": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:basic_item",
       "variant": 10
     }

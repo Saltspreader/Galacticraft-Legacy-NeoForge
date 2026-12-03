@@ -14,7 +14,7 @@ import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.network.chat.Component;
 import java.util.function.Consumer;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import micdoodle8.mods.galacticraft.api.entity.IRocketType.EnumRocketType;
 import micdoodle8.mods.galacticraft.api.item.GCRarity;
@@ -40,7 +40,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 public class ItemTier3Rocket extends ItemGC implements IHoldableItem, ISortableItem, GCRarity, CreativeVariants
 {

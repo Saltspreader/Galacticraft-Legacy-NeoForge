@@ -24,17 +24,16 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.FloatTag;
 import net.minecraft.core.NonNullList;
 import net.minecraft.util.Mth;
 import net.minecraft.core.Direction;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
 
 public abstract class ItemElectricBase extends ItemGC implements IItemElectricBase, CreativeVariants
 {
@@ -205,85 +204,73 @@ public abstract class ItemElectricBase extends ItemGC implements IItemElectricBa
         return EnergyUtil.isChargedElectricItem(stack);
     }
 
-    @Override
-    public ICapabilityProvider getCapabilityProvider(ItemStack stack)
+    public EnergyHandler getEnergyHandler(ItemAccess access)
     {
-        return new BatteryEnergy(stack);
+        return new BatteryEnergy(access);
     }
 
-    private class BatteryEnergy implements ICapabilityProvider, IEnergyStorage
+    private class BatteryEnergy implements EnergyHandler
     {
-        private final ItemStack stack;
-        private final LazyOptional<IEnergyStorage> capability = LazyOptional.of(() -> this);
+        private final ItemAccess access;
 
-        private BatteryEnergy(ItemStack stack)
+        private BatteryEnergy(ItemAccess access)
         {
-            this.stack = stack;
+            this.access = access.oneByOne();
         }
 
         @Override
-        public <T> LazyOptional<T> getCapability(Capability<T> requested, Direction side)
+        public int insert(int amount, TransactionContext transaction)
         {
-            return ForgeCapabilities.ENERGY.orEmpty(requested, this.capability);
-        }
-
-        @Override
-        public int receiveEnergy(int maxReceive, boolean simulate)
-        {
-            if (!this.canReceive() || maxReceive <= 0)
+            ItemStack stack = this.access.getResource().toStack();
+            if (stack.getItem() != ItemElectricBase.this || ItemElectricBase.this instanceof ItemBatteryInfinite
+                    || EnergyConfigHandler.disableFEInput || amount <= 0)
             {
                 return 0;
             }
 
             float ratio = EnergyConfigHandler.RF_RATIO;
-            int accepted = (int) (recharge(this.stack, maxReceive * ratio, false) / ratio);
-            if (!simulate && accepted > 0)
+            int accepted = (int) (recharge(stack, amount * ratio, false) / ratio);
+            if (accepted > 0)
             {
-                recharge(this.stack, accepted * ratio, true);
+                recharge(stack, accepted * ratio, true);
+                return this.access.exchange(ItemResource.of(stack), 1, transaction) == 1 ? accepted : 0;
             }
-            return accepted;
+            return 0;
         }
 
         @Override
-        public int extractEnergy(int maxExtract, boolean simulate)
+        public int extract(int amount, TransactionContext transaction)
         {
-            if (!this.canExtract() || maxExtract <= 0)
+            ItemStack stack = this.access.getResource().toStack();
+            if (stack.getItem() != ItemElectricBase.this || EnergyConfigHandler.disableFEOutput || amount <= 0)
             {
                 return 0;
             }
 
             float ratio = EnergyConfigHandler.TO_RF_RATIO;
-            int extracted = (int) (discharge(this.stack, maxExtract / ratio, false) * ratio);
-            if (!simulate && extracted > 0)
+            int extracted = (int) (discharge(stack, amount / ratio, false) * ratio);
+            if (extracted > 0)
             {
-                discharge(this.stack, extracted / ratio, true);
+                discharge(stack, extracted / ratio, true);
+                return this.access.exchange(ItemResource.of(stack), 1, transaction) == 1 ? extracted : 0;
             }
-            return extracted;
+            return 0;
         }
 
         @Override
-        public int getEnergyStored()
+        public long getAmountAsLong()
         {
-            return (int) (getElectricityStored(this.stack) * EnergyConfigHandler.TO_RF_RATIO);
+            ItemStack stack = this.access.getResource().toStack();
+            return stack.getItem() == ItemElectricBase.this
+                    ? (long) (getElectricityStored(stack) * EnergyConfigHandler.TO_RF_RATIO) : 0;
         }
 
         @Override
-        public int getMaxEnergyStored()
+        public long getCapacityAsLong()
         {
-            return (int) (getMaxElectricityStored(this.stack) * EnergyConfigHandler.TO_RF_RATIO);
-        }
-
-        @Override
-        public boolean canReceive()
-        {
-            return !this.stack.isEmpty() && !(ItemElectricBase.this instanceof ItemBatteryInfinite)
-                && !EnergyConfigHandler.disableFEInput;
-        }
-
-        @Override
-        public boolean canExtract()
-        {
-            return !this.stack.isEmpty() && !EnergyConfigHandler.disableFEOutput;
+            ItemStack stack = this.access.getResource().toStack();
+            return stack.getItem() == ItemElectricBase.this
+                    ? (long) (getMaxElectricityStored(stack) * EnergyConfigHandler.TO_RF_RATIO) : 0;
         }
     }
 }

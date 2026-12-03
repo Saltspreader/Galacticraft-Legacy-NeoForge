@@ -18,12 +18,12 @@
     "B": "minecraft:furnace",
     "C": "minecraft:shears",
     "V": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:aluminum_wire",
       "variant": 0
     },
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     }
   }

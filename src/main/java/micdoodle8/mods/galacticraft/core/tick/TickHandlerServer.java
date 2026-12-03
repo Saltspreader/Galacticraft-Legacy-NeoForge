@@ -7,13 +7,18 @@
 
 package micdoodle8.mods.galacticraft.core.tick;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
 import micdoodle8.mods.galacticraft.core.network.GalacticraftChannelHandler.TargetPoint;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerAboutToStartEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -96,23 +101,23 @@ public class TickHandlerServer
     public static void register()
     {
         TickHandlerServer handler = new TickHandlerServer();
-        ServerAboutToStartEvent.BUS.addListener(event -> restart());
-        ServerStartedEvent.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(ServerAboutToStartEvent.class, event -> restart());
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> {
             if (spaceRaceData == null)
             {
                 spaceRaceData = WorldDataSpaceRaces.load(event.getServer());
             }
         });
-        TickEvent.ServerTickEvent.Pre.BUS.addListener(event -> handler.onServerTickStart(event.server()));
-        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> handler.onServerTickEnd());
-        TickEvent.LevelTickEvent.Pre.BUS.addListener(event -> {
-            if (event.level() instanceof ServerLevel level)
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Pre.class, event -> handler.onServerTickStart(event.getServer()));
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> handler.onServerTickEnd());
+        NeoForge.EVENT_BUS.addListener(LevelTickEvent.Pre.class, event -> {
+            if (event.getLevel() instanceof ServerLevel level)
             {
                 handler.onWorldTickStart(level);
             }
         });
-        TickEvent.LevelTickEvent.Post.BUS.addListener(event -> {
-            if (event.level() instanceof ServerLevel level)
+        NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> {
+            if (event.getLevel() instanceof ServerLevel level)
             {
                 handler.onWorldTickEnd(level);
             }

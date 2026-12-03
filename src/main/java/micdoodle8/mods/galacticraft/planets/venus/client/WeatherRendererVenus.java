@@ -7,9 +7,7 @@
 
 package micdoodle8.mods.galacticraft.planets.venus.client;
 
-import com.mojang.blaze3d.framegraph.FramePass;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.resource.ResourceHandle;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -26,8 +24,10 @@ import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
 import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
@@ -36,38 +36,26 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.FramePassManager;
-import net.minecraftforge.client.event.AddFramePassEvent;
 import org.joml.Matrix4f;
 
-public final class WeatherRendererVenus implements FramePassManager.PassDefinition
+public final class WeatherRendererVenus
 {
     private static final Identifier PASS = Identifier.fromNamespaceAndPath(Constants.MOD_ID_PLANETS, "venus_rain");
     private static final Identifier RAIN = PASS.withPath("textures/misc/rain_venus.png");
-    private ResourceHandle<RenderTarget> target;
     private List<RainColumn> columns = List.of();
 
     public static void register()
     {
-        AddFramePassEvent.BUS.addListener(new java.util.function.Consumer<AddFramePassEvent>() {
-            private boolean installed;
-
-            @Override
-            public void accept(AddFramePassEvent event)
-            {
-                if (!this.installed)
-                {
-                    event.addPass(PASS, new WeatherRendererVenus());
-                    this.installed = true;
-                }
-            }
-        });
+        WeatherRendererVenus renderer = new WeatherRendererVenus();
+        NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class,
+                event -> renderer.extract(event.getRenderState()));
+        NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.AfterWeather.class,
+                event -> renderer.render(event.getLevelRenderState(), Minecraft.getInstance().getMainRenderTarget()));
     }
 
-    @Override
-    public void extracts(LevelTargetBundle bundle, FramePass pass, LevelRenderState state)
+    private void extract(LevelRenderState state)
     {
-        this.target = null;
+        this.columns = List.of();
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || !level.dimension().equals(GCPlanetDimensions.VENUS)
             || state.cameraRenderState.fogType == FogType.LAVA
@@ -82,10 +70,6 @@ public final class WeatherRendererVenus implements FramePassManager.PassDefiniti
             return;
         }
         this.columns = collectColumns(level, state.cameraRenderState.pos, state.gameTime + (double) state.worldPartialTicks, strength);
-        if (!this.columns.isEmpty())
-        {
-            this.target = bundle.main = pass.readsAndWrites(bundle.main);
-        }
     }
 
     static int rainFloor(int surfaceY, float strength)
@@ -144,10 +128,9 @@ public final class WeatherRendererVenus implements FramePassManager.PassDefiniti
         return result;
     }
 
-    @Override
-    public void executes(LevelRenderState state)
+    private void render(LevelRenderState state, RenderTarget output)
     {
-        if (this.target == null)
+        if (this.columns.isEmpty())
         {
             return;
         }
@@ -162,7 +145,6 @@ public final class WeatherRendererVenus implements FramePassManager.PassDefiniti
         var texture = minecraft.getTextureManager().getTexture(RAIN);
         var indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
         var transform = RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f(state.cameraRenderState.viewRotationMatrix));
-        var output = this.target.get();
         int indexCount = this.columns.size() * 6;
         int byteCount = this.columns.size() * 4 * DefaultVertexFormat.PARTICLE.getVertexSize();
         try (var storage = ByteBufferBuilder.exactlySized(byteCount))

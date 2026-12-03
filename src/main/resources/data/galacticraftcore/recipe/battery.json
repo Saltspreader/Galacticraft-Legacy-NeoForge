@@ -17,12 +17,12 @@
   "type": "galacticraftcore:configurable_output",
   "key": {
     "R": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "dustRedstone"
     },
     "C": "minecraft:coal",
     "T": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedTin"
     }
   }

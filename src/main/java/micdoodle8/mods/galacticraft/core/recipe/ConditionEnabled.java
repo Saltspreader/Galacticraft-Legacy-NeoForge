@@ -7,16 +7,15 @@
 
 package micdoodle8.mods.galacticraft.core.recipe;
 
-import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import net.minecraft.util.StringRepresentable;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.fml.ModList;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public enum ConditionEnabled implements ICondition, StringRepresentable
 {
@@ -27,7 +26,7 @@ public enum ConditionEnabled implements ICondition, StringRepresentable
     private static final MapCodec<ConditionEnabled> CODEC =
         StringRepresentable.fromEnum(ConditionEnabled::values).fieldOf("data");
     private static final DeferredRegister<MapCodec<? extends ICondition>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.CONDITION_SERIALIZERS, Constants.MOD_ID_CORE);
+        DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, Constants.MOD_ID_CORE);
 
     static
     {
@@ -41,19 +40,19 @@ public enum ConditionEnabled implements ICondition, StringRepresentable
         this.name = name;
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SERIALIZERS.register(context.getModBusGroup());
+        SERIALIZERS.register(modBus);
     }
 
     @Override
-    public boolean test(IContext context, DynamicOps<?> ops)
+    public boolean test(IContext context)
     {
         return switch (this)
         {
             case DEFAULT_CANISTER -> !ConfigManagerCore.alternateCanisterRecipe;
             case ALTERNATE_CANISTER -> ConfigManagerCore.alternateCanisterRecipe;
-            case NO_ACTUALLY_ADDITIONS -> !ModList.isLoaded("actuallyadditions");
+            case NO_ACTUALLY_ADDITIONS -> !ModList.get().isLoaded("actuallyadditions");
         };
     }
 

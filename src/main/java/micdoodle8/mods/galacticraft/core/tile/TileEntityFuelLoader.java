@@ -7,15 +7,16 @@
 
 package micdoodle8.mods.galacticraft.core.tile;
 
+import java.util.List;
+
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import javax.annotation.Nullable;
 
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,10 +29,9 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 
-import net.minecraftforge.common.capabilities.Capability;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 import micdoodle8.mods.miccore.Annotations.NetworkedField;
@@ -256,6 +256,12 @@ public class TileEntityFuelLoader extends TileBaseElectricBlockWithInventory imp
     }
 
     @Override
+    public List<FluidTank> getTransferTanks()
+    {
+        return List.of(fuelTank);
+    }
+
+    @Override
     public FluidTankSnapshot[] getTankInfo(Direction from)
     {
         if (this.getPipeInputDirection().equals(from))
@@ -289,11 +295,6 @@ public class TileEntityFuelLoader extends TileBaseElectricBlockWithInventory imp
         return Direction.NORTH;
     }
 
-    @Override
-    public boolean hasCapability(Capability<?> capability, @Nullable Direction facing)
-    {
-        return capability == ForgeCapabilities.FLUID_HANDLER || super.hasCapability(capability, facing);
-    }
 
     @Nullable
     @Override

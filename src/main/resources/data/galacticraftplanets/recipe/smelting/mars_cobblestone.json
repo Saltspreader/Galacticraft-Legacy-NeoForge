@@ -3,10 +3,9 @@
   "cookingtime": 200,
   "experience": 0.0,
   "ingredient": {
-    "type": "forge:nbt",
-    "items": "galacticraftplanets:mars",
-    "nbt": "{GalacticraftVariant:4}",
-    "strict": false
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftplanets:mars",
+    "variant": 4
   },
   "result": {
     "id": "galacticraftplanets:mars",

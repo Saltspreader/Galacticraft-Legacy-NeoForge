@@ -8,7 +8,7 @@
 package micdoodle8.mods.galacticraft.planets.venus.blocks;
 
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraftforge.common.ToolActions;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemInstance;
@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import net.minecraft.world.level.block.state.StateDefinition;
 import java.util.List;
 import micdoodle8.mods.galacticraft.core.blocks.ISortableBlock;
@@ -43,7 +43,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.redstone.Orientation;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.OnlyIn;
 
 public class BlockTorchWeb extends Block implements IShiftDescription, ISortableBlock, LegacyBlockMetadata, CreativeVariants
 {
@@ -53,7 +53,7 @@ public class BlockTorchWeb extends Block implements IShiftDescription, ISortable
     {
         ItemInstance tool = loot.getOptionalParameter(LootContextParams.TOOL);
         if (tool != null && (tool.typeHolder().is(Items.SHEARS.builtInRegistryHolder())
-            || tool instanceof ItemStack stack && stack.canPerformAction(ToolActions.SHEARS_HARVEST)))
+            || tool instanceof ItemStack stack && stack.canPerformAction(ItemAbilities.SHEARS_HARVEST)))
         {
             return BlockUtil.miningDrops(loot, this, 1, this.getMetaFromState(state));
         }

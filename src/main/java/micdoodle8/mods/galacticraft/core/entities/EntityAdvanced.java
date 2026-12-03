@@ -7,7 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.entities;
 
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;

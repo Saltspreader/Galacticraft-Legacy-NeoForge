@@ -9,7 +9,7 @@ package micdoodle8.mods.galacticraft.planets.mars.tile;
 
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;

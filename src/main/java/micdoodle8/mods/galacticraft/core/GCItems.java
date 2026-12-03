@@ -21,10 +21,15 @@ import micdoodle8.mods.galacticraft.planets.mars.items.ItemTier2Rocket;
 import micdoodle8.mods.galacticraft.planets.mars.items.ItemBasicMars;
 import micdoodle8.mods.galacticraft.planets.mars.items.ItemSchematicTier2;
 import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
+import micdoodle8.mods.galacticraft.core.items.CanisterFluidHandler;
+import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.minecraft.world.item.equipment.ArmorType;
 import micdoodle8.mods.galacticraft.core.Constants;
 import net.minecraft.resources.Identifier;
@@ -37,7 +42,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import micdoodle8.mods.galacticraft.core.recipe.RecipeItemTags;
-import net.minecraftforge.registries.IForgeRegistry;
+import net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper;
 
 import micdoodle8.mods.galacticraft.core.items.ItemArmorGC;
 import micdoodle8.mods.galacticraft.core.items.ItemAxeGC;
@@ -146,40 +151,40 @@ public class GCItems
     public static HashMap<ItemStack, ItemStack>                itemChanges          = new HashMap<>(4, 1.0F);
 
     private static final DeferredRegister<Item> CORE_ITEMS =
-        DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MOD_ID_CORE);
+        DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_CORE);
 
     private static final DeferredRegister<Item> PLANET_ITEMS =
-        DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MOD_ID_PLANETS);
+        DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_PLANETS);
 
-    public static final RegistryObject<ItemSchematic> SCHEMATIC =
+    public static final DeferredHolder<Item, ItemSchematic> SCHEMATIC =
         CORE_ITEMS.register("schematic", () -> {
             ItemSchematic item = new ItemSchematic("schematic");
             schematic = item;
             return item;
         });
 
-    public static final RegistryObject<ItemSchematicTier2> PLANET_SCHEMATIC =
+    public static final DeferredHolder<Item, ItemSchematicTier2> PLANET_SCHEMATIC =
         PLANET_ITEMS.register("schematic", () -> {
             ItemSchematicTier2 item = new ItemSchematicTier2();
             MarsItems.schematic = item;
             return item;
         });
 
-    public static final RegistryObject<ItemFlag> FLAG =
+    public static final DeferredHolder<Item, ItemFlag> FLAG =
         CORE_ITEMS.register("flag", () -> {
             ItemFlag item = new ItemFlag("flag");
             flag = item;
             return item;
         });
 
-    public static final RegistryObject<ItemMeteorChunk> METEOR_CHUNK =
+    public static final DeferredHolder<Item, ItemMeteorChunk> METEOR_CHUNK =
         CORE_ITEMS.register("meteor_chunk", () -> {
             ItemMeteorChunk item = new ItemMeteorChunk("meteor_chunk");
             meteorChunk = item;
             return item;
         });
 
-    public static final RegistryObject<ItemMeteoricIron> METEORIC_IRON_RAW =
+    public static final DeferredHolder<Item, ItemMeteoricIron> METEORIC_IRON_RAW =
         CORE_ITEMS.register("meteoric_iron_raw", () -> {
             ItemMeteoricIron item = new ItemMeteoricIron("meteoric_iron_raw");
             meteoricIronRaw = item;
@@ -353,9 +358,22 @@ public class GCItems
         });
     }
 
-    public static void registerDeferredItems(FMLJavaModLoadingContext context)
+    public static void registerDeferredItems(IEventBus modBus)
     {
-        var bus = context.getModBusGroup();
+        modBus.addListener(RegisterCapabilitiesEvent.class, event -> {
+            for (Item item : BuiltInRegistries.ITEM)
+            {
+                if (item instanceof ItemCanisterGeneric)
+                {
+                    event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new CanisterFluidHandler(access), item);
+                }
+                if (item instanceof ItemElectricBase electric)
+                {
+                    event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> electric.getEnergyHandler(access), item);
+                }
+            }
+        });
+        var bus = modBus;
         CORE_ITEMS.register(bus);
         PLANET_ITEMS.register(bus);
     }
@@ -513,7 +531,7 @@ public class GCItems
         GalacticraftCore.proxy.postRegisterItem(item);
     }
 
-    public static void registerItems(IForgeRegistry<Item> registry)
+    public static void registerItems(RegisterHelper<Item> registry)
     {
         GCCoreUtil.registerQueuedItems(registry);
     }

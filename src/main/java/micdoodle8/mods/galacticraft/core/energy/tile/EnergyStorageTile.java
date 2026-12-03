@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import micdoodle8.mods.galacticraft.api.power.EnergySource;
 import micdoodle8.mods.galacticraft.api.power.EnergySource.EnergySourceAdjacent;
 import micdoodle8.mods.galacticraft.api.power.IEnergyHandlerGC;
@@ -119,7 +119,10 @@ public abstract class EnergyStorageTile extends TileEntityAdvanced implements IE
     @Override
     public float receiveElectricity(Direction from, float receive, int tier, boolean doReceive)
     {
-        this.poweredByTierGC = (tier < 6) ? tier : 6;
+        if (doReceive)
+        {
+            this.poweredByTierGC = Math.min(tier, 6);
+        }
         return this.storage.receiveEnergyGC(receive, !doReceive);
     }
 

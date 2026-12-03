@@ -10,24 +10,24 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "P": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     },
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "waferAdvanced"
     },
     "X": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "meteoric_iron_ingot"
     },
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:fuel_canister_partial",
       "variant": 1
     },
     "Z": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:engine",
       "variant": 0
     }

@@ -1,5 +1,7 @@
 package micdoodle8.mods.galacticraft.core.client.gui.overlay;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.proxy.ClientProxyCore;
@@ -11,8 +13,8 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
-import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 public final class OverlaySubmergedFluid
 {
@@ -27,9 +29,8 @@ public final class OverlaySubmergedFluid
 
     public static void register()
     {
-        AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().addAbove(
-            ForgeLayeredDraw.PRE_SLEEP_STACK,
-            Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "submerged_fluid"), ForgeLayeredDraw.CAMERA_OVERLAY, (graphics, delta) -> extract(graphics)));
+        GalacticraftCore.modEventBus().addListener(RegisterGuiLayersEvent.class, event -> event.registerAbove(
+                VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "submerged_fluid"), (graphics, delta) -> extract(graphics)));
     }
 
     private static void extract(GuiGraphicsExtractor graphics)

@@ -16,11 +16,11 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "X": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "titanium_plate"
     },
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:aluminum_wire",
       "variant": 1
     }

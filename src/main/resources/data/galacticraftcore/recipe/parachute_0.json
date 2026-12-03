@@ -11,7 +11,7 @@
   "key": {
     "X": "galacticraftcore:canvas",
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "string"
     }
   }

@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.gui.overlay;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -20,8 +22,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.Level;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
-import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -33,9 +35,8 @@ public final class OverlayRocket
         GalacticraftRegistry.registerRocketGui(dimension(Constants.MOD_ID_CORE, "moon"), texture(Constants.MOD_ID_CORE, "moon"));
         GalacticraftRegistry.registerRocketGui(dimension(Constants.MOD_ID_PLANETS, "mars"), texture(Constants.MOD_ID_PLANETS, "mars"));
         GalacticraftRegistry.registerRocketGui(dimension(Constants.MOD_ID_PLANETS, "venus"), texture(Constants.MOD_ID_PLANETS, "venus"));
-        AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().addAbove(
-                ForgeLayeredDraw.PRE_SLEEP_STACK,
-                Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "rocket_altitude"), ForgeLayeredDraw.CAMERA_OVERLAY, OverlayRocket::extractHud));
+        GalacticraftCore.modEventBus().addListener(RegisterGuiLayersEvent.class, event -> event.registerAbove(
+                VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "rocket_altitude"), OverlayRocket::extractHud));
     }
 
     private static ResourceKey<Level> dimension(String namespace, String name)

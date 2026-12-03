@@ -7,6 +7,12 @@
 
 package micdoodle8.mods.galacticraft.core.network;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
 import java.util.Map;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
@@ -16,15 +22,15 @@ import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.planets.asteroids.network.PacketSimpleAsteroids;
 import micdoodle8.mods.galacticraft.planets.mars.network.PacketSimpleMars;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.event.network.CustomPayloadEvent;
-import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.fml.LogicalSide;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 final class GalacticraftPacketHandler
 {
@@ -32,19 +38,19 @@ final class GalacticraftPacketHandler
 
     GalacticraftPacketHandler()
     {
-        TickEvent.LevelTickEvent.Post.BUS.addListener(event -> {
-            if (event.level() instanceof ServerLevel level)
+        NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> {
+            if (event.getLevel() instanceof ServerLevel level)
             {
                 this.tick(level);
             }
         });
-        LevelEvent.Unload.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Unload.class, event -> {
             if (event.getLevel() instanceof Level level)
             {
                 this.queues.remove(level);
             }
         });
-        if (FMLEnvironment.dist == Dist.CLIENT)
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
             ClientEvents.register(this);
         }
@@ -77,10 +83,10 @@ final class GalacticraftPacketHandler
         }
     }
 
-    void receive(IPacket packet, CustomPayloadEvent.Context context)
+    void receive(IPacket packet, IPayloadContext context)
     {
-        LogicalSide side = context.isClientSide() ? LogicalSide.CLIENT : LogicalSide.SERVER;
-        Player player = side == LogicalSide.CLIENT ? ClientEvents.getPlayer() : context.getSender();
+        LogicalSide side = context.flow() == PacketFlow.CLIENTBOUND ? LogicalSide.CLIENT : LogicalSide.SERVER;
+        Player player = context.player();
         if (player != null && packet.getDimensionID() == GCCoreUtil.getDimensionID(player.level())
             && isForSide(packet, side))
         {
@@ -104,17 +110,12 @@ final class GalacticraftPacketHandler
     {
         private static void register(GalacticraftPacketHandler handler)
         {
-            TickEvent.ClientTickEvent.Post.BUS.addListener(event -> {
+            NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
                 if (Minecraft.getInstance().level != null)
                 {
                     handler.tick(Minecraft.getInstance().level);
                 }
             });
-        }
-
-        private static Player getPlayer()
-        {
-            return Minecraft.getInstance().player;
         }
     }
 

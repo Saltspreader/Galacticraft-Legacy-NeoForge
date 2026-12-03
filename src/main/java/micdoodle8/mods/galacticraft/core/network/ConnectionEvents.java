@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.network;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceRace;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceRaceManager;
@@ -22,17 +24,17 @@ import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import micdoodle8.mods.galacticraft.core.world.ChunkLoadingCallback;
 import net.minecraft.network.Connection;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 public final class ConnectionEvents
 {
     public static void register()
     {
-        PlayerLoggedInEvent.BUS.addListener(ConnectionEvents::onPlayerLogin);
-        if (FMLEnvironment.dist == Dist.CLIENT)
+        NeoForge.EVENT_BUS.addListener(PlayerLoggedInEvent.class, ConnectionEvents::onPlayerLogin);
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
             ClientEvents.register();
         }
@@ -76,7 +78,7 @@ public final class ConnectionEvents
     {
         private static void register()
         {
-            ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(ClientEvents::onLogout);
+            NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, ClientEvents::onLogout);
         }
 
         private static void onLogout(ClientPlayerNetworkEvent.LoggingOut event)

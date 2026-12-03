@@ -44,7 +44,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -175,7 +175,7 @@ public class EntityEvolvedCreeper extends Creeper implements IEntityBreathable
         }
 
         this.needsSync = true;
-        ForgeHooks.onLivingJump(this);
+        CommonHooks.onLivingJump(this);
     }
 
     private Item getDropItem()

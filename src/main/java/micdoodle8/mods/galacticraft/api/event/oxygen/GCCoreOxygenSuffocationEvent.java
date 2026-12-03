@@ -9,19 +9,21 @@ package micdoodle8.mods.galacticraft.api.event.oxygen;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.eventbus.api.bus.CancellableEventBus;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.RecordEvent;
-import net.minecraftforge.eventbus.api.event.characteristic.Cancellable;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.bus.api.ICancellableEvent;
 
 /**
  * Entity Living suffocation events. <p> Be sure to make the proper checks
  * before cancelling oxygen events... world providers, armor equipped, etc.
  */
-public sealed interface GCCoreOxygenSuffocationEvent extends LivingEvent
+public abstract sealed class GCCoreOxygenSuffocationEvent extends LivingEvent
 {
-    default Level getLevel()
+    private GCCoreOxygenSuffocationEvent(LivingEntity entity)
+    {
+        super(entity);
+    }
+
+    public Level getLevel()
     {
         return this.getEntity().level();
     }
@@ -32,17 +34,23 @@ public sealed interface GCCoreOxygenSuffocationEvent extends LivingEvent
      * THE Pre EVENT IS CANCELLED, THE "WARNING: OXYGEN SETUP INVALID!" HUD
      * MESSAGE WILL NOT BE SHOWN
      */
-    record Pre(LivingEntity getEntity) implements GCCoreOxygenSuffocationEvent, RecordEvent, Cancellable
+    public static final class Pre extends GCCoreOxygenSuffocationEvent implements ICancellableEvent
     {
-        public static final CancellableEventBus<Pre> BUS = CancellableEventBus.create(Pre.class);
+        public Pre(LivingEntity entity)
+        {
+            super(entity);
+        }
     }
 
     /**
      * This event is called after the living entity takes damage from oxygen
      * suffocation <p> The event is not called if the pre event was canceled
      */
-    record Post(LivingEntity getEntity) implements GCCoreOxygenSuffocationEvent, RecordEvent
+    public static final class Post extends GCCoreOxygenSuffocationEvent
     {
-        public static final EventBus<Post> BUS = EventBus.create(Post.class);
+        public Post(LivingEntity entity)
+        {
+            super(entity);
+        }
     }
 }

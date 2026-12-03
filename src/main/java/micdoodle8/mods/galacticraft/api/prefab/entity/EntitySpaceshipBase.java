@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.api.prefab.entity;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.PoseStack;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
@@ -56,10 +58,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.event.entity.EntityEvent;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
  * Do not include this prefab class in your released mod download.
@@ -587,7 +587,7 @@ public abstract class EntitySpaceshipBase extends Entity implements IPacketRecei
 
     public void onLaunch()
     {
-        RocketLaunchEvent.BUS.post(new RocketLaunchEvent(this));
+        NeoForge.EVENT_BUS.post(new RocketLaunchEvent(this));
     }
 
     public void onReachAtmosphere()
@@ -631,9 +631,8 @@ public abstract class EntitySpaceshipBase extends Entity implements IPacketRecei
         return this.launchPhase >= EnumLaunchPhase.LAUNCHED.ordinal();
     }
 
-    public static final class RocketLaunchEvent extends MutableEvent implements EntityEvent
+    public static final class RocketLaunchEvent extends Event
     {
-        public static final EventBus<RocketLaunchEvent> BUS = EventBus.create(RocketLaunchEvent.class);
 
         public final EntitySpaceshipBase rocket;
 
@@ -642,7 +641,6 @@ public abstract class EntitySpaceshipBase extends Entity implements IPacketRecei
             rocket = entity;
         }
 
-        @Override
         public EntitySpaceshipBase getEntity()
         {
             return this.rocket;

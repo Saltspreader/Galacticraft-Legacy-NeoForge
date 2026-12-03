@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids.client.render.item;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.function.Consumer;
@@ -25,7 +27,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -49,9 +51,9 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
 
     public static void register()
     {
-        ModelEvent.ModifyBakingResult.BUS.addListener(event -> {
+        GalacticraftCore.modEventBus().addListener(ModelEvent.ModifyBakingResult.class, event -> {
             ResourceManager resources = Minecraft.getInstance().getResourceManager();
-            var models = event.getResults().itemStackModels();
+            var models = event.getBakingResult().itemStackModels();
             var receiver = new AsteroidsItemModels(
                 part(resources, "block/receiver", "beam_receiver", "Main", "Receiver", "Ring"));
             models.put(id("beam_receiver"), receiver.itemModel(receiver::transformBeamReceiver, false));

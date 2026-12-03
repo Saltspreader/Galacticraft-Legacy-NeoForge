@@ -13,11 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import java.util.List;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.EnumSet;
 
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.Direction;
 
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 import micdoodle8.mods.miccore.Annotations.NetworkedField;
@@ -370,6 +371,12 @@ public abstract class TileEntityOxygen extends TileBaseElectricBlock implements 
     public boolean canDrain(Direction from, Fluid fluid)
     {
         return this.getOxygenOutputDirections().contains(from) && (fluid == null || FluidRegistryLookup.name(fluid).equals("oxygen"));
+    }
+
+    @Override
+    public List<FluidTank> getTransferTanks()
+    {
+        return List.of(tank);
     }
 
     @Override

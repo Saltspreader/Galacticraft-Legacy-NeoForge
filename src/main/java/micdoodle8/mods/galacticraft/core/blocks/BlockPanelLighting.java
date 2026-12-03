@@ -19,7 +19,7 @@ import micdoodle8.mods.galacticraft.core.util.CreativeVariants;
 import net.minecraft.core.registries.BuiltInRegistries;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.util.List;
 
 import net.minecraft.world.level.block.Block;

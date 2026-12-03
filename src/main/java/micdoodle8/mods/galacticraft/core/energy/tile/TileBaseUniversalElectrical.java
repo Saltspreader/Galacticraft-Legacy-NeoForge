@@ -9,7 +9,6 @@ package micdoodle8.mods.galacticraft.core.energy.tile;
 
 import java.util.EnumMap;
 import java.util.EnumSet;
-import java.util.List;
 import micdoodle8.mods.galacticraft.api.item.ElectricItemHelper;
 import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.core.energy.EnergyConfigHandler;
@@ -20,14 +19,15 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
+import micdoodle8.mods.galacticraft.core.energy.EnergyUtil;
+
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public abstract class TileBaseUniversalElectrical extends EnergyStorageTile
 {
-    private final EnumMap<Direction, LazyOptional<IEnergyStorage>> energyPorts = new EnumMap<>(Direction.class);
+    private final EnumMap<Direction, EnergyHandler> energyPorts = new EnumMap<>(Direction.class);
 
     protected TileBaseUniversalElectrical(BlockEntityType<?> type, BlockPos pos, BlockState state, String tileName)
     {
@@ -101,7 +101,7 @@ public abstract class TileBaseUniversalElectrical extends EnergyStorageTile
         {
             float ratio = EnergyConfigHandler.RF_RATIO;
             int limit = Mth.floor(request / ratio);
-            stack.getCapability(ForgeCapabilities.ENERGY).ifPresent(battery ->
+            EnergyUtil.getItemEnergy(stack).ifPresent(battery ->
                 this.receiveElectricity(null, battery.extractEnergy(limit, false) * ratio, 1, true));
         }
     }
@@ -127,43 +127,46 @@ public abstract class TileBaseUniversalElectrical extends EnergyStorageTile
 
     public void updateFacing()
     {
-        this.invalidateEnergyPorts();
-    }
-
-    private void invalidateEnergyPorts()
-    {
-        var ports = List.copyOf(this.energyPorts.values());
-        this.energyPorts.clear();
-        ports.forEach(LazyOptional::invalidate);
-    }
-
-    @Override
-    public void invalidateCaps()
-    {
-        super.invalidateCaps();
-        this.invalidateEnergyPorts();
-    }
-
-    public boolean hasCapability(Capability<?> capability, Direction side)
-    {
-        return this.getCapability(capability, side).isPresent();
-    }
-
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side)
-    {
-        if (capability == ForgeCapabilities.ENERGY)
+        if (this.getLevel() != null)
         {
-            if (this.isRemoved() || side == null ||
-                (!this.getElectricalInputDirections().contains(side) && !this.canOutputEnergy(side)))
-            {
-                return LazyOptional.empty();
-            }
-            return this.energyPorts.computeIfAbsent(side, direction ->
-                LazyOptional.of(() -> new EnergyPort(direction))).cast();
+            this.getLevel().invalidateCapabilities(this.getBlockPos());
         }
-        return super.getCapability(capability, side);
     }
+
+    public EnergyHandler getEnergyHandler(Direction side)
+    {
+        if (this.isRemoved() || side == null ||
+            (!this.getElectricalInputDirections().contains(side) && !this.canOutputEnergy(side)))
+        {
+            return null;
+        }
+        return this.energyPorts.computeIfAbsent(side, EnergyPort::new);
+    }
+
+    private record StoredEnergy(float amount, float remainingExtraction, int tier) { }
+
+    private final SnapshotJournal<StoredEnergy> energyJournal = new SnapshotJournal<>()
+    {
+        @Override
+        protected StoredEnergy createSnapshot()
+        {
+            return new StoredEnergy(storage.getEnergyStoredGC(), storage.maxExtractRemaining, poweredByTierGC);
+        }
+
+        @Override
+        protected void revertToSnapshot(StoredEnergy original)
+        {
+            storage.setEnergyStored(original.amount());
+            storage.maxExtractRemaining = original.remainingExtraction();
+            poweredByTierGC = original.tier();
+        }
+
+        @Override
+        protected void onRootCommit(StoredEnergy original)
+        {
+            setChanged();
+        }
+    };
 
     public int extractEnergy(Direction side, int maxExtract, boolean simulate)
     {
@@ -182,7 +185,7 @@ public abstract class TileBaseUniversalElectrical extends EnergyStorageTile
         return extracted;
     }
 
-    private class EnergyPort implements IEnergyStorage
+    private class EnergyPort implements EnergyHandler
     {
         private final Direction side;
 
@@ -192,7 +195,7 @@ public abstract class TileBaseUniversalElectrical extends EnergyStorageTile
         }
 
         @Override
-        public int receiveEnergy(int maxReceive, boolean simulate)
+        public int insert(int maxReceive, TransactionContext transaction)
         {
             if (maxReceive <= 0 || !this.canReceive())
             {
@@ -201,42 +204,43 @@ public abstract class TileBaseUniversalElectrical extends EnergyStorageTile
 
             float ratio = EnergyConfigHandler.RF_RATIO;
             int received = Mth.floor(receiveElectricity(this.side, maxReceive * ratio, 1, false) / ratio);
-            if (!simulate && received > 0)
+            if (received > 0)
             {
+                energyJournal.updateSnapshots(transaction);
                 receiveElectricity(this.side, received * ratio, 1, true);
             }
             return received;
         }
 
         @Override
-        public int extractEnergy(int maxExtract, boolean simulate)
+        public int extract(int maxExtract, TransactionContext transaction)
         {
-            return TileBaseUniversalElectrical.this.extractEnergy(this.side, maxExtract, simulate);
+            int extracted = TileBaseUniversalElectrical.this.extractEnergy(this.side, maxExtract, true);
+            if (extracted > 0)
+            {
+                energyJournal.updateSnapshots(transaction);
+                return TileBaseUniversalElectrical.this.extractEnergy(this.side, maxExtract, false);
+            }
+            return 0;
         }
 
         @Override
-        public int getEnergyStored()
+        public long getAmountAsLong()
         {
             return Mth.floor(getEnergyStoredGC() / EnergyConfigHandler.RF_RATIO);
         }
 
         @Override
-        public int getMaxEnergyStored()
+        public long getCapacityAsLong()
         {
             return Mth.floor(getMaxEnergyStoredGC() / EnergyConfigHandler.RF_RATIO);
         }
 
-        @Override
-        public boolean canReceive()
+        private boolean canReceive()
         {
             return !isRemoved() && !EnergyConfigHandler.disableFEInput &&
                 getElectricalInputDirections().contains(this.side);
         }
 
-        @Override
-        public boolean canExtract()
-        {
-            return !isRemoved() && !EnergyConfigHandler.disableFEOutput && canOutputEnergy(this.side);
-        }
     }
 }

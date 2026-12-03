@@ -16,7 +16,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import micdoodle8.mods.galacticraft.core.inventory.ContainerExtendedInventory;
 import micdoodle8.mods.galacticraft.core.GCMachineMenus;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import net.minecraft.network.chat.Component;
 import java.io.IOException;
 import java.util.ArrayList;

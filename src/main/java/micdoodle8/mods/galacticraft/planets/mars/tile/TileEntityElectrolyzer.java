@@ -7,15 +7,17 @@
 
 package micdoodle8.mods.galacticraft.planets.mars.tile;
 
+import java.util.List;
+
 import micdoodle8.mods.galacticraft.core.fluid.GCProcessFluids;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.WorldlyContainer;
@@ -28,8 +30,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 import micdoodle8.mods.miccore.Annotations.NetworkedField;
@@ -342,7 +344,7 @@ public class TileEntityElectrolyzer extends TileBaseElectricBlockWithInventory i
     {
         if (from == this.getHydrogenOutputDirection())
         {
-            if (resource != null && resource.isFluidEqual(this.liquidTank2.getFluid()))
+            if (resource != null && FluidStack.isSameFluidSameComponents(resource, this.liquidTank2.getFluid()))
             {
                 return this.liquidTank2.drain(resource.getAmount(), doDrain ? FluidAction.EXECUTE : FluidAction.SIMULATE);
             }
@@ -350,7 +352,7 @@ public class TileEntityElectrolyzer extends TileBaseElectricBlockWithInventory i
 
         if (from == this.getOxygenOutputDirection())
         {
-            if (resource != null && resource.isFluidEqual(this.liquidTank.getFluid()))
+            if (resource != null && FluidStack.isSameFluidSameComponents(resource, this.liquidTank.getFluid()))
             {
                 return this.liquidTank.drain(resource.getAmount(), doDrain ? FluidAction.EXECUTE : FluidAction.SIMULATE);
             }
@@ -398,6 +400,12 @@ public class TileEntityElectrolyzer extends TileBaseElectricBlockWithInventory i
         }
 
         return used;
+    }
+
+    @Override
+    public List<FluidTank> getTransferTanks()
+    {
+        return List.of(waterTank, liquidTank, liquidTank2);
     }
 
     @Override

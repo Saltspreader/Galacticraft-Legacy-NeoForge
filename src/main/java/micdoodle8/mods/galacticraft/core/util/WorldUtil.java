@@ -23,7 +23,7 @@ import micdoodle8.mods.galacticraft.core.dimension.GCOrbit;
 import micdoodle8.mods.galacticraft.core.dimension.StationLevels;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,7 +49,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.OnlyIn;
 import micdoodle8.mods.galacticraft.core.GCPermissions;
 
 import micdoodle8.mods.galacticraft.annotations.ForRemoval;

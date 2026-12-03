@@ -7,9 +7,11 @@
 
 package micdoodle8.mods.galacticraft.core.wrappers;
 
+import java.util.List;
 import net.minecraft.core.Direction;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 
 public interface IFluidHandlerWrapper
@@ -26,4 +28,10 @@ public interface IFluidHandlerWrapper
     boolean canDrain(Direction from, Fluid fluid);
 
     FluidTankSnapshot[] getTankInfo(Direction from);
+
+    /** The local tanks mutated by fill and drain. Network pipes have separate buffer state. */
+    default List<FluidTank> getTransferTanks()
+    {
+        return List.of();
+    }
 }

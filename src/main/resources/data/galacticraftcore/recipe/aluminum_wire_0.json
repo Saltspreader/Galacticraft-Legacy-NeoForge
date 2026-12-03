@@ -11,7 +11,7 @@
   "type": "galacticraftcore:configurable_output",
   "key": {
     "C": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "ingotAluminum"
     },
     "W": "#minecraft:wool"

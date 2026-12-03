@@ -7,14 +7,17 @@
 
 package micdoodle8.mods.galacticraft.core.entities.player;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import micdoodle8.mods.galacticraft.api.entity.IIgnoreShift;
 import net.minecraft.world.entity.player.Input;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.core.dimension.GCOrbit;
 import micdoodle8.mods.galacticraft.core.util.PlayerUtil;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
 import net.minecraft.client.CameraType;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
@@ -62,7 +65,7 @@ public class PlayerClient implements IPlayerClient
 
     public void register()
     {
-        MovementInputUpdateEvent.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(MovementInputUpdateEvent.class, event -> {
             Input keys = event.getInput().keyPresses;
             if (keys.shift() && event.getEntity().getVehicle() instanceof IIgnoreShift vehicle && vehicle.shouldIgnoreShiftExit())
             {
@@ -70,8 +73,8 @@ public class PlayerClient implements IPlayerClient
                     keys.right(), keys.jump(), false, keys.sprint());
             }
         });
-        TickEvent.PlayerTickEvent.Pre.BUS.addListener(event -> {
-            if (event.player() instanceof LocalPlayer player && GCPlayerStatsClient.get(player) != null)
+        NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Pre.class, event -> {
+            if (event.getEntity() instanceof LocalPlayer player && GCPlayerStatsClient.get(player) != null)
             {
                 this.tickingPlayer = player;
                 this.levelBeforeTick = player.level();
@@ -80,8 +83,8 @@ public class PlayerClient implements IPlayerClient
                 this.onLivingUpdatePre(player);
             }
         });
-        TickEvent.PlayerTickEvent.Post.BUS.addListener(event -> {
-            if (event.player() instanceof LocalPlayer player && player == this.tickingPlayer)
+        NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, event -> {
+            if (event.getEntity() instanceof LocalPlayer player && player == this.tickingPlayer)
             {
                 if (player.level() == this.levelBeforeTick && GCPlayerStatsClient.get(player) != null)
                 {
@@ -365,7 +368,7 @@ public class PlayerClient implements IPlayerClient
         if (c != null)
         {
             EventWakePlayer event = new EventWakePlayer(player, c, immediately, updateWorldFlag, setSpawn, bypass);
-            boolean cancelled = EventWakePlayer.BUS.post(event);
+            boolean cancelled = NeoForge.EVENT_BUS.post(event).isCanceled();
 
             if (bypass || !cancelled)
             {

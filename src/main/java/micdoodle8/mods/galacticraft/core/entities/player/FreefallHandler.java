@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.entities.player;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.api.event.ZeroGravityEvent;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -54,7 +56,7 @@ public class FreefallHandler
 
     public boolean testFreefall(Player player)
     {
-        if (ZeroGravityEvent.InFreefall.BUS.post(new ZeroGravityEvent.InFreefall(player)))
+        if (NeoForge.EVENT_BUS.post(new ZeroGravityEvent.InFreefall(player)).isCanceled())
         {
             return false;
         }
@@ -102,7 +104,7 @@ public class FreefallHandler
         {
             return false;
         }
-        if (ZeroGravityEvent.InFreefall.BUS.post(new ZeroGravityEvent.InFreefall(p)))
+        if (NeoForge.EVENT_BUS.post(new ZeroGravityEvent.InFreefall(p)).isCanceled())
         {
             return false;
         }
@@ -378,7 +380,7 @@ public class FreefallHandler
         {
             return;
         }
-        if (ZeroGravityEvent.Motion.BUS.post(new ZeroGravityEvent.Motion(p)))
+        if (NeoForge.EVENT_BUS.post(new ZeroGravityEvent.Motion(p)).isCanceled())
         {
             return;
         }
@@ -555,7 +557,7 @@ public class FreefallHandler
         boolean warnLog = false;
         if (e instanceof LivingEntity)
         {
-            if (!ZeroGravityEvent.InFreefall.BUS.post(new ZeroGravityEvent.InFreefall((LivingEntity) e)))
+            if (!NeoForge.EVENT_BUS.post(new ZeroGravityEvent.InFreefall((LivingEntity) e)).isCanceled())
             {
                 var movement = e.getDeltaMovement();
                 e.setDeltaMovement(movement.x / (double) 0.91F, movement.y, movement.z / (double) 0.91F);

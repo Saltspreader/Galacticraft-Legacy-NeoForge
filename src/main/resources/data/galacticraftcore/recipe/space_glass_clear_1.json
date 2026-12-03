@@ -16,12 +16,12 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "X": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:space_glass_clear",
       "variant": 0
     },
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:basic_block_core",
       "variant": 4
     }

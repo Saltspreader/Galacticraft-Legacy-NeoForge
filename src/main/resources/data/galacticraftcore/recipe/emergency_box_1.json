@@ -10,7 +10,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:emergency_box",
       "variant": 0
     },

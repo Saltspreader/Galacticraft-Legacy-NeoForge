@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.api.recipe;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import java.util.ArrayList;
 import micdoodle8.mods.galacticraft.api.recipe.SchematicEvent.FlipPage;
@@ -86,7 +88,7 @@ public class SchematicRegistry
         // Used internally to add page to player's list of unlocked schematics.
         // No need to subscribe to this event
         if (page != null)
-            Unlock.BUS.post(new Unlock(player, page));
+            NeoForge.EVENT_BUS.post(new Unlock(player, page));
     }
 
     /**
@@ -124,7 +126,7 @@ public class SchematicRegistry
     {
         // Used internally inside Galacticraft to flip to the next page. No need
         // to subscribe to this event.
-        FlipPage.BUS.post(new FlipPage(cs, null, currentIndex, 1));
+        NeoForge.EVENT_BUS.post(new FlipPage(cs, null, currentIndex, 1));
     }
 
     /**
@@ -138,7 +140,7 @@ public class SchematicRegistry
     {
         // Used internally inside Galacticraft to flip to the last page. No need
         // to subscribe to this event.
-        FlipPage.BUS.post(new FlipPage(cs, null, currentIndex, -1));
+        NeoForge.EVENT_BUS.post(new FlipPage(cs, null, currentIndex, -1));
     }
 
     public static void registerTexture(Identifier loc)

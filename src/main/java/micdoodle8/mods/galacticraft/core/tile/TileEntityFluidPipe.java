@@ -7,9 +7,14 @@
 
 package micdoodle8.mods.galacticraft.core.tile;
 
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+
+import java.util.List;
+
+
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -26,7 +31,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 import micdoodle8.mods.galacticraft.api.tile.IColorable;
@@ -250,6 +255,12 @@ public class TileEntityFluidPipe extends TileEntityFluidTransmitter implements I
     public boolean canDrain(Direction from, Fluid fluid)
     {
         return false;
+    }
+
+    @Override
+    public List<FluidTank> getTransferTanks()
+    {
+        return List.of(this.buffer);
     }
 
     @Override

@@ -7,9 +7,9 @@
 
 package micdoodle8.mods.galacticraft.core.util;
 
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
@@ -30,15 +30,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.fluids.FluidActionResult;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-import net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemHandlerHelper;
-import net.minecraftforge.items.wrapper.PlayerMainInvWrapper;
+import net.neoforged.neoforge.fluids.FluidActionResult;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
 
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCItems;
@@ -73,7 +73,7 @@ public class FluidUtil
             return true;
         }
 
-        FluidStack liquid = net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return liquid != null && FluidUtil.testFuel(FluidRegistryLookup.name(liquid));
     }
 
@@ -210,7 +210,7 @@ public class FluidUtil
             return true;
         }
 
-        FluidStack liquid = net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return isOil(liquid);
     }
 
@@ -228,7 +228,7 @@ public class FluidUtil
             return var4.getItem() == AsteroidsItems.methaneCanister && GCItemData.variant(var4) < var4.getMaxDamage();
         }
 
-        FluidStack stack = net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack stack = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return stack != null && !stack.isEmpty() && FluidRegistryLookup.name(stack.getFluid()).toLowerCase().contains("methane");
     }
 
@@ -251,7 +251,7 @@ public class FluidUtil
             return true;
         }
 
-        FluidStack liquid = net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return liquid != null;
     }
 
@@ -300,7 +300,7 @@ public class FluidUtil
                 return;
             }
 
-            IFluidHandlerItem handler = net.minecraftforge.fluids.FluidUtil.getFluidHandler(inventory.get(slot)).orElse(null);
+            IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(inventory.get(slot)).orElse(null);
             if (handler != null)
             {
                 final int used = handler.fill(liquid, FluidAction.EXECUTE);
@@ -343,10 +343,10 @@ public class FluidUtil
                     Item item = stack.isEmpty() ? null : stack.getItem();
                     if (!(item instanceof ItemCanisterGeneric || item instanceof ItemBucketGC))
                     {
-                        IFluidHandlerItem handler = net.minecraftforge.fluids.FluidUtil.getFluidHandler(stack).orElse(null);
+                        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack).orElse(null);
                         if (handler != null)
                         {
-                            FluidStack existingFluid = net.minecraftforge.fluids.FluidUtil.getFluidContained(stack).orElse(null);
+                            FluidStack existingFluid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(stack).orElse(null);
                             if (existingFluid != null && !FluidRegistryLookup.name(existingFluid.getFluid()).equals(FluidRegistryLookup.name(GCFluids.FUEL.source.get())))
                             {
                                 liquid = new FluidStack(existingFluid, liquid.getAmount());
@@ -404,7 +404,7 @@ public class FluidUtil
             {
                 if (FluidUtil.isFilledContainer(slotItem) && slotItem.getCount() == 1)
                 {
-                    IFluidHandlerItem handlerItem = net.minecraftforge.fluids.FluidUtil.getFluidHandler(slotItem).orElse(null);
+                    IFluidHandlerItem handlerItem = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(slotItem).orElse(null);
                     if (handlerItem != null)
                     {
                         int used = tank.fill(new FluidStack(desiredLiquid, amountOffered), FluidAction.SIMULATE);
@@ -442,8 +442,8 @@ public class FluidUtil
             return GCItemData.variant(var4) == ItemCanisterGeneric.EMPTY || (var4.getItem() == canisterType && GCItemData.variant(var4) > 1);
         }
 
-        IFluidHandlerItem handler = net.minecraftforge.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
-        FluidStack containedFluid = net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
+        FluidStack containedFluid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
 
         if (handler != null)
         {
@@ -493,7 +493,7 @@ public class FluidUtil
             return true;
         }
 
-        return fluidsSame(net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).orElse(null), targetFluid);
+        return fluidsSame(net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null), targetFluid);
     }
 
     /**
@@ -513,7 +513,7 @@ public class FluidUtil
         {
             container = container.copy();
             container.setCount(1);
-            IFluidHandlerItem fluidHandler = net.minecraftforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
+            IFluidHandlerItem fluidHandler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
             if (fluidHandler != null)
             {
                 FluidStack drain = fluidHandler.drain(Integer.MAX_VALUE, FluidAction.SIMULATE);
@@ -605,8 +605,8 @@ public class FluidUtil
             return true;
         }
 
-        IFluidHandlerItem handler = net.minecraftforge.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
-        FluidStack containedFluid = net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
+        FluidStack containedFluid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return handler != null && (containedFluid == null || containedFluid.getAmount() == 0);
     }
 
@@ -631,7 +631,7 @@ public class FluidUtil
      */
     public static boolean isFilledContainer(ItemStack var4)
     {
-        if (!net.minecraftforge.fluids.FluidUtil.getFluidHandler(var4).isPresent())
+        if (!net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(var4).isPresent())
         {
             return false;
         }
@@ -639,7 +639,7 @@ public class FluidUtil
         {
             return GCItemData.variant(var4) < ItemCanisterGeneric.EMPTY;
         }
-        return net.minecraftforge.fluids.FluidUtil.getFluidContained(var4).isPresent();
+        return net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).isPresent();
     }
 
     /**
@@ -675,7 +675,7 @@ public class FluidUtil
             return contents.isEmpty() ? null : contents;
         }
 
-        return net.minecraftforge.fluids.FluidUtil.getFluidContained(container).orElse(null);
+        return net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(container).orElse(null);
     }
 
     /**
@@ -688,7 +688,7 @@ public class FluidUtil
     public static boolean isValidContainer(ItemStack slotItem)
     {
         return slotItem != null && slotItem.getCount() == 1
-            && (slotItem.getItem() instanceof ItemCanisterGeneric || slotItem.getItem() instanceof ItemBucketGC || net.minecraftforge.fluids.FluidUtil.getFluidHandler(slotItem).isPresent());
+            && (slotItem.getItem() instanceof ItemCanisterGeneric || slotItem.getItem() instanceof ItemBucketGC || net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(slotItem).isPresent());
     }
 
     /**
@@ -700,7 +700,7 @@ public class FluidUtil
      */
     public static ItemStack getUsedContainer(ItemStack container)
     {
-        IFluidHandlerItem handler = net.minecraftforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
+        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
         if (FluidUtil.isBucket(container) && handler != null)
         {
             return new ItemStack(Items.BUCKET, container.getCount());
@@ -738,7 +738,7 @@ public class FluidUtil
             return false;
         }
 
-        IFluidHandlerItem handlerItem = net.minecraftforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
+        IFluidHandlerItem handlerItem = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
         if (handlerItem != null)
         {
             if (container.getItem() == Items.BUCKET)
@@ -797,13 +797,13 @@ public class FluidUtil
         // armor slots!)-------
         IItemHandler playerInventory = new PlayerMainInvWrapper(player.getInventory());
 
-        FluidActionResult fillResult = net.minecraftforge.fluids.FluidUtil.tryFillContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
+        FluidActionResult fillResult = net.neoforged.neoforge.fluids.FluidUtil.tryFillContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
         if (fillResult.isSuccess())
         {
             return fillResult;
         } else
         {
-            return net.minecraftforge.fluids.FluidUtil.tryEmptyContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
+            return net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
         }
     }
 
@@ -836,7 +836,7 @@ public class FluidUtil
             return FluidActionResult.FAILURE;
         }
         ItemBucketGC customBucket = ItemBucketGC.getBucketForFluid(available.getFluid());
-        ItemStack filled = customBucket == null ? net.minecraftforge.fluids.FluidUtil.getFilledBucket(available) : new ItemStack(customBucket);
+        ItemStack filled = customBucket == null ? net.neoforged.neoforge.fluids.FluidUtil.getFilledBucket(available) : new ItemStack(customBucket);
         if (filled.isEmpty())
         {
             return FluidActionResult.FAILURE;

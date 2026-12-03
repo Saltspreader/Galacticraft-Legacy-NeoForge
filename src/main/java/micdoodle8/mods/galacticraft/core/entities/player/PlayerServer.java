@@ -7,6 +7,10 @@
 
 package micdoodle8.mods.galacticraft.core.entities.player;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import micdoodle8.mods.galacticraft.core.util.DamageSourceGC;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.core.entities.EntityCelestialFake;
@@ -17,8 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public final class PlayerServer
 {
@@ -28,15 +31,15 @@ public final class PlayerServer
 
     public static void register()
     {
-        TickEvent.PlayerTickEvent.Post.BUS.addListener(event -> {
-            if (event.player() instanceof ServerPlayer player && player.level().dimension().equals(GCDimensions.MOON)
+        NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player && player.level().dimension().equals(GCDimensions.MOON)
                 && player.getVehicle() == null && GCPlayerStats.get(player) != null)
             {
                 GCPlayerHandler.updateFeet(player, player.getX() - player.xo, player.getZ() - player.zo);
             }
         });
 
-        LivingHurtEvent.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player)
             {
                 float amount = attackEntityFrom(player, event.getSource(), event.getAmount());

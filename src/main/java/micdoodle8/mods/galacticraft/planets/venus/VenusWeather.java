@@ -7,6 +7,10 @@
 
 package micdoodle8.mods.galacticraft.planets.venus;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
 import java.util.Map;
 import java.util.WeakHashMap;
 import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
@@ -14,7 +18,6 @@ import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraftforge.event.TickEvent;
 
 final class VenusWeather
 {
@@ -26,8 +29,8 @@ final class VenusWeather
 
     static void register()
     {
-        TickEvent.LevelTickEvent.Post.BUS.addListener(event -> {
-            if (event.level() instanceof ServerLevel level && level.dimension().equals(GCPlanetDimensions.VENUS))
+        NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> {
+            if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(GCPlanetDimensions.VENUS))
             {
                 STORMS.computeIfAbsent(level, Storm::new).tick(level);
             }

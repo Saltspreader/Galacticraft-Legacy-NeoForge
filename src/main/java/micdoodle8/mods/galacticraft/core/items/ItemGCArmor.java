@@ -24,7 +24,7 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
-import net.minecraftforge.event.AnvilUpdateEvent;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
 
 public abstract class ItemGCArmor extends Item implements ISortableItem, GCRarity
 {
@@ -80,7 +80,7 @@ public abstract class ItemGCArmor extends Item implements ISortableItem, GCRarit
         ItemStack repaired = armor.copy();
         repaired.setDamageValue((int) Math.max(0L, damage - (long) materialCost * durabilityPerIngredient));
 
-        long cost = event.getCost() + materialCost;
+        long cost = (long) event.getXpCost() + materialCost;
         String name = event.getName();
         if (name != null && !name.isBlank() && !name.equals(armor.getHoverName().getString()))
         {
@@ -101,7 +101,7 @@ public abstract class ItemGCArmor extends Item implements ISortableItem, GCRarit
             ingredient.getOrDefault(DataComponents.REPAIR_COST, 0));
         repaired.set(DataComponents.REPAIR_COST, AnvilMenu.calculateIncreasedRepairCost(priorWork));
         event.setOutput(repaired);
-        event.setCost(Math.min(cost, Integer.MAX_VALUE));
+        event.setXpCost((int) Math.min(cost, Integer.MAX_VALUE));
         event.setMaterialCost(materialCost);
     }
 }

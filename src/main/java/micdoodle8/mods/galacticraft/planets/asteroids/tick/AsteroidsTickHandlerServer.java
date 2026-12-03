@@ -7,6 +7,10 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids.tick;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -22,8 +26,7 @@ import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.TicketType;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.server.level.ServerLevel;
 
@@ -44,8 +47,8 @@ public class AsteroidsTickHandlerServer
 
     public static void register()
     {
-        ServerAboutToStartEvent.BUS.addListener(event -> restart());
-        TickEvent.ServerTickEvent.Pre.BUS.addListener(event -> tickMiners());
+        NeoForge.EVENT_BUS.addListener(ServerAboutToStartEvent.class, event -> restart());
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Pre.class, event -> tickMiners());
     }
 
     private static void tickMiners()

@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[66,)"
+loaderVersion="[1,)"
 license="MIT"
 
 [[mods]]
@@ -17,22 +17,28 @@ authors="Team Galacticraft"
 description="Adds Mars, the Asteroid Belt, and Venus to Galacticraft."
 
 [[dependencies.galacticraftcore]]
-modId="forge"
-mandatory=true
-versionRange="[66,)"
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.118,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.galacticraftcore]]
 modId="minecraft"
-mandatory=true
+type="required"
 versionRange="[26.3,26.4)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.galacticraftplanets]]
 modId="galacticraftcore"
-mandatory=true
+type="required"
 versionRange="[1.0,)"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="galacticraft.mixins.json"
+
+[[mixins]]
+config="galacticraft.client.mixins.json"

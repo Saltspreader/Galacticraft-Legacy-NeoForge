@@ -7,11 +7,13 @@
 
 package micdoodle8.mods.galacticraft.core.proxy;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.core.util.PlayerUtil;
 import micdoodle8.mods.galacticraft.api.event.client.CelestialBodyRenderEvent;
 import micdoodle8.mods.galacticraft.core.event.EventHandlerGC;
-import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.fml.LogicalSide;
+import net.neoforged.api.distmarker.Dist;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -32,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -42,12 +44,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 
-import net.minecraftforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.bus.api.Event;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
@@ -141,7 +142,7 @@ public class ClientProxyCore extends CommonProxyCore
 
     public static void registerBlockColors()
     {
-        RegisterColorHandlersEvent.Block.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(RegisterColorHandlersEvent.BlockTintSources.class, event ->
         {
             BlockTintSource glassTint = state -> 0xFF000000 | ((BlockSpaceGlass) state.getBlock()).color;
             event.register(List.of(glassTint), GCBlocks.spaceGlassVanilla, GCBlocks.spaceGlassClear, GCBlocks.spaceGlassStrong,
@@ -244,7 +245,7 @@ public class ClientProxyCore extends CommonProxyCore
     private static void registerHandlers()
     {
         EventHandlerClient eventHandler = new EventHandlerClient();
-        CelestialBodyRenderEvent.Pre.BUS.addListener(eventHandler::onRenderPlanetPre);
+        NeoForge.EVENT_BUS.addListener(CelestialBodyRenderEvent.Pre.class, eventHandler::onRenderPlanetPre);
     }
 
     @Override
@@ -330,9 +331,8 @@ public class ClientProxyCore extends CommonProxyCore
         }
     }
 
-    public static class EventSpecialRender extends MutableEvent
+    public static class EventSpecialRender extends Event
     {
-        public static final EventBus<EventSpecialRender> BUS = EventBus.create(EventSpecialRender.class);
 
         public final float partialTicks;
 

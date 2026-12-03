@@ -7,7 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.network;
 
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.io.IOException;
 import java.util.ArrayList;
 

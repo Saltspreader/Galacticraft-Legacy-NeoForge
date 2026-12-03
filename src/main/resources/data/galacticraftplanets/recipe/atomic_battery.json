@@ -10,11 +10,11 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "X": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "lead_ingot"
     },
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftplanets:basic_item_venus",
       "variant": 2
     }

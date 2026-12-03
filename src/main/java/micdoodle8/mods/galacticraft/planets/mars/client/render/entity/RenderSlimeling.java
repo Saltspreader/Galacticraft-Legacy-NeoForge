@@ -6,6 +6,8 @@
  */
 
 package micdoodle8.mods.galacticraft.planets.mars.client.render.entity;
+
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.core.GCEntityTypes;
@@ -23,7 +25,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class RenderSlimeling extends MobRenderer<EntitySlimeling, RenderSlimeling.State, ModelSlimeling>
 {
@@ -31,7 +33,7 @@ public final class RenderSlimeling extends MobRenderer<EntitySlimeling, RenderSl
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerEntityRenderer(GCEntityTypes.SLIMELING.get(), RenderSlimeling::new));
     }
 

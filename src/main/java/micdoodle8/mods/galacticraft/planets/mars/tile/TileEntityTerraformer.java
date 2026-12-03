@@ -10,15 +10,14 @@ package micdoodle8.mods.galacticraft.planets.mars.tile;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.world.level.material.Fluids;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
@@ -52,10 +51,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
-import net.minecraftforge.common.capabilities.Capability;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 public class TileEntityTerraformer extends TileBaseElectricBlockWithInventory implements WorldlyContainer, IDisableableMachine, IBubbleProviderColored, IFluidHandlerWrapper
@@ -661,6 +659,12 @@ public class TileEntityTerraformer extends TileBaseElectricBlockWithInventory im
     }
 
     @Override
+    public List<FluidTank> getTransferTanks()
+    {
+        return List.of(waterTank);
+    }
+
+    @Override
     public FluidTankSnapshot[] getTankInfo(Direction from)
     {
         return new FluidTankSnapshot[]
@@ -708,11 +712,6 @@ public class TileEntityTerraformer extends TileBaseElectricBlockWithInventory im
         return byIndex().getClockWise();
     }
 
-    @Override
-    public boolean hasCapability(Capability<?> capability, Direction facing)
-    {
-        return capability == ForgeCapabilities.FLUID_HANDLER || super.hasCapability(capability, facing);
-    }
 
     @Nullable
     @Override

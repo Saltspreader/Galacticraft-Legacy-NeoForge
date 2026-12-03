@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.entities.layer;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -32,7 +34,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class LayerPlayerProtection extends RenderLayer<AvatarRenderState, PlayerModel>
 {
@@ -51,8 +53,8 @@ public final class LayerPlayerProtection extends RenderLayer<AvatarRenderState, 
 
     public static void register()
     {
-        EntityRenderersEvent.AddLayers.BUS.addListener(event -> {
-            for (var type : event.getModelTypes())
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.AddLayers.class, event -> {
+            for (var type : event.getSkins())
             {
                 AvatarRenderer<AbstractClientPlayer> renderer = event.getPlayerRenderer(type);
                 if (renderer != null)

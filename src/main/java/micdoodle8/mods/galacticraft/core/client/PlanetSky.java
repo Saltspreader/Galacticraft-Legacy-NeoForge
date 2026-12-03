@@ -7,9 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.client;
 
-import com.mojang.blaze3d.framegraph.FramePass;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.resource.ResourceHandle;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.network.PacketSimple;
@@ -18,28 +16,27 @@ import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelTargetBundle;
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.FogType;
-import net.minecraftforge.client.FramePassManager;
-import net.minecraftforge.client.event.AddFramePassEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-public final class PlanetSky implements FramePassManager.PassDefinition
+public final class PlanetSky
 {
-    private static final Identifier PASS_ID = texture("planet_sky");
     private static final Identifier EARTH = texture("textures/gui/celestialbodies/earth.png");
     private static final Identifier MARS_SUN = texture("textures/gui/planets/atmosphericsun.png");
     private static final Identifier ASTEROID_SUN = texture("textures/gui/planets/orbitalsun.png");
     private static final Vector3f VENUS_DAY = new Vector3f(1F, 207F / 255F, 81F / 255F);
     private static final Vector3f VENUS_NIGHT = new Vector3f(118F / 255F, 89F / 255F, 21F / 255F);
 
-    private ResourceHandle<RenderTarget> target;
+    private boolean renderCelestialTexture;
     private Profile profile;
     private float sunAngle;
     private float earthAngle;
@@ -51,25 +48,16 @@ public final class PlanetSky implements FramePassManager.PassDefinition
 
     public static void register()
     {
-        AddFramePassEvent.BUS.addListener(new java.util.function.Consumer<AddFramePassEvent>() {
-            private boolean installed;
-
-            @Override
-            public void accept(AddFramePassEvent event)
-            {
-                if (!this.installed)
-                {
-                    event.addPass(PASS_ID, new PlanetSky());
-                    this.installed = true;
-                }
-            }
-        });
+        PlanetSky sky = new PlanetSky();
+        NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class,
+                event -> sky.extract(event.getRenderState()));
+        NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.AfterSky.class,
+                event -> sky.render(event.getLevelRenderState(), Minecraft.getInstance().getMainRenderTarget()));
     }
 
-    @Override
-    public void extracts(LevelTargetBundle bundle, FramePass pass, LevelRenderState state)
+    private void extract(LevelRenderState state)
     {
-        this.target = null;
+        this.renderCelestialTexture = false;
         var level = Minecraft.getInstance().level;
         if (level == null || state.cameraRenderState.fogType == FogType.LAVA
             || state.cameraRenderState.fogType == FogType.POWDER_SNOW
@@ -117,7 +105,7 @@ public final class PlanetSky implements FramePassManager.PassDefinition
         {
             return;
         }
-        this.target = bundle.main = pass.readsAndWrites(bundle.main);
+        this.renderCelestialTexture = true;
     }
 
     static float starBrightness(float sunAngle, boolean mars)
@@ -126,15 +114,14 @@ public final class PlanetSky implements FramePassManager.PassDefinition
         return mars ? darkness * darkness * 0.75F : darkness * darkness * 0.5F + 0.3F;
     }
 
-    @Override
-    public void executes(LevelRenderState state)
+    private void render(LevelRenderState state, RenderTarget target)
     {
-        if (this.target == null)
+        if (!this.renderCelestialTexture)
         {
             return;
         }
 
-        var output = this.target.get();
+        var output = target;
         var view = state.cameraRenderState.viewRotationMatrix;
         Matrix4f sun = new Matrix4f(view).rotateY(-Mth.HALF_PI).rotateX(this.sunAngle);
         CelestialTextureRenderer.drawSun(output, sun, this.profile.sun, this.profile.sunSize,

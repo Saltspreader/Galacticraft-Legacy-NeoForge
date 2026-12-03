@@ -11,13 +11,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import micdoodle8.mods.galacticraft.api.tile.ILockable;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.network.chat.Component;
-import java.util.HashMap;
 
 import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Player;
@@ -28,10 +25,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.SidedInvWrapper;
-import net.minecraftforge.items.wrapper.InvWrapper;
 
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 
@@ -50,7 +43,6 @@ public abstract class TileEntityInventory extends BlockEntity implements Worldly
 
 
     public NonNullList<ItemStack>             inventory;
-    private final HashMap<Direction, LazyOptional<IItemHandler>> itemHandlers = new HashMap<>();
     private final String tileName;
 
     protected TileEntityInventory(BlockEntityType<?> type, BlockPos pos, BlockState state, String tileName)
@@ -179,30 +171,6 @@ public abstract class TileEntityInventory extends BlockEntity implements Worldly
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side)
     {
         return true;
-    }
-
-    public boolean hasCapability(Capability<?> capability, Direction side)
-    {
-        return this.getCapability(capability, side).isPresent();
-    }
-
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side)
-    {
-        if (capability == ForgeCapabilities.ITEM_HANDLER && !this.isRemoved())
-        {
-            return this.itemHandlers.computeIfAbsent(side, key -> LazyOptional.of(() -> key == null ? new InvWrapper(this) : new SidedInvWrapper(this, key))).cast();
-        }
-        return super.getCapability(capability, side);
-    }
-
-    @Override
-    public void invalidateCaps()
-    {
-        super.invalidateCaps();
-        var handlers = java.util.List.copyOf(this.itemHandlers.values());
-        this.itemHandlers.clear();
-        handlers.forEach(LazyOptional::invalidate);
     }
 
     // We don't use these because we use forge containers

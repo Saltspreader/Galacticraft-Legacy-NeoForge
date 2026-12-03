@@ -94,64 +94,64 @@ import micdoodle8.mods.galacticraft.core.client.gui.container.GuiParaChest;
 import micdoodle8.mods.galacticraft.core.inventory.ContainerParaChest;
 import micdoodle8.mods.galacticraft.core.client.gui.container.GuiBuggy;
 import micdoodle8.mods.galacticraft.core.inventory.ContainerBuggy;
-import net.minecraft.client.gui.screens.MenuScreens;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 public final class GCMachineScreens
 {
     private GCMachineScreens() {}
 
-    public static void register()
+    public static void register(RegisterMenuScreensEvent event)
     {
-        MenuScreens.<ContainerElectricFurnace, GuiElectricFurnace>register(GCMachineMenus.ELECTRIC_FURNACE.get(), GuiElectricFurnace::new);
-        MenuScreens.<ContainerEnergyStorageModule, GuiEnergyStorageModule>register(GCMachineMenus.ENERGY_STORAGE_MODULE.get(), GuiEnergyStorageModule::new);
-        MenuScreens.<ContainerSchematicTier2Rocket, GuiSchematicTier2Rocket>register(GCMachineMenus.TIER_2_WORKBENCH.get(), GuiSchematicTier2Rocket::new);
-        MenuScreens.<ContainerSchematicCargoRocket, GuiSchematicCargoRocket>register(GCMachineMenus.CARGO_WORKBENCH.get(), GuiSchematicCargoRocket::new);
-        MenuScreens.<ContainerSchematicTier3Rocket, GuiSchematicTier3Rocket>register(GCMachineMenus.TIER_3_WORKBENCH.get(), GuiSchematicTier3Rocket::new);
-        MenuScreens.<ContainerSchematicAstroMiner, GuiSchematicAstroMiner>register(GCMachineMenus.ASTRO_MINER_WORKBENCH.get(), GuiSchematicAstroMiner::new);
-        MenuScreens.<ContainerBuggyBench, GuiSchematicBuggy>register(GCMachineMenus.BUGGY_WORKBENCH.get(), GuiSchematicBuggy::new);
-        MenuScreens.<ContainerSchematic, GuiSchematicInput>register(GCMachineMenus.SCHEMATIC_INPUT.get(), GuiSchematicInput::new);
-        MenuScreens.<ContainerSchematicTier1Rocket, GuiSchematicTier1Rocket>register(GCMachineMenus.NASA_WORKBENCH.get(), GuiSchematicTier1Rocket::new);
-        MenuScreens.<ContainerCrafting, GuiCrafting>register(GCMachineMenus.MAGNETIC_CRAFTING_TABLE.get(), GuiCrafting::new);
-        MenuScreens.<ContainerCrashedProbe, GuiCrashedProbe>register(GCMachineMenus.CRASHED_PROBE.get(), GuiCrashedProbe::new);
-        MenuScreens.<ContainerSolarArrayController, GuiSolarArrayController>register(GCMachineMenus.SOLAR_ARRAY_CONTROLLER.get(), GuiSolarArrayController::new);
-        MenuScreens.<ContainerGeothermal, GuiGeothermal>register(GCMachineMenus.GEOTHERMAL_GENERATOR.get(), GuiGeothermal::new);
-        MenuScreens.<ContainerLaserTurret, GuiLaserTurret>register(GCMachineMenus.LASER_TURRET.get(), GuiLaserTurret::new);
-        MenuScreens.<ContainerAirLockController, GuiAirLockController>register(GCMachineMenus.AIR_LOCK_CONTROLLER.get(), GuiAirLockController::new);
-        MenuScreens.<ContainerSolar, GuiSolar>register(GCMachineMenus.SOLAR.get(), GuiSolar::new);
-        MenuScreens.<ContainerPainter, GuiPainter>register(GCMachineMenus.PAINTER.get(), GuiPainter::new);
-        MenuScreens.<ContainerCoalGenerator, GuiCoalGenerator>register(GCMachineMenus.COAL_GENERATOR.get(), GuiCoalGenerator::new);
-        MenuScreens.<ContainerIngotCompressor, GuiIngotCompressor>register(GCMachineMenus.INGOT_COMPRESSOR.get(), GuiIngotCompressor::new);
-        MenuScreens.<ContainerElectricIngotCompressor, GuiElectricIngotCompressor>register(GCMachineMenus.ELECTRIC_COMPRESSOR.get(), GuiElectricIngotCompressor::new);
-        MenuScreens.<ContainerDeconstructor, GuiDeconstructor>register(GCMachineMenus.DECONSTRUCTOR.get(), GuiDeconstructor::new);
-        MenuScreens.<ContainerCircuitFabricator, GuiCircuitFabricator>register(GCMachineMenus.CIRCUIT_FABRICATOR.get(), GuiCircuitFabricator::new);
-        MenuScreens.<ContainerOxygenStorageModule, GuiOxygenStorageModule>register(GCMachineMenus.OXYGEN_STORAGE.get(), GuiOxygenStorageModule::new);
-        MenuScreens.<ContainerOxygenDecompressor, GuiOxygenDecompressor>register(GCMachineMenus.OXYGEN_DECOMPRESSOR.get(), GuiOxygenDecompressor::new);
-        MenuScreens.<ContainerOxygenCompressor, GuiOxygenCompressor>register(GCMachineMenus.OXYGEN_COMPRESSOR.get(), GuiOxygenCompressor::new);
-        MenuScreens.<ContainerOxygenSealer, GuiOxygenSealer>register(GCMachineMenus.OXYGEN_SEALER.get(), GuiOxygenSealer::new);
-        MenuScreens.<ContainerOxygenDistributor, GuiOxygenDistributor>register(GCMachineMenus.OXYGEN_DISTRIBUTOR.get(), GuiOxygenDistributor::new);
-        MenuScreens.<ContainerOxygenCollector, GuiOxygenCollector>register(GCMachineMenus.OXYGEN_COLLECTOR.get(), GuiOxygenCollector::new);
-        MenuScreens.<ContainerRefinery, GuiRefinery>register(GCMachineMenus.REFINERY.get(), GuiRefinery::new);
-        MenuScreens.<ContainerFuelLoader, GuiFuelLoader>register(GCMachineMenus.FUEL_LOADER.get(), GuiFuelLoader::new);
-        MenuScreens.<ContainerAstroMinerDock, GuiAstroMinerDock>register(GCMachineMenus.ASTRO_MINER_DOCK.get(), GuiAstroMinerDock::new);
-        MenuScreens.<ContainerCargoLoader, GuiCargoLoader>register(GCMachineMenus.CARGO_LOADER.get(), GuiCargoLoader::new);
+        event.<ContainerElectricFurnace, GuiElectricFurnace>register(GCMachineMenus.ELECTRIC_FURNACE.get(), GuiElectricFurnace::new);
+        event.<ContainerEnergyStorageModule, GuiEnergyStorageModule>register(GCMachineMenus.ENERGY_STORAGE_MODULE.get(), GuiEnergyStorageModule::new);
+        event.<ContainerSchematicTier2Rocket, GuiSchematicTier2Rocket>register(GCMachineMenus.TIER_2_WORKBENCH.get(), GuiSchematicTier2Rocket::new);
+        event.<ContainerSchematicCargoRocket, GuiSchematicCargoRocket>register(GCMachineMenus.CARGO_WORKBENCH.get(), GuiSchematicCargoRocket::new);
+        event.<ContainerSchematicTier3Rocket, GuiSchematicTier3Rocket>register(GCMachineMenus.TIER_3_WORKBENCH.get(), GuiSchematicTier3Rocket::new);
+        event.<ContainerSchematicAstroMiner, GuiSchematicAstroMiner>register(GCMachineMenus.ASTRO_MINER_WORKBENCH.get(), GuiSchematicAstroMiner::new);
+        event.<ContainerBuggyBench, GuiSchematicBuggy>register(GCMachineMenus.BUGGY_WORKBENCH.get(), GuiSchematicBuggy::new);
+        event.<ContainerSchematic, GuiSchematicInput>register(GCMachineMenus.SCHEMATIC_INPUT.get(), GuiSchematicInput::new);
+        event.<ContainerSchematicTier1Rocket, GuiSchematicTier1Rocket>register(GCMachineMenus.NASA_WORKBENCH.get(), GuiSchematicTier1Rocket::new);
+        event.<ContainerCrafting, GuiCrafting>register(GCMachineMenus.MAGNETIC_CRAFTING_TABLE.get(), GuiCrafting::new);
+        event.<ContainerCrashedProbe, GuiCrashedProbe>register(GCMachineMenus.CRASHED_PROBE.get(), GuiCrashedProbe::new);
+        event.<ContainerSolarArrayController, GuiSolarArrayController>register(GCMachineMenus.SOLAR_ARRAY_CONTROLLER.get(), GuiSolarArrayController::new);
+        event.<ContainerGeothermal, GuiGeothermal>register(GCMachineMenus.GEOTHERMAL_GENERATOR.get(), GuiGeothermal::new);
+        event.<ContainerLaserTurret, GuiLaserTurret>register(GCMachineMenus.LASER_TURRET.get(), GuiLaserTurret::new);
+        event.<ContainerAirLockController, GuiAirLockController>register(GCMachineMenus.AIR_LOCK_CONTROLLER.get(), GuiAirLockController::new);
+        event.<ContainerSolar, GuiSolar>register(GCMachineMenus.SOLAR.get(), GuiSolar::new);
+        event.<ContainerPainter, GuiPainter>register(GCMachineMenus.PAINTER.get(), GuiPainter::new);
+        event.<ContainerCoalGenerator, GuiCoalGenerator>register(GCMachineMenus.COAL_GENERATOR.get(), GuiCoalGenerator::new);
+        event.<ContainerIngotCompressor, GuiIngotCompressor>register(GCMachineMenus.INGOT_COMPRESSOR.get(), GuiIngotCompressor::new);
+        event.<ContainerElectricIngotCompressor, GuiElectricIngotCompressor>register(GCMachineMenus.ELECTRIC_COMPRESSOR.get(), GuiElectricIngotCompressor::new);
+        event.<ContainerDeconstructor, GuiDeconstructor>register(GCMachineMenus.DECONSTRUCTOR.get(), GuiDeconstructor::new);
+        event.<ContainerCircuitFabricator, GuiCircuitFabricator>register(GCMachineMenus.CIRCUIT_FABRICATOR.get(), GuiCircuitFabricator::new);
+        event.<ContainerOxygenStorageModule, GuiOxygenStorageModule>register(GCMachineMenus.OXYGEN_STORAGE.get(), GuiOxygenStorageModule::new);
+        event.<ContainerOxygenDecompressor, GuiOxygenDecompressor>register(GCMachineMenus.OXYGEN_DECOMPRESSOR.get(), GuiOxygenDecompressor::new);
+        event.<ContainerOxygenCompressor, GuiOxygenCompressor>register(GCMachineMenus.OXYGEN_COMPRESSOR.get(), GuiOxygenCompressor::new);
+        event.<ContainerOxygenSealer, GuiOxygenSealer>register(GCMachineMenus.OXYGEN_SEALER.get(), GuiOxygenSealer::new);
+        event.<ContainerOxygenDistributor, GuiOxygenDistributor>register(GCMachineMenus.OXYGEN_DISTRIBUTOR.get(), GuiOxygenDistributor::new);
+        event.<ContainerOxygenCollector, GuiOxygenCollector>register(GCMachineMenus.OXYGEN_COLLECTOR.get(), GuiOxygenCollector::new);
+        event.<ContainerRefinery, GuiRefinery>register(GCMachineMenus.REFINERY.get(), GuiRefinery::new);
+        event.<ContainerFuelLoader, GuiFuelLoader>register(GCMachineMenus.FUEL_LOADER.get(), GuiFuelLoader::new);
+        event.<ContainerAstroMinerDock, GuiAstroMinerDock>register(GCMachineMenus.ASTRO_MINER_DOCK.get(), GuiAstroMinerDock::new);
+        event.<ContainerCargoLoader, GuiCargoLoader>register(GCMachineMenus.CARGO_LOADER.get(), GuiCargoLoader::new);
         if (TabRegistry.getTabList().isEmpty())
         {
             TabRegistry.registerTab(new InventoryTabVanilla());
         }
         TabRegistry.registerTab(new InventoryTabGalacticraft());
         TabRegistry.registerScreenListener();
-        MenuScreens.<ContainerExtendedInventory, GuiExtendedInventory>register(GCMachineMenus.EXTENDED_INVENTORY.get(), GuiExtendedInventory::new);
-        MenuScreens.<ContainerMethaneSynthesizer, GuiMethaneSynthesizer>register(GCMachineMenus.METHANE_SYNTHESIZER.get(), GuiMethaneSynthesizer::new);
-        MenuScreens.<ContainerGasLiquefier, GuiGasLiquefier>register(GCMachineMenus.GAS_LIQUEFIER.get(), GuiGasLiquefier::new);
-        MenuScreens.<ContainerElectrolyzer, GuiWaterElectrolyzer>register(GCMachineMenus.ELECTROLYZER.get(), GuiWaterElectrolyzer::new);
-        MenuScreens.<ContainerTerraformer, GuiTerraformer>register(GCMachineMenus.TERRAFORMER.get(), GuiTerraformer::new);
-        MenuScreens.<ContainerBuggy, GuiBuggy>register(GCMachineMenus.BUGGY.get(), GuiBuggy::new);
-        MenuScreens.<ContainerParaChest, GuiParaChest>register(GCMachineMenus.PARACHEST.get(), GuiParaChest::new);
-        MenuScreens.<ContainerRocketInventory, GuiRocketInventory>register(GCMachineMenus.CREW_ROCKET.get(), GuiRocketInventory::new);
-        MenuScreens.<ContainerRocketInventory, GuiCargoRocket>register(GCMachineMenus.CARGO_ROCKET.get(), GuiCargoRocket::new);
-        MenuScreens.<ContainerSlimeling, GuiSlimelingInventory>register(GCMachineMenus.SLIMELING.get(), GuiSlimelingInventory::new);
-        MenuScreens.<ContainerLaunchController, GuiLaunchController>register(GCMachineMenus.LAUNCH_CONTROLLER.get(), GuiLaunchController::new);
-        MenuScreens.<ContainerLaunchControllerAdvanced, GuiLaunchControllerAdvanced>register(GCMachineMenus.ADVANCED_LAUNCH_CONTROLLER.get(), GuiLaunchControllerAdvanced::new);
-        MenuScreens.<ContainerShortRangeTelepad, GuiShortRangeTelepad>register(GCMachineMenus.SHORT_RANGE_TELEPAD.get(), GuiShortRangeTelepad::new);
+        event.<ContainerExtendedInventory, GuiExtendedInventory>register(GCMachineMenus.EXTENDED_INVENTORY.get(), GuiExtendedInventory::new);
+        event.<ContainerMethaneSynthesizer, GuiMethaneSynthesizer>register(GCMachineMenus.METHANE_SYNTHESIZER.get(), GuiMethaneSynthesizer::new);
+        event.<ContainerGasLiquefier, GuiGasLiquefier>register(GCMachineMenus.GAS_LIQUEFIER.get(), GuiGasLiquefier::new);
+        event.<ContainerElectrolyzer, GuiWaterElectrolyzer>register(GCMachineMenus.ELECTROLYZER.get(), GuiWaterElectrolyzer::new);
+        event.<ContainerTerraformer, GuiTerraformer>register(GCMachineMenus.TERRAFORMER.get(), GuiTerraformer::new);
+        event.<ContainerBuggy, GuiBuggy>register(GCMachineMenus.BUGGY.get(), GuiBuggy::new);
+        event.<ContainerParaChest, GuiParaChest>register(GCMachineMenus.PARACHEST.get(), GuiParaChest::new);
+        event.<ContainerRocketInventory, GuiRocketInventory>register(GCMachineMenus.CREW_ROCKET.get(), GuiRocketInventory::new);
+        event.<ContainerRocketInventory, GuiCargoRocket>register(GCMachineMenus.CARGO_ROCKET.get(), GuiCargoRocket::new);
+        event.<ContainerSlimeling, GuiSlimelingInventory>register(GCMachineMenus.SLIMELING.get(), GuiSlimelingInventory::new);
+        event.<ContainerLaunchController, GuiLaunchController>register(GCMachineMenus.LAUNCH_CONTROLLER.get(), GuiLaunchController::new);
+        event.<ContainerLaunchControllerAdvanced, GuiLaunchControllerAdvanced>register(GCMachineMenus.ADVANCED_LAUNCH_CONTROLLER.get(), GuiLaunchControllerAdvanced::new);
+        event.<ContainerShortRangeTelepad, GuiShortRangeTelepad>register(GCMachineMenus.SHORT_RANGE_TELEPAD.get(), GuiShortRangeTelepad::new);
     }
 }

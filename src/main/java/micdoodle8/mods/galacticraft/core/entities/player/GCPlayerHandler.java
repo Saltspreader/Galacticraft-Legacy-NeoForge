@@ -14,8 +14,7 @@ import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
+import net.neoforged.bus.api.Event;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
@@ -45,10 +44,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
 import micdoodle8.mods.galacticraft.core.network.GalacticraftChannelHandler.TargetPoint;
 import micdoodle8.mods.galacticraft.core.GCPermissions;
 
@@ -146,16 +144,6 @@ public class GCPlayerHandler
             {
                 deathTimes.remove(uu);
             }
-        }
-    }
-
-    public void onAttachCapability(AttachCapabilitiesEvent.Entities event)
-    {
-        if (event.getObject() instanceof ServerPlayer player)
-        {
-            CapabilityProviderStats provider = new CapabilityProviderStats(player);
-            event.addCapability(GCCapabilities.GC_PLAYER_PROP, provider);
-            event.addListener(provider::invalidate);
         }
     }
 
@@ -425,7 +413,7 @@ public class GCPlayerHandler
         if (stats.getThermalHelmetInSlot() != stats.getLastThermalHelmetInSlot() || forceSend)
         {
             ThermalArmorEvent armorEvent = new ThermalArmorEvent(0, stats.getThermalHelmetInSlot());
-            ThermalArmorEvent.BUS.post(armorEvent);
+            NeoForge.EVENT_BUS.post(armorEvent);
 
             if (armorEvent.armorResult != ThermalArmorEvent.ArmorAddResult.NOTHING)
             {
@@ -450,7 +438,7 @@ public class GCPlayerHandler
         if (stats.getThermalChestplateInSlot() != stats.getLastThermalChestplateInSlot() || forceSend)
         {
             ThermalArmorEvent armorEvent = new ThermalArmorEvent(1, stats.getThermalChestplateInSlot());
-            ThermalArmorEvent.BUS.post(armorEvent);
+            NeoForge.EVENT_BUS.post(armorEvent);
 
             if (armorEvent.armorResult != ThermalArmorEvent.ArmorAddResult.NOTHING)
             {
@@ -475,7 +463,7 @@ public class GCPlayerHandler
         if (stats.getThermalLeggingsInSlot() != stats.getLastThermalLeggingsInSlot() || forceSend)
         {
             ThermalArmorEvent armorEvent = new ThermalArmorEvent(2, stats.getThermalLeggingsInSlot());
-            ThermalArmorEvent.BUS.post(armorEvent);
+            NeoForge.EVENT_BUS.post(armorEvent);
 
             if (armorEvent.armorResult != ThermalArmorEvent.ArmorAddResult.NOTHING)
             {
@@ -500,7 +488,7 @@ public class GCPlayerHandler
         if (stats.getThermalBootsInSlot() != stats.getLastThermalBootsInSlot() || forceSend)
         {
             ThermalArmorEvent armorEvent = new ThermalArmorEvent(3, stats.getThermalBootsInSlot());
-            ThermalArmorEvent.BUS.post(armorEvent);
+            NeoForge.EVENT_BUS.post(armorEvent);
 
             if (armorEvent.armorResult != ThermalArmorEvent.ArmorAddResult.NOTHING)
             {
@@ -803,7 +791,7 @@ public class GCPlayerHandler
             {
                 if (!stats.isOxygenSetupValid())
                 {
-                    if (!GCCoreOxygenSuffocationEvent.Pre.BUS.post(new GCCoreOxygenSuffocationEvent.Pre(player)))
+                    if (!NeoForge.EVENT_BUS.post(new GCCoreOxygenSuffocationEvent.Pre(player)).isCanceled())
                     {
                         if (stats.getDamageCounter() == 0)
                         {
@@ -813,7 +801,7 @@ public class GCPlayerHandler
                             if (ConfigManagerCore.hardMode)
                                 stats.setIncrementalDamage(stats.getIncrementalDamage() + 1);
 
-                            GCCoreOxygenSuffocationEvent.Post.BUS.post(new GCCoreOxygenSuffocationEvent.Post(player));
+                            NeoForge.EVENT_BUS.post(new GCCoreOxygenSuffocationEvent.Post(player));
                         }
                     }
                     else
@@ -1046,9 +1034,8 @@ public class GCPlayerHandler
         }
     }
 
-    public static class ThermalArmorEvent extends MutableEvent
+    public static class ThermalArmorEvent extends Event
     {
-        public static final EventBus<ThermalArmorEvent> BUS = EventBus.create(ThermalArmorEvent.class);
 
         public ArmorAddResult  armorResult = ArmorAddResult.NOTHING;
         public final int       armorIndex;

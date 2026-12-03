@@ -16,12 +16,12 @@ import net.minecraft.resources.ResourceKey;
 import micdoodle8.mods.galacticraft.planets.asteroids.ConfigManagerAsteroids;
 import micdoodle8.mods.galacticraft.planets.mars.ConfigManagerMars;
 import micdoodle8.mods.galacticraft.planets.venus.ConfigManagerVenus;
-import net.minecraftforge.registries.IForgeRegistry;
+import net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper;
 import java.util.Map;
 import java.util.LinkedHashMap;
-import net.minecraftforge.fml.util.thread.EffectiveSide;
-import net.minecraftforge.server.ServerLifecycleHooks;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.util.thread.EffectiveSide;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.neoforged.fml.LogicalSide;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
@@ -75,7 +75,7 @@ public class GCCoreUtil
 
     public static boolean isDeobfuscated()
     {
-        return !FMLEnvironment.production;
+        return !FMLEnvironment.isProduction();
     }
 
     public static void openBuggyInv(ServerPlayer player, Container buggyInv, int type)
@@ -151,12 +151,12 @@ public class GCCoreUtil
         }
     }
 
-    public static void registerQueuedItems(IForgeRegistry<Item> registry)
+    public static void registerQueuedItems(RegisterHelper<Item> registry)
     {
         ITEMS_TO_REGISTER.forEach(registry::register);
     }
 
-    public static void registerQueuedBlocks(IForgeRegistry<Block> registry)
+    public static void registerQueuedBlocks(RegisterHelper<Block> registry)
     {
         BLOCKS_TO_REGISTER.forEach(registry::register);
     }

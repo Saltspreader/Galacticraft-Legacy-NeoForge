@@ -9,7 +9,7 @@ package micdoodle8.mods.galacticraft.core.recipe;
 
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import java.lang.reflect.Method;
 import java.util.ArrayList;

@@ -7,12 +7,15 @@
 
 package micdoodle8.mods.galacticraft.core.blocks;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.TickEvent;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.material.MapColor;
@@ -86,8 +89,8 @@ public class BlockUnlitTorch extends BlockTorchBase implements IOxygenReliantBlo
 
     public static void registerPlayerUpdates()
     {
-        TickEvent.PlayerTickEvent.Post.BUS.addListener(event -> {
-            if (event.player() instanceof ServerPlayer player)
+        NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player)
             {
                 boolean lowOxygen = OxygenUtil.noAtmosphericCombustion(player.level());
                 for (InteractionHand hand : InteractionHand.values())

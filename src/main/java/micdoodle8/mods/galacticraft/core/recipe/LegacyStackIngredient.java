@@ -13,16 +13,15 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.minecraftforge.common.crafting.ingredients.AbstractIngredient;
-import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.crafting.ICustomIngredient;
+import net.neoforged.neoforge.common.crafting.IngredientType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-public final class LegacyStackIngredient extends AbstractIngredient
+public final class LegacyStackIngredient implements ICustomIngredient
 {
     private record StackVariant(Holder<Item> item, int variant)
     {
@@ -34,11 +33,11 @@ public final class LegacyStackIngredient extends AbstractIngredient
 
     private static final MapCodec<LegacyStackIngredient> CODEC = Codec.mapEither(Codec.STRING.fieldOf("ore"), StackVariant.CODEC)
         .xmap(LegacyStackIngredient::new, ingredient -> ingredient.source);
-    private static final DeferredRegister<IIngredientSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.INGREDIENT_SERIALIZERS, Constants.MOD_ID_CORE);
-    private static final RegistryObject<IIngredientSerializer<LegacyStackIngredient>> SERIALIZER =
+    private static final DeferredRegister<IngredientType<?>> SERIALIZERS =
+        DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, Constants.MOD_ID_CORE);
+    private static final DeferredHolder<IngredientType<?>, IngredientType<LegacyStackIngredient>> SERIALIZER =
         SERIALIZERS.register("legacy_stack", () ->
-            IIngredientSerializer.simple(CODEC, ByteBufCodecs.fromCodecWithRegistries(CODEC.codec())));
+            new IngredientType<>(CODEC, ByteBufCodecs.fromCodecWithRegistries(CODEC.codec())));
 
     private final Either<String, StackVariant> source;
 
@@ -47,9 +46,9 @@ public final class LegacyStackIngredient extends AbstractIngredient
         this.source = source;
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SERIALIZERS.register(context.getModBusGroup());
+        SERIALIZERS.register(modBus);
     }
 
     private List<ItemStack> examples()
@@ -93,7 +92,7 @@ public final class LegacyStackIngredient extends AbstractIngredient
     }
 
     @Override
-    public IIngredientSerializer<? extends Ingredient> serializer()
+    public IngredientType<?> getType()
     {
         return SERIALIZER.get();
     }

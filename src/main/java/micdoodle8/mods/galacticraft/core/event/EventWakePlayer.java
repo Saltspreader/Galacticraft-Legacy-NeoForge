@@ -10,15 +10,12 @@ package micdoodle8.mods.galacticraft.core.event;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.bus.CancellableEventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
-import net.minecraftforge.eventbus.api.event.characteristic.Cancellable;
+import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
 
-public final class EventWakePlayer extends MutableEvent implements PlayerEvent, Cancellable
+public final class EventWakePlayer extends Event implements ICancellableEvent
 {
 
-    public static final CancellableEventBus<EventWakePlayer> BUS = CancellableEventBus.create(EventWakePlayer.class);
 
     private final Player player;
     public final BlockPos pos;
@@ -37,7 +34,6 @@ public final class EventWakePlayer extends MutableEvent implements PlayerEvent, 
         this.bypassed = bypassed;
     }
 
-    @Override
     public Player getEntity()
     {
         return this.player;

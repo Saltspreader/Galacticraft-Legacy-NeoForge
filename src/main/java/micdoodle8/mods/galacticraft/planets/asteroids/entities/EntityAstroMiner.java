@@ -67,7 +67,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -82,8 +81,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.IPlantable;
+import net.neoforged.neoforge.common.CommonHooks;
 
 public class EntityAstroMiner extends Entity implements Container, IPacketReceiver, IEntityNoisy, IAntiGrav, ITelemetry
 {
@@ -1517,8 +1515,7 @@ public class EntityAstroMiner extends Entity implements Container, IPacketReceiv
         {
             return false;
         }
-        int result = ForgeHooks.onBlockBreakEvent(level, this.playerMP.gameMode(), this.playerMP, pos);
-        if (result < 0)
+        if (CommonHooks.fireBlockBreak(level, this.playerMP.gameMode.getGameModeForPlayer(), this.playerMP, pos, state).isCanceled())
         {
             blockingBlock.block = Blocks.STONE;
             blockingBlock.meta = 0;
@@ -1573,7 +1570,7 @@ public class EntityAstroMiner extends Entity implements Container, IPacketReceiv
     private static boolean isPlant(BlockState state)
     {
         Block block = state.getBlock();
-        return block instanceof IPlantable || block instanceof BushBlock || state.is(BlockTags.FLOWERS)
+        return block instanceof BushBlock || state.is(BlockTags.FLOWERS)
             || state.is(Blocks.SUGAR_CANE) || state.is(Blocks.LILY_PAD) || state.is(Blocks.DEAD_BUSH);
     }
 

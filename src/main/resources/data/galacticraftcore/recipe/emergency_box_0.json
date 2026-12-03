@@ -11,7 +11,7 @@
   "key": {
     "X": "galacticraftcore:glowstone_torch",
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:basic_item",
       "variant": 7
     }

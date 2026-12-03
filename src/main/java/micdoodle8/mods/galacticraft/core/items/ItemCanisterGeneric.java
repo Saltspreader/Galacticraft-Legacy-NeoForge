@@ -9,10 +9,9 @@ package micdoodle8.mods.galacticraft.core.items;
 
 import micdoodle8.mods.galacticraft.core.util.CreativeVariants;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidType;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
@@ -21,8 +20,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.level.Level;
 
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -54,11 +52,6 @@ public abstract class ItemCanisterGeneric extends Item implements GCRarity, Crea
             ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(namespace, assetName))));
     }
 
-    @Override
-    public ICapabilityProvider getCapabilityProvider(ItemStack stack)
-    {
-        return new ItemCanisterGenericHandler(stack);
-    }
 
     @Override
     public void addCreativeVariants(NonNullList<ItemStack> list)
@@ -208,9 +201,6 @@ public abstract class ItemCanisterGeneric extends Item implements GCRarity, Crea
             Field itemId = itemStack.getDeclaredField(GCCoreUtil.isDeobfuscated() ? "item" : "field_151002_e");
             itemId.setAccessible(true);
             itemId.set(container, newItem);
-            Method forgeInit = itemStack.getDeclaredMethod("forgeInit");
-            forgeInit.setAccessible(true);
-            forgeInit.invoke(container);
         } catch (Exception ignore)
         {
         }

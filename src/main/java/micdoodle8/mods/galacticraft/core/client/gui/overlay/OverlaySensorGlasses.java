@@ -7,8 +7,10 @@
 
 package micdoodle8.mods.galacticraft.core.client.gui.overlay;
 
-import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -36,9 +38,8 @@ public class OverlaySensorGlasses
 
     public static void register()
     {
-        AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().addAbove(
-            ForgeLayeredDraw.PRE_SLEEP_STACK,
-            Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "sensor_glasses"), ForgeLayeredDraw.CAMERA_OVERLAY, OverlaySensorGlasses::extractHud));
+        GalacticraftCore.modEventBus().addListener(RegisterGuiLayersEvent.class, event -> event.registerAbove(
+                VanillaGuiLayers.CAMERA_OVERLAYS, Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "sensor_glasses"), OverlaySensorGlasses::extractHud));
     }
 
     private static void extractHud(GuiGraphicsExtractor graphics, DeltaTracker delta)

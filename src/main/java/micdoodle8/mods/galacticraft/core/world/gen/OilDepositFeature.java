@@ -17,8 +17,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class OilDepositFeature implements Feature
 {
@@ -31,9 +31,9 @@ public final class OilDepositFeature implements Feature
         TYPES.register("oil_deposit", () -> CODEC);
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        TYPES.register(context.getModBusGroup());
+        TYPES.register(modBus);
     }
 
     @Override

@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.venus.world.gen;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import com.mojang.serialization.MapCodec;
 import java.util.Random;
 import micdoodle8.mods.galacticraft.api.event.wgen.GCCoreEventPopulate;
@@ -20,8 +22,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class BiomeDecoratorVenus implements Feature
 {
@@ -34,9 +36,9 @@ public final class BiomeDecoratorVenus implements Feature
         TYPES.register("venus_ores", () -> CODEC);
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        TYPES.register(context.getModBusGroup());
+        TYPES.register(modBus);
     }
 
     @Override
@@ -49,7 +51,7 @@ public final class BiomeDecoratorVenus implements Feature
     public boolean place(WorldGenLevel world, ChunkGenerator generator, RandomSource source, BlockPos origin)
     {
         Random random = new Random(source.nextLong());
-        GCCoreEventPopulate.Pre.BUS.post(new GCCoreEventPopulate.Pre(world, random, origin));
+        NeoForge.EVENT_BUS.post(new GCCoreEventPopulate.Pre(world, random, origin));
         if (!ConfigManagerVenus.disableAluminumGen)
         {
             generate(world, random, origin, 6, 6, 18, 60);
@@ -78,7 +80,7 @@ public final class BiomeDecoratorVenus implements Feature
         {
             generate(world, random, origin, 13, 5, 6, 50);
         }
-        GCCoreEventPopulate.Post.BUS.post(new GCCoreEventPopulate.Post(world, random, origin));
+        NeoForge.EVENT_BUS.post(new GCCoreEventPopulate.Post(world, random, origin));
         return true;
     }
 

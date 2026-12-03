@@ -3,10 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredient": {
-    "type": "forge:nbt",
-    "items": "galacticraftcore:food",
-    "nbt": "{GalacticraftVariant:6}",
-    "strict": false
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftcore:food",
+    "variant": 6
   },
   "result": {
     "id": "galacticraftcore:food",

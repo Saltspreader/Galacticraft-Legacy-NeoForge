@@ -18,8 +18,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.EntityType;
 import micdoodle8.mods.galacticraft.core.GCEntityTypes;
-import net.minecraftforge.common.util.Result;
-import net.minecraftforge.event.entity.living.ZombieEvent;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
@@ -32,7 +30,7 @@ import net.minecraft.util.Mth;
 import micdoodle8.mods.galacticraft.core.util.GCMath;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -65,22 +63,6 @@ public class EntityEvolvedZombie extends Zombie implements IEntityBreathable, IT
         this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(3D + difficulty);
         this.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(16D + difficulty * 2D);
         this.setHealth(this.getMaxHealth());
-    }
-
-    public static void onSummonAid(ZombieEvent.SummonAidEvent event)
-    {
-        if (event.getEntity() instanceof EntityEvolvedZombie zombie)
-        {
-            if (zombie.getRandom().nextFloat() < event.getSummonChance())
-            {
-                event.setCustomSummonedAid(new EntityEvolvedZombie(GCEntityTypes.EVOLVED_ZOMBIE.get(), event.getLevel()));
-                event.setResult(Result.ALLOW);
-            }
-            else
-            {
-                event.setResult(Result.DENY);
-            }
-        }
     }
 
     @Override
@@ -116,7 +98,7 @@ public class EntityEvolvedZombie extends Zombie implements IEntityBreathable, IT
         }
 
         this.needsSync = true;
-        ForgeHooks.onLivingJump(this);
+        CommonHooks.onLivingJump(this);
     }
 
     protected void addRandomDrop()

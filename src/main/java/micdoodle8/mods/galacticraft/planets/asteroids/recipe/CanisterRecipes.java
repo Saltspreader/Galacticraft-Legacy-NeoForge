@@ -21,26 +21,26 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class CanisterRecipes extends CustomRecipe
 {
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Constants.MOD_ID_CORE);
+        DeferredRegister.create(Registries.RECIPE_SERIALIZER, Constants.MOD_ID_CORE);
 
-    private static final RegistryObject<RecipeSerializer<CanisterRecipes>> SERIALIZER =
+    private static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CanisterRecipes>> SERIALIZER =
         SERIALIZERS.register("refill_oxygen_tank", () ->
         {
             CanisterRecipes recipe = new CanisterRecipes();
             return new RecipeSerializer<>(MapCodec.unit(recipe), StreamCodec.unit(recipe));
         });
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SERIALIZERS.register(context.getModBusGroup());
+        SERIALIZERS.register(modBus);
     }
 
     @Override

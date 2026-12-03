@@ -63,11 +63,11 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.common.SoundActions;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jspecify.annotations.Nullable;
 
 public class BlockGrating extends Block implements ISortableBlock, IPartialSealableBlock, LegacyBlockMetadata,
@@ -78,14 +78,14 @@ public class BlockGrating extends Block implements ISortableBlock, IPartialSeala
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_CORE);
     private static final ResourceKey<Item> ITEM_ID = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "grating"));
 
-    private static final RegistryObject<BlockGrating> DRY = variant("grating", () -> Blocks.AIR, 0);
-    private static final RegistryObject<BlockGrating> WATER = variant("grating1", () -> Blocks.WATER, 0);
-    private static final RegistryObject<BlockGrating> LAVA = variant("grating2", () -> Blocks.LAVA, 15);
-    private static final List<RegistryObject<BlockGrating>> FILLED = List.of(WATER, LAVA,
+    private static final DeferredHolder<Block, BlockGrating> DRY = variant("grating", () -> Blocks.AIR, 0);
+    private static final DeferredHolder<Block, BlockGrating> WATER = variant("grating1", () -> Blocks.WATER, 0);
+    private static final DeferredHolder<Block, BlockGrating> LAVA = variant("grating2", () -> Blocks.LAVA, 15);
+    private static final List<DeferredHolder<Block, BlockGrating>> FILLED = List.of(WATER, LAVA,
         variant("grating_oil", GCFluids.OIL.block, 0), variant("grating_fuel", GCFluids.FUEL.block, 0),
         variant("grating_sludge", MarsSludge.BLOCK, 15), variant("grating_sulphuric_acid", VenusAcid.BLOCK, 1));
 
-    public static final RegistryObject<Item> ITEM = ITEMS.register("grating", () -> new BlockItem(DRY.get(),
+    public static final DeferredHolder<Item, Item> ITEM = ITEMS.register("grating", () -> new BlockItem(DRY.get(),
         new Item.Properties().setId(ITEM_ID).useBlockDescriptionPrefix()));
 
     private final Supplier<? extends Block> liquid;
@@ -97,13 +97,13 @@ public class BlockGrating extends Block implements ISortableBlock, IPartialSeala
         this.registerDefaultState(this.stateDefinition.any().setValue(LiquidBlock.LEVEL, 0));
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        BLOCKS.register(context.getModBusGroup());
-        ITEMS.register(context.getModBusGroup());
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
     }
 
-    private static RegistryObject<BlockGrating> variant(String name, Supplier<? extends Block> liquid, int light)
+    private static DeferredHolder<Block, BlockGrating> variant(String name, Supplier<? extends Block> liquid, int light)
     {
         return BLOCKS.register(name, () -> new BlockGrating(liquid, BlockUtil.properties(Constants.MOD_ID_CORE, name)
             .strength(0.5F, 15F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)

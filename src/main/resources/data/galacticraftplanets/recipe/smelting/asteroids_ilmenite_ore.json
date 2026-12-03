@@ -3,10 +3,9 @@
   "cookingtime": 200,
   "experience": 0.5,
   "ingredient": {
-    "type": "forge:nbt",
-    "items": "galacticraftplanets:asteroids_block",
-    "nbt": "{GalacticraftVariant:4}",
-    "strict": false
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftplanets:asteroids_block",
+    "variant": 4
   },
   "result": {
     "id": "galacticraftplanets:item_basic_asteroids"

@@ -34,8 +34,8 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class MapGenDungeonVenus extends Structure
 {
@@ -54,10 +54,10 @@ public final class MapGenDungeonVenus extends Structure
         return PIECE.get();
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        STRUCTURES.register(context.getModBusGroup());
-        PIECES.register(context.getModBusGroup());
+        STRUCTURES.register(modBus);
+        PIECES.register(modBus);
     }
 
     private MapGenDungeonVenus(StructureSettings settings)

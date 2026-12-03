@@ -15,7 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 import micdoodle8.mods.galacticraft.core.GCEntityTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
@@ -28,7 +28,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -81,7 +81,7 @@ public class EntityEvolvedSpider extends Spider implements IEntityBreathable
                 if (rider != null)
                 {
                     rider.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0F);
-                    ForgeEventFactory.onFinalizeSpawn(rider, level, difficulty, EntitySpawnReason.JOCKEY, null);
+                    EventHooks.finalizeMobSpawn(rider, level, difficulty, EntitySpawnReason.JOCKEY, null);
                     if (!rider.isSpawnCancelled())
                     {
                         rider.startRiding(this, false, false);
@@ -115,7 +115,7 @@ public class EntityEvolvedSpider extends Spider implements IEntityBreathable
         }
 
         this.needsSync = true;
-        ForgeHooks.onLivingJump(this);
+        CommonHooks.onLivingJump(this);
     }
 
     protected void addRandomDrop()

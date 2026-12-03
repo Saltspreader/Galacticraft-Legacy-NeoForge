@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.world.gen;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import com.mojang.serialization.MapCodec;
 import java.util.Random;
 import micdoodle8.mods.galacticraft.api.event.wgen.GCCoreEventPopulate;
@@ -22,8 +24,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class BiomeDecoratorMoon implements Feature
 {
@@ -36,9 +38,9 @@ public final class BiomeDecoratorMoon implements Feature
         TYPES.register("moon_ores", () -> CODEC);
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        TYPES.register(context.getModBusGroup());
+        TYPES.register(modBus);
     }
 
     @Override
@@ -56,7 +58,7 @@ public final class BiomeDecoratorMoon implements Feature
 
     static void decorate(WorldGenLevel world, Random random, BlockPos origin)
     {
-        GCCoreEventPopulate.Pre.BUS.post(new GCCoreEventPopulate.Pre(world, random, origin));
+        NeoForge.EVENT_BUS.post(new GCCoreEventPopulate.Pre(world, random, origin));
         generateVeins(world, random, origin, 20, 32, 3, 200);
         if (!ConfigManagerCore.disableCopperMoon)
         {
@@ -85,7 +87,7 @@ public final class BiomeDecoratorMoon implements Feature
                 }
             }
         }
-        GCCoreEventPopulate.Post.BUS.post(new GCCoreEventPopulate.Post(world, random, origin));
+        NeoForge.EVENT_BUS.post(new GCCoreEventPopulate.Post(world, random, origin));
     }
 
     private static void generateVeins(WorldGenLevel world, Random random, BlockPos origin, int count, int size,

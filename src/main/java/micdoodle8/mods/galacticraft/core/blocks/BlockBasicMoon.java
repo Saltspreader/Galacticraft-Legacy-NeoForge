@@ -40,7 +40,7 @@ import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.common.IPlantable;
+import net.minecraft.util.TriState;
 
 import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
 import micdoodle8.mods.galacticraft.api.block.IPlantableBlock;
@@ -238,16 +238,16 @@ public class BlockBasicMoon extends Block implements IDetectableResource, IPlant
     }
 
     @Override
-    public boolean canSustainPlant(BlockState state, BlockGetter world, BlockPos pos, Direction direction, IPlantable plantable)
+    public TriState canSustainPlant(BlockState state, BlockGetter world, BlockPos pos, Direction direction, BlockState plant)
     {
         EnumBlockBasicMoon type = state.getValue(BASIC_TYPE_MOON);
 
         if (type != EnumBlockBasicMoon.MOON_TURF)
         {
-            return false;
+            return TriState.FALSE;
         }
 
-        return plantable.getPlant(world, pos.relative(direction)).getBlock() instanceof FlowerBlock;
+        return plant.getBlock() instanceof FlowerBlock ? TriState.TRUE : TriState.FALSE;
     }
 
     @Override

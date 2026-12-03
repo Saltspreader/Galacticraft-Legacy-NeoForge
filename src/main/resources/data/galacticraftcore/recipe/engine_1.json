@@ -16,14 +16,14 @@
   "key": {
     "V": "galacticraftcore:air_vent",
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:fuel_canister_partial",
       "variant": 1
     },
     "X": "galacticraftcore:heavy_plating",
     "Y": "minecraft:yellow_wool",
     "Z": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "meteoric_iron_plate"
     }
   }

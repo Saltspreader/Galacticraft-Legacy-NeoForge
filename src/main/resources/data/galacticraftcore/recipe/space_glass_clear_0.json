@@ -12,7 +12,7 @@
   "key": {
     "X": "minecraft:glass",
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "ingotAluminum"
     }
   }

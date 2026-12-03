@@ -11,11 +11,11 @@
   "key": {
     "X": "minecraft:glass_pane",
     "Y": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "meteoric_iron_plate"
     },
     "Z": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "dustRedstone"
     }
   }

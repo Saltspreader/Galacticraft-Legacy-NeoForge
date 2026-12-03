@@ -10,7 +10,7 @@ package micdoodle8.mods.galacticraft.planets.venus.network;
 import micdoodle8.mods.galacticraft.core.GCMachineMenus;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import io.netty.buffer.ByteBuf;
 import java.io.IOException;
 import java.util.Arrays;

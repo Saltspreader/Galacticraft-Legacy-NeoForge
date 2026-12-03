@@ -23,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 public abstract class TileBaseUniversalElectricalSource extends TileBaseUniversalElectrical
 {
@@ -126,7 +125,7 @@ public abstract class TileBaseUniversalElectricalSource extends TileBaseUniversa
             {
                 float ratio = EnergyConfigHandler.TO_RF_RATIO;
                 int limit = Mth.floor(available * ratio);
-                stack.getCapability(ForgeCapabilities.ENERGY).ifPresent(battery ->
+                EnergyUtil.getItemEnergy(stack).ifPresent(battery ->
                     this.storage.extractEnergyGC(battery.receiveEnergy(limit, false) / ratio, false));
             }
         }

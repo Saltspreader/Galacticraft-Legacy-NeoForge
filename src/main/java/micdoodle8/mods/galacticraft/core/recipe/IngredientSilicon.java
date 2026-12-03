@@ -18,32 +18,31 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.minecraftforge.common.crafting.ingredients.AbstractIngredient;
-import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.crafting.ICustomIngredient;
+import net.neoforged.neoforge.common.crafting.IngredientType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-public final class IngredientSilicon extends AbstractIngredient
+public final class IngredientSilicon implements ICustomIngredient
 {
     private static final IngredientSilicon INSTANCE = new IngredientSilicon();
 
-    private static final DeferredRegister<IIngredientSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.INGREDIENT_SERIALIZERS, Constants.MOD_ID_CORE);
-    private static final RegistryObject<IIngredientSerializer<IngredientSilicon>> SERIALIZER =
+    private static final DeferredRegister<IngredientType<?>> SERIALIZERS =
+        DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, Constants.MOD_ID_CORE);
+    private static final DeferredHolder<IngredientType<?>, IngredientType<IngredientSilicon>> SERIALIZER =
         SERIALIZERS.register("item_silicon", () ->
-            IIngredientSerializer.simple(MapCodec.unit(INSTANCE), StreamCodec.unit(INSTANCE)));
+            new IngredientType<>(MapCodec.unit(INSTANCE), StreamCodec.unit(INSTANCE)));
 
     private IngredientSilicon()
     {
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SERIALIZERS.register(context.getModBusGroup());
+        SERIALIZERS.register(modBus);
     }
 
     private static List<ItemStack> stacks()
@@ -84,7 +83,7 @@ public final class IngredientSilicon extends AbstractIngredient
     }
 
     @Override
-    public IIngredientSerializer<? extends Ingredient> serializer()
+    public IngredientType<?> getType()
     {
         return SERIALIZER.get();
     }

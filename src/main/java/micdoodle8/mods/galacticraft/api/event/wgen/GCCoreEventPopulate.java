@@ -10,14 +10,13 @@ package micdoodle8.mods.galacticraft.api.event.wgen;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
+import net.neoforged.bus.api.Event;
 
 /**
  * Planet and moon decorators post Pre and Post on their respective buses
  * before and after decorating a chunk.
  */
-public abstract class GCCoreEventPopulate extends MutableEvent
+public abstract class GCCoreEventPopulate extends Event
 {
 
     public final LevelAccessor world;
@@ -33,7 +32,6 @@ public abstract class GCCoreEventPopulate extends MutableEvent
 
     public static final class Pre extends GCCoreEventPopulate
     {
-        public static final EventBus<Pre> BUS = EventBus.create(Pre.class);
 
         public Pre(LevelAccessor world, Random rand, BlockPos pos)
         {
@@ -43,7 +41,6 @@ public abstract class GCCoreEventPopulate extends MutableEvent
 
     public static final class Post extends GCCoreEventPopulate
     {
-        public static final EventBus<Post> BUS = EventBus.create(Post.class);
 
         public Post(LevelAccessor world, Random rand, BlockPos pos)
         {

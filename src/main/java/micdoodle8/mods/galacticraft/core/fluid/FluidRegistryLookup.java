@@ -4,7 +4,7 @@ import micdoodle8.mods.galacticraft.core.Constants;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /** Resolves the fluid names used by Galacticraft's machines and configuration. */
 public final class FluidRegistryLookup

@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.item;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.function.Consumer;
@@ -22,7 +24,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -59,9 +61,9 @@ public final class ItemModelBuggy implements SpecialModelRenderer<Integer>
 
     public static void register()
     {
-        ModelEvent.ModifyBakingResult.BUS.addListener(event -> {
+        GalacticraftCore.modEventBus().addListener(ModelEvent.ModifyBakingResult.class, event -> {
             ItemModelBuggy model = new ItemModelBuggy(Minecraft.getInstance().getResourceManager());
-            event.getResults().itemStackModels().put(Identifier.fromNamespaceAndPath(NS, "buggy"),
+            event.getBakingResult().itemStackModels().put(Identifier.fromNamespaceAndPath(NS, "buggy"),
                 (state, stack, resolver, context, level, owner, seed) -> {
                     int cargoCount = model.extractArgument(stack);
                     state.appendModelIdentityElement(model);

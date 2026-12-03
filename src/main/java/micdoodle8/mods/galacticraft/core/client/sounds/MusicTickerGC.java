@@ -7,6 +7,10 @@
 
 package micdoodle8.mods.galacticraft.core.client.sounds;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.client.Minecraft;
@@ -16,8 +20,7 @@ import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.event.sound.PlaySoundEvent;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 
 public final class MusicTickerGC
 {
@@ -32,8 +35,8 @@ public final class MusicTickerGC
     public static void register()
     {
         MusicTickerGC music = new MusicTickerGC();
-        TickEvent.ClientTickEvent.Post.BUS.addListener(event -> music.tick());
-        PlaySoundEvent.BUS.addListener(music::filterVanillaMusic);
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> music.tick());
+        NeoForge.EVENT_BUS.addListener(PlaySoundEvent.class, music::filterVanillaMusic);
     }
 
     private void filterVanillaMusic(PlaySoundEvent event)

@@ -9,12 +9,7 @@ package micdoodle8.mods.galacticraft.core.tile;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.core.Direction;
-import micdoodle8.mods.galacticraft.core.wrappers.IFluidHandlerWrapper;
-import micdoodle8.mods.galacticraft.core.wrappers.FluidHandlerWrapper;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,26 +36,6 @@ import io.netty.buffer.ByteBuf;
 
 public abstract class TileEntityAdvanced extends TileEntityInventory implements IPacketReceiver
 {
-    private final FluidHandlerWrapper.Sided fluidHandlers = new FluidHandlerWrapper.Sided();
-
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side)
-    {
-        if (capability == ForgeCapabilities.FLUID_HANDLER && !this.isRemoved() && this instanceof IFluidHandlerWrapper fluid)
-        {
-            return this.fluidHandlers.get(fluid, side).cast();
-        }
-        return super.getCapability(capability, side);
-    }
-
-    @Override
-    public void invalidateCaps()
-    {
-        super.invalidateCaps();
-        this.fluidHandlers.invalidate();
-    }
-
-
     public int ticks = 0;
     private LinkedHashSet<Field> fieldCacheClient;
     private LinkedHashSet<Field> fieldCacheServer;

@@ -9,13 +9,11 @@ package micdoodle8.mods.galacticraft.api.event.client;
 
 import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.eventbus.api.bus.CancellableEventBus;
-import net.minecraftforge.eventbus.api.event.characteristic.Cancellable;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
+import net.neoforged.bus.api.ICancellableEvent;
+import net.neoforged.bus.api.Event;
 import org.joml.Vector3f;
 
-public abstract class CelestialBodyRenderEvent extends MutableEvent
+public abstract class CelestialBodyRenderEvent extends Event
 {
 
     public final CelestialBody celestialBody;
@@ -33,9 +31,8 @@ public abstract class CelestialBodyRenderEvent extends MutableEvent
             super(celestialBody);
         }
 
-        public static final class Pre extends CelestialBodyRenderEvent implements Cancellable
+        public static final class Pre extends CelestialBodyRenderEvent implements ICancellableEvent
         {
-            public static final CancellableEventBus<CelestialRingRenderEvent.Pre> BUS = CancellableEventBus.create(CelestialRingRenderEvent.Pre.class);
 
             public final Vector3f parentOffset;
 
@@ -48,7 +45,6 @@ public abstract class CelestialBodyRenderEvent extends MutableEvent
 
         public static final class Post extends CelestialBodyRenderEvent
         {
-            public static final EventBus<CelestialRingRenderEvent.Post> BUS = EventBus.create(CelestialRingRenderEvent.Post.class);
 
             public Post(CelestialBody celestialBody)
             {
@@ -57,9 +53,8 @@ public abstract class CelestialBodyRenderEvent extends MutableEvent
         }
     }
 
-    public static final class Pre extends CelestialBodyRenderEvent implements Cancellable
+    public static final class Pre extends CelestialBodyRenderEvent implements ICancellableEvent
     {
-        public static final CancellableEventBus<Pre> BUS = CancellableEventBus.create(Pre.class);
 
         public Identifier celestialBodyTexture;
         public int textureSize;
@@ -74,7 +69,6 @@ public abstract class CelestialBodyRenderEvent extends MutableEvent
 
     public static final class Post extends CelestialBodyRenderEvent
     {
-        public static final EventBus<Post> BUS = EventBus.create(Post.class);
 
         public Post(CelestialBody celestialBody)
         {

@@ -3,25 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredient": {
-    "type": "forge:compound",
-    "children": [
-      {
-        "type": "forge:difference",
-        "base": "galacticraftcore:ic2compat",
-        "subtracted": {
-          "type": "forge:nbt",
-          "items": "galacticraftcore:ic2compat",
-          "nbt": "{}",
-          "strict": false
-        }
-      },
-      {
-        "type": "forge:nbt",
-        "items": "galacticraftcore:ic2compat",
-        "nbt": "{GalacticraftVariant:0}",
-        "strict": false
-      }
-    ]
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftcore:ic2compat",
+    "variant": 0
   },
   "result": {
     "id": "galacticraftcore:basic_item",
@@ -31,29 +15,31 @@
       }
     }
   },
-  "forge:condition": {
-    "type": "forge:or",
-    "values": [
-      {
-        "type": "forge:mod_loaded",
-        "modid": "ic2"
-      },
-      {
-        "type": "forge:mod_loaded",
-        "modid": "appliedenergistics2"
-      },
-      {
-        "type": "forge:mod_loaded",
-        "modid": "thermalexpansion"
-      },
-      {
-        "type": "forge:mod_loaded",
-        "modid": "enderio"
-      },
-      {
-        "type": "forge:mod_loaded",
-        "modid": "actuallyadditions"
-      }
-    ]
-  }
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ic2"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "appliedenergistics2"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thermalexpansion"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "enderio"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "actuallyadditions"
+        }
+      ]
+    }
+  ]
 }

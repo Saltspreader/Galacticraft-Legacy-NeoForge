@@ -9,7 +9,7 @@ package micdoodle8.mods.galacticraft.core.tile;
 
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -104,7 +104,7 @@ public class TileEntityDungeonSpawner<E extends Mob & IBoss> extends BlockEntity
             {
                 BlockPos spawn = this.worldPosition.above();
                 entity.setPos(spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5);
-                ForgeEventFactory.onFinalizeSpawn(entity, level, level.getCurrentDifficultyAt(spawn), EntitySpawnReason.SPAWNER, null);
+                EventHooks.finalizeMobSpawn(entity, level, level.getCurrentDifficultyAt(spawn), EntitySpawnReason.SPAWNER, null);
                 if (!entity.isSpawnCancelled() && level.addFreshEntity(entity))
                 {
                     this.trackBoss(entity);

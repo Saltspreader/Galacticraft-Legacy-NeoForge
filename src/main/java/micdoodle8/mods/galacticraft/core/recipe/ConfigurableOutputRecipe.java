@@ -17,16 +17,16 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ConfigurableOutputRecipe extends CustomRecipe
 {
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Constants.MOD_ID_CORE);
-    private static final RegistryObject<RecipeSerializer<ConfigurableOutputRecipe>> SERIALIZER =
+        DeferredRegister.create(Registries.RECIPE_SERIALIZER, Constants.MOD_ID_CORE);
+    private static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ConfigurableOutputRecipe>> SERIALIZER =
         SERIALIZERS.register("configurable_output", () -> new RecipeSerializer<>(
             ShapedRecipe.MAP_CODEC.xmap(ConfigurableOutputRecipe::new, recipe -> recipe.shaped),
             ShapedRecipe.STREAM_CODEC.map(ConfigurableOutputRecipe::new, recipe -> recipe.shaped)));
@@ -38,9 +38,9 @@ public final class ConfigurableOutputRecipe extends CustomRecipe
         this.shaped = shaped;
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SERIALIZERS.register(context.getModBusGroup());
+        SERIALIZERS.register(modBus);
     }
 
     @Override

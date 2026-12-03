@@ -8,8 +8,8 @@
 package micdoodle8.mods.galacticraft.core.energy;
 
 import java.util.ArrayList;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.fml.event.config.ModConfigEvent;
 
 import micdoodle8.mods.galacticraft.core.util.CompatibilityManager;
 
@@ -97,16 +97,16 @@ public class EnergyConfigHandler
     public static boolean disableFEInput = false;
     public static boolean disableFEOutput = false;
 
-    private static final ForgeConfigSpec.DoubleValue FORGE_RATIO;
-    private static final ForgeConfigSpec.IntValue CONVERSION_LOSS_FACTOR;
-    private static final ForgeConfigSpec.BooleanValue DISPLAY_FE;
-    private static final ForgeConfigSpec.BooleanValue DISABLE_FE_INPUT;
-    private static final ForgeConfigSpec.BooleanValue DISABLE_FE_OUTPUT;
-    public static final ForgeConfigSpec SPEC;
+    private static final ModConfigSpec.DoubleValue FORGE_RATIO;
+    private static final ModConfigSpec.IntValue CONVERSION_LOSS_FACTOR;
+    private static final ModConfigSpec.BooleanValue DISPLAY_FE;
+    private static final ModConfigSpec.BooleanValue DISABLE_FE_INPUT;
+    private static final ModConfigSpec.BooleanValue DISABLE_FE_OUTPUT;
+    public static final ModConfigSpec SPEC;
 
     static
     {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.push("energy");
         FORGE_RATIO = builder.comment("Galacticraft energy per Forge Energy unit before conversion loss")
             .defineInRange("forgeEnergyRatio", 1.6, 0.001, 100.0);

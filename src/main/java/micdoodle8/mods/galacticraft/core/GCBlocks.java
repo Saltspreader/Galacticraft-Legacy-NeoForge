@@ -9,8 +9,8 @@ package micdoodle8.mods.galacticraft.core;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.Identifier;
 
 import micdoodle8.mods.galacticraft.core.recipe.RecipeItemTags;
-import net.minecraftforge.registries.IForgeRegistry;
+import net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper;
 
 import micdoodle8.mods.galacticraft.annotations.ForRemoval;
 import micdoodle8.mods.galacticraft.annotations.ReplaceWith;
@@ -185,77 +185,77 @@ public class GCBlocks
     public static Block concealedDetector;
     private static final DeferredRegister<Block> MACHINE_BLOCKS = DeferredRegister.create(Registries.BLOCK, Constants.MOD_ID_CORE);
     private static final DeferredRegister<Item> MACHINE_ITEMS = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_CORE);
-    public static final net.minecraftforge.registries.RegistryObject<BlockPlatform> PLATFORM =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockPlatform> PLATFORM =
         MACHINE_BLOCKS.register("platform", () -> {
             BlockPlatform block = new BlockPlatform("platform");
             platform = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockDish> RADIO_TELESCOPE =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockDish> RADIO_TELESCOPE =
         MACHINE_BLOCKS.register("dishbase", () -> {
             BlockDish block = new BlockDish("dishbase");
             radioTelescope = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockBrightLamp> ARCLAMP =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockBrightLamp> ARCLAMP =
         MACHINE_BLOCKS.register("arclamp", () -> {
             BlockBrightLamp block = new BlockBrightLamp("arclamp");
             brightLamp = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockPanelLighting> PANEL_LIGHT =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockPanelLighting> PANEL_LIGHT =
         MACHINE_BLOCKS.register("panel_lighting", () -> {
             BlockPanelLighting block = new BlockPanelLighting("panel_lighting");
             panelLighting = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockScreen> VIEW_SCREEN =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockScreen> VIEW_SCREEN =
         MACHINE_BLOCKS.register("view_screen", () -> {
             BlockScreen block = new BlockScreen("view_screen");
             screen = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockTelemetry> TELEMETRY =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockTelemetry> TELEMETRY =
         MACHINE_BLOCKS.register("telemetry", () -> {
             BlockTelemetry block = new BlockTelemetry("telemetry");
             telemetry = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockFallenMeteor> FALLEN_METEOR =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockFallenMeteor> FALLEN_METEOR =
         MACHINE_BLOCKS.register("fallen_meteor", () -> {
             BlockFallenMeteor block = new BlockFallenMeteor("fallen_meteor");
             fallenMeteor = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockNasaWorkbench> NASA_WORKBENCH =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockNasaWorkbench> NASA_WORKBENCH =
         MACHINE_BLOCKS.register("rocket_workbench", () -> {
             BlockNasaWorkbench block = new BlockNasaWorkbench("rocket_workbench");
             nasaWorkbench = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockCompactNasaWorkbench> COMPACT_NASA_WORKBENCH =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockCompactNasaWorkbench> COMPACT_NASA_WORKBENCH =
         MACHINE_BLOCKS.register("compact_workbench", () -> {
             BlockCompactNasaWorkbench block = new BlockCompactNasaWorkbench("compact_workbench");
             compactNasaWorkbench = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockOxygenDetector> OXYGEN_DETECTOR =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockOxygenDetector> OXYGEN_DETECTOR =
         MACHINE_BLOCKS.register("oxygen_detector", () -> {
             BlockOxygenDetector block = new BlockOxygenDetector("oxygen_detector");
             oxygenDetector = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockSpaceStationBase> SPACE_STATION_BASE =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockSpaceStationBase> SPACE_STATION_BASE =
         MACHINE_BLOCKS.register("space_station_base", () -> {
             BlockSpaceStationBase block = new BlockSpaceStationBase("space_station_base");
             spaceStationBase = block;
@@ -263,14 +263,14 @@ public class GCBlocks
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockMulti> MULTIBLOCK_PART =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockMulti> MULTIBLOCK_PART =
         MACHINE_BLOCKS.register("block_multi", () -> {
             BlockMulti block = new BlockMulti("block_multi");
             fakeBlock = block;
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockUnlitTorch> SPACE_TORCH_UNLIT =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockUnlitTorch> SPACE_TORCH_UNLIT =
         MACHINE_BLOCKS.register("unlit_torch", () -> {
             BlockUnlitTorch block = new BlockUnlitTorch(false, "unlit_torch");
             unlitTorch = block;
@@ -278,7 +278,7 @@ public class GCBlocks
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockUnlitTorch> SPACE_TORCH_LIT =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockUnlitTorch> SPACE_TORCH_LIT =
         MACHINE_BLOCKS.register("unlit_torch_lit", () -> {
             BlockUnlitTorch block = new BlockUnlitTorch(true, "unlit_torch_lit");
             unlitTorchLit = block;
@@ -286,7 +286,7 @@ public class GCBlocks
             return block;
         });
 
-    public static final net.minecraftforge.registries.RegistryObject<BlockGlowstoneTorch> GLOWSTONE_TORCH =
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Block, BlockGlowstoneTorch> GLOWSTONE_TORCH =
         MACHINE_BLOCKS.register("glowstone_torch", () -> {
             BlockGlowstoneTorch block = new BlockGlowstoneTorch("glowstone_torch");
             glowstoneTorch = block;
@@ -325,10 +325,10 @@ public class GCBlocks
         MACHINE_ITEMS.register("telemetry", () -> new ItemBlockDesc(TELEMETRY.get(), new Item.Properties().setId(telemetryKey)));
     }
 
-    public static void registerMachines(FMLJavaModLoadingContext context)
+    public static void registerMachines(IEventBus modBus)
     {
-        MACHINE_BLOCKS.register(context.getModBusGroup());
-        MACHINE_ITEMS.register(context.getModBusGroup());
+        MACHINE_BLOCKS.register(modBus);
+        MACHINE_ITEMS.register(modBus);
     }
 
     public static Block platform;
@@ -524,7 +524,7 @@ public class GCBlocks
     @Deprecated
     @ForRemoval(deadline = "4.1.0")
     @ReplaceWith("Use Your Own Registry")
-    public static void registerBlocks(IForgeRegistry<Block> registry)
+    public static void registerBlocks(RegisterHelper<Block> registry)
     {
         GCCoreUtil.registerQueuedBlocks(registry);
 

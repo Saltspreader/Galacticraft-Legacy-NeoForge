@@ -16,12 +16,14 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "X": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "copper_ingot"
     }
   },
-  "forge:condition": {
-    "type": "galacticraftcore:condition",
-    "data": "can_alt"
-  }
+  "neoforge:conditions": [
+    {
+      "type": "galacticraftcore:condition",
+      "data": "can_alt"
+    }
+  ]
 }

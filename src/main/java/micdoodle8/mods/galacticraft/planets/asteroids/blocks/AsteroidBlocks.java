@@ -11,9 +11,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
@@ -36,16 +36,16 @@ public class AsteroidBlocks
     public static Block blockDenseIce;
     private static final DeferredRegister<Block> MACHINE_BLOCKS = DeferredRegister.create(Registries.BLOCK, Constants.MOD_ID_PLANETS);
     private static final DeferredRegister<Item> MACHINE_ITEMS = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_PLANETS);
-    public static final RegistryObject<BlockMinerBase> MINER_BASE = MACHINE_BLOCKS.register("miner_base", () -> new BlockMinerBase("miner_base"));
-    public static final RegistryObject<BlockMinerBaseFull> MINER_BASE_FULL = MACHINE_BLOCKS.register("miner_base_full", () -> new BlockMinerBaseFull("miner_base_full"));
+    public static final DeferredHolder<Block, BlockMinerBase> MINER_BASE = MACHINE_BLOCKS.register("miner_base", () -> new BlockMinerBase("miner_base"));
+    public static final DeferredHolder<Block, BlockMinerBaseFull> MINER_BASE_FULL = MACHINE_BLOCKS.register("miner_base_full", () -> new BlockMinerBaseFull("miner_base_full"));
 
-    public static final RegistryObject<BlockBeamReceiver> BEAM_RECEIVER = MACHINE_BLOCKS.register("beam_receiver", () -> new BlockBeamReceiver("beam_receiver"));
+    public static final DeferredHolder<Block, BlockBeamReceiver> BEAM_RECEIVER = MACHINE_BLOCKS.register("beam_receiver", () -> new BlockBeamReceiver("beam_receiver"));
 
-    public static final RegistryObject<BlockBeamReflector> BEAM_REFLECTOR = MACHINE_BLOCKS.register("beam_reflector", () -> new BlockBeamReflector("beam_reflector"));
+    public static final DeferredHolder<Block, BlockBeamReflector> BEAM_REFLECTOR = MACHINE_BLOCKS.register("beam_reflector", () -> new BlockBeamReflector("beam_reflector"));
 
-    public static final RegistryObject<BlockShortRangeTelepad> TELEPAD = MACHINE_BLOCKS.register("telepad_short", () -> new BlockShortRangeTelepad("telepad_short"));
+    public static final DeferredHolder<Block, BlockShortRangeTelepad> TELEPAD = MACHINE_BLOCKS.register("telepad_short", () -> new BlockShortRangeTelepad("telepad_short"));
 
-    public static final RegistryObject<BlockTelepadFake> TELEPAD_PART = MACHINE_BLOCKS.register("telepad_fake", () -> new BlockTelepadFake("telepad_fake"));
+    public static final DeferredHolder<Block, BlockTelepadFake> TELEPAD_PART = MACHINE_BLOCKS.register("telepad_fake", () -> new BlockTelepadFake("telepad_fake"));
 
     static
     {
@@ -59,10 +59,10 @@ public class AsteroidBlocks
         MACHINE_ITEMS.register("miner_base", () -> new ItemBlockDesc(MINER_BASE.get(), new Item.Properties().setId(itemKey)));
     }
 
-    public static void registerMachines(FMLJavaModLoadingContext context)
+    public static void registerMachines(IEventBus modBus)
     {
-        MACHINE_BLOCKS.register(context.getModBusGroup());
-        MACHINE_ITEMS.register(context.getModBusGroup());
+        MACHINE_BLOCKS.register(modBus);
+        MACHINE_ITEMS.register(modBus);
     }
     public static Block spaceWart;
 

@@ -7,7 +7,9 @@
 
 package micdoodle8.mods.galacticraft.api.prefab.entity;
 
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -24,7 +26,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -36,7 +37,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.server.level.ServerLevel;
 
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 import micdoodle8.mods.galacticraft.core.network.GalacticraftPacketBuffer;
 
 import micdoodle8.mods.galacticraft.api.entity.IEntityNoisy;
@@ -862,7 +863,7 @@ public abstract class EntityAutoRocket extends EntitySpaceshipBase implements IL
                             if (amountRemoved < 9)
                             {
                                 EventLandingPadRemoval event = new EventLandingPadRemoval(this.level(), pos);
-                                EventLandingPadRemoval.BUS.post(event);
+                                NeoForge.EVENT_BUS.post(event);
 
                                 if (event.allow)
                                 {

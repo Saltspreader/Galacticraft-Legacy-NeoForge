@@ -7,7 +7,7 @@
 
 package micdoodle8.mods.galacticraft.api.entity;
 
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * Implement into entities that can be fueled when placed on fuel docks

@@ -7,6 +7,9 @@
 
 package micdoodle8.mods.galacticraft.core.energy.grid;
 
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -27,7 +30,7 @@ import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 //import buildcraft.api.power.PowerHandler.Type;
 
@@ -52,6 +55,41 @@ public class EnergyNetwork implements IElectricityNetwork
     private float totalRequested = 0F;
     private float totalStorageExcess = 0F;
     private float totalEnergy = 0F;
+
+    private record BufferedEnergy(float amount, int tier) { }
+
+    private final SnapshotJournal<BufferedEnergy> energyJournal = new SnapshotJournal<>()
+    {
+        @Override
+        protected BufferedEnergy createSnapshot()
+        {
+            return new BufferedEnergy(totalEnergy, producersTierGC);
+        }
+
+        @Override
+        protected void revertToSnapshot(BufferedEnergy snapshot)
+        {
+            totalEnergy = snapshot.amount();
+            producersTierGC = snapshot.tier();
+        }
+    };
+
+    public int insertEnergy(int amount, float ratio, TransactionContext transaction)
+    {
+        if (amount <= 0 || !(ratio > 0F))
+        {
+            return 0;
+        }
+        float offered = amount * ratio;
+        int accepted = Math.clamp((int) ((offered - produce(offered, false, 1)) / ratio), 0, amount);
+        if (accepted > 0)
+        {
+            this.energyJournal.updateSnapshots(transaction);
+            produce(accepted * ratio, true, 1);
+        }
+        return accepted;
+    }
+
     private float totalSent = 0F;
     private boolean doneScheduled = false;
     private boolean spamstop = false;

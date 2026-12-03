@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.entities;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.api.entity.ICameraZoomEntity;
 import micdoodle8.mods.galacticraft.api.item.IHoldableItem;
@@ -21,8 +23,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.PlayerSkin;
-import net.minecraftforge.client.event.RenderAvatarEvent;
-import net.minecraftforge.eventbus.api.listener.Priority;
+import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import net.neoforged.bus.api.EventPriority;
 
 public final class RenderPlayerGC
 {
@@ -32,16 +34,16 @@ public final class RenderPlayerGC
 
     public static void register()
     {
-        RenderAvatarEvent.Pre.BUS.addListener(Priority.LOWEST, RenderPlayerGC::applyGalacticraftPose);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RenderPlayerEvent.Pre.class, RenderPlayerGC::applyGalacticraftPose);
     }
 
-    private static boolean applyGalacticraftPose(RenderAvatarEvent.Pre event)
+    private static void applyGalacticraftPose(RenderPlayerEvent.Pre<?> event)
     {
         Minecraft minecraft = Minecraft.getInstance();
-        AvatarRenderState state = event.getState();
+        AvatarRenderState state = event.getRenderState();
         if (minecraft.level == null || !(minecraft.level.getEntity(state.id) instanceof AbstractClientPlayer player))
         {
-            return false;
+            return;
         }
 
         Entity vehicle = player.getVehicle();
@@ -63,7 +65,7 @@ public final class RenderPlayerGC
         if (player.isAlive() && player.isSleeping())
         {
             RotatePlayerEvent rotation = new RotatePlayerEvent(player);
-            RotatePlayerEvent.BUS.post(rotation);
+            NeoForge.EVENT_BUS.post(rotation);
             if (rotation.vanillaOverride && Boolean.TRUE.equals(rotation.shouldRotate))
             {
                 var bedDirection = state.bedOrientation;
@@ -76,7 +78,7 @@ public final class RenderPlayerGC
                     event.getPoseStack().rotateDegrees(Axis.YP, 180 - bedDirection.toYRot());
                 }
             }
-            return false;
+            return;
         }
 
         if (vehicle instanceof ICameraZoomEntity zoom && !ConfigManagerCore.disableVehicleCameraChanges)
@@ -104,6 +106,5 @@ public final class RenderPlayerGC
         {
             state.isCrouching = true;
         }
-        return false;
     }
 }

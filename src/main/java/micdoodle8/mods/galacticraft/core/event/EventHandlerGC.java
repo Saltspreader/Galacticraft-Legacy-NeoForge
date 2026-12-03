@@ -7,6 +7,12 @@
 
 package micdoodle8.mods.galacticraft.core.event;
 
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
+
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
 import micdoodle8.mods.galacticraft.core.dimension.GCOrbit;
 import micdoodle8.mods.galacticraft.core.dimension.GCWorldProperties;
 import net.minecraft.tags.BiomeTags;
@@ -15,9 +21,8 @@ import net.minecraft.world.item.FireChargeItem;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.material.FogType;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.RecordEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.bus.api.Event;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import net.minecraft.world.damagesource.DamageTypes;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
@@ -56,16 +61,16 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.api.event.oxygen.GCCoreOxygenSuffocationEvent;
@@ -120,16 +125,21 @@ public class EventHandlerGC
 
     public void register()
     {
-        LevelEvent.Load.BUS.addListener(this::onWorldLoad);
-        LevelEvent.Save.BUS.addListener(this::onWorldSave);
-        LivingHurtEvent.BUS.addListener(this::onEntityDamaged);
-        LivingDropsEvent.BUS.addListener(this::onPlayerDeath);
-        BlockEvent.PortalSpawnEvent.BUS.addListener(this::onPortalSpawn);
-        LivingFallEvent.BUS.addListener(this::onEntityFall);
-        PlayerEvent.BreakSpeed.BUS.addListener(this::blockBreakSpeed);
-        PlayerInteractEvent.LeftClickBlock.BUS.addListener(this::onPlayerLeftClickedBlock);
-        PlayerInteractEvent.RightClickBlock.BUS.addListener(this::onPlayerRightClickedBlock);
-        LivingEvent.LivingTickEvent.BUS.addListener(this::entityLivingEvent);
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Load.class, this::onWorldLoad);
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Save.class, this::onWorldSave);
+        NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, this::onEntityDamaged);
+        NeoForge.EVENT_BUS.addListener(LivingDropsEvent.class, this::onPlayerDeath);
+        NeoForge.EVENT_BUS.addListener(BlockEvent.PortalSpawnEvent.class, event -> event.setCanceled(this.onPortalSpawn(event)));
+        NeoForge.EVENT_BUS.addListener(LivingFallEvent.class, event -> event.setCanceled(this.onEntityFall(event)));
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.BreakSpeed.class, this::blockBreakSpeed);
+        NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.LeftClickBlock.class, event -> event.setCanceled(this.onPlayerLeftClickedBlock(event)));
+        NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.RightClickBlock.class, event -> event.setCanceled(this.onPlayerRightClickedBlock(event)));
+        NeoForge.EVENT_BUS.addListener(EntityTickEvent.Post.class, event -> {
+            if (event.getEntity() instanceof LivingEntity entity)
+            {
+                this.entityLivingEvent(entity);
+            }
+        });
     }
 
     private boolean onPortalSpawn(BlockEvent.PortalSpawnEvent event)
@@ -137,7 +147,7 @@ public class EventHandlerGC
         return event.getLevel() instanceof Level level && GCWorldProperties.isSpace(level);
     }
 
-    public void onEntityDamaged(LivingHurtEvent event)
+    public void onEntityDamaged(LivingIncomingDamageEvent event)
     {
         LivingEntity burning = event.getEntity();
         if (!event.getSource().is(DamageTypes.ON_FIRE) || !(burning.level() instanceof ServerLevel level)
@@ -224,9 +234,8 @@ public class EventHandlerGC
         return false;
     }
 
-    private void entityLivingEvent(LivingEvent.LivingTickEvent event)
+    private void entityLivingEvent(LivingEntity entity)
     {
-        LivingEntity entity = event.getEntity();
         if (!(entity.level() instanceof ServerLevel level))
         {
             return;
@@ -244,11 +253,11 @@ public class EventHandlerGC
         {
             return;
         }
-        if (!GCCoreOxygenSuffocationEvent.Pre.BUS.post(new GCCoreOxygenSuffocationEvent.Pre(entity)))
+        if (!NeoForge.EVENT_BUS.post(new GCCoreOxygenSuffocationEvent.Pre(entity)).isCanceled())
         {
             entity.hurtServer(level, DamageSourceGC.source(level, DamageSourceGC.OXYGEN_SUFFOCATION),
                 Math.max(ConfigManagerCore.suffocationDamage / 2, 1));
-            GCCoreOxygenSuffocationEvent.Post.BUS.post(new GCCoreOxygenSuffocationEvent.Post(entity));
+            NeoForge.EVENT_BUS.post(new GCCoreOxygenSuffocationEvent.Post(entity));
         }
     }
 
@@ -532,13 +541,13 @@ public class EventHandlerGC
     {
         public static void registerItemDataInitialization()
         {
-            net.minecraftforge.client.event.RecipesUpdatedEvent.BUS.addListener(event -> GalacticraftCore.initializeItemData());
+            NeoForge.EVENT_BUS.addListener(RecipesReceivedEvent.class, event -> GalacticraftCore.initializeItemData());
         }
 
         public static void register()
         {
-            FlipPage.BUS.addListener(Client::schematicFlipEvent);
-            ViewportEvent.ComputeFogColor.BUS.addListener(event -> {
+            NeoForge.EVENT_BUS.addListener(FlipPage.class, Client::schematicFlipEvent);
+            NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeFogColor.class, event -> {
                 if (event.getCamera().entity() instanceof LivingEntity entity && entity.hasEffect(MobEffects.NIGHT_VISION)
                     && event.getCamera().getFluidInCamera() == FogType.NONE && GCWorldProperties.isVacuum(entity.level()))
                 {
@@ -581,13 +590,11 @@ public class EventHandlerGC
         }
     }
 
-    public record SleepCancelledEvent() implements RecordEvent
+    public final class SleepCancelledEvent extends Event
     {
-        public static final EventBus<SleepCancelledEvent> BUS = EventBus.create(SleepCancelledEvent.class);
     }
 
-    public record OrientCameraEvent() implements RecordEvent
+    public final class OrientCameraEvent extends Event
     {
-        public static final EventBus<OrientCameraEvent> BUS = EventBus.create(OrientCameraEvent.class);
     }
 }

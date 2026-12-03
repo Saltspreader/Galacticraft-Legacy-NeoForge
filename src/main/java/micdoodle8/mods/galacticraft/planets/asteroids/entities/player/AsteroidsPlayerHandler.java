@@ -7,20 +7,23 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids.entities.player;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
 import micdoodle8.mods.galacticraft.planets.asteroids.ConfigManagerAsteroids;
 import micdoodle8.mods.galacticraft.planets.asteroids.entities.EntityAstroMiner;
 import micdoodle8.mods.galacticraft.planets.asteroids.entities.EntitySmallAsteroid;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.TickEvent;
 
 public class AsteroidsPlayerHandler
 {
     public static void register()
     {
         AsteroidsPlayerHandler handler = new AsteroidsPlayerHandler();
-        TickEvent.PlayerTickEvent.Post.BUS.addListener(event -> {
-            if (event.player() instanceof ServerPlayer player)
+        NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player)
             {
                 handler.onPlayerUpdate(player);
             }

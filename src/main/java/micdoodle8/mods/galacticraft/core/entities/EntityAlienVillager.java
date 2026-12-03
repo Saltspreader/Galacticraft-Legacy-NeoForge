@@ -64,7 +64,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 
 public class EntityAlienVillager extends AbstractVillager implements IEntityBreathable
 {
@@ -329,13 +329,13 @@ public class EntityAlienVillager extends AbstractVillager implements IEntityBrea
     public void thunderHit(ServerLevel level, LightningBolt lightningBolt)
     {
         var witchType = GCEntityTypes.EVOLVED_WITCH.get();
-        if (!this.isRemoved() && ForgeEventFactory.canLivingConvert(this, witchType, ticks -> {}))
+        if (!this.isRemoved() && EventHooks.canLivingConvert(this, witchType, ticks -> {}))
         {
             var witch = this.convertTo(witchType, ConversionParams.single(this, false, false), EntitySpawnReason.CONVERSION,
                     converted -> {
-                        ForgeEventFactory.onFinalizeSpawn(converted, level, level.getCurrentDifficultyAt(converted.blockPosition()),
+                        EventHooks.finalizeMobSpawn(converted, level, level.getCurrentDifficultyAt(converted.blockPosition()),
                                 EntitySpawnReason.CONVERSION, null);
-                        ForgeEventFactory.onLivingConvert(this, converted);
+                        EventHooks.onLivingConvert(this, converted);
                     });
             if (witch != null)
             {

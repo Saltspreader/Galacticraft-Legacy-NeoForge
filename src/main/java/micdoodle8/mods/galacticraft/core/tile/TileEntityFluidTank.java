@@ -7,11 +7,12 @@
 
 package micdoodle8.mods.galacticraft.core.tile;
 
+import java.util.List;
+
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.ExtraCodecs;
@@ -27,10 +28,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 
-import net.minecraftforge.common.capabilities.Capability;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -123,7 +123,7 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
         TileEntityFluidTank toFill = getLastTank();
 
         FluidStack fluid = toFill.fluidTank.getFluid();
-        if (fluid != null && fluid.getAmount() > 0 && !fluid.isFluidEqual(copy))
+        if (fluid != null && fluid.getAmount() > 0 && !FluidStack.isSameFluidSameComponents(fluid, copy))
         {
             return 0;
         }
@@ -152,7 +152,7 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
             return null;
         }
         TileEntityFluidTank last = getLastTank();
-        if (!resource.isFluidEqual(last.fluidTank.getFluid()))
+        if (!FluidStack.isSameFluidSameComponents(resource, last.fluidTank.getFluid()))
         {
             return null;
         }
@@ -187,6 +187,17 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
     }
 
     @Override
+    public List<FluidTank> getTransferTanks()
+    {
+        List<FluidTank> tanks = new java.util.ArrayList<>();
+        for (TileEntityFluidTank tank = getLastTank(); tank != null; tank = getNextTank(tank.getBlockPos()))
+        {
+            tanks.add(tank.fluidTank);
+        }
+        return tanks;
+    }
+
+    @Override
     public FluidTankSnapshot[] getTankInfo(Direction from)
     {
         FluidTank compositeTank = new FluidTank(fluidTank.getCapacity());
@@ -210,7 +221,7 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
             if (fluid == null || fluid.getAmount() == 0)
             {
 
-            } else if (!compositeTank.getFluid().isFluidEqual(fluid))
+            } else if (!FluidStack.isSameFluidSameComponents(compositeTank.getFluid(), fluid))
             {
                 break;
             } else
@@ -331,11 +342,6 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
         return false;
     }
 
-    @Override
-    public boolean hasCapability(Capability<?> capability, @Nullable Direction facing)
-    {
-        return capability == ForgeCapabilities.FLUID_HANDLER || super.hasCapability(capability, facing);
-    }
 
     @Nullable
     public AABB getRenderBoundingBox()

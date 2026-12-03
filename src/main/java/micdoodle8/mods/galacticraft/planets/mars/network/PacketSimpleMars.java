@@ -7,7 +7,7 @@
 
 package micdoodle8.mods.galacticraft.planets.mars.network;
 
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import io.netty.buffer.ByteBuf;
 import java.io.IOException;
 import java.util.Arrays;

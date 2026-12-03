@@ -11,18 +11,18 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:machine_tiered",
       "variant": 0
     },
     "C": "minecraft:chest",
     "W": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftplanets:item_basic_asteroids",
       "variant": 8
     },
     "X": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "desh_plate"
     }
   }

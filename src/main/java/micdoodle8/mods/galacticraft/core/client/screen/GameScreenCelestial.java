@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.screen;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import micdoodle8.mods.galacticraft.api.client.IGameScreen;
 import micdoodle8.mods.galacticraft.api.client.IScreenManager;
@@ -114,7 +116,7 @@ public final class GameScreenCelestial implements IGameScreen
         float timeScale = body instanceof Planet ? 200F : 2F;
         float angle = ticks / Math.max(0.001F, timeScale * body.getRelativeOrbitTime()) + body.getPhaseShift();
         var ring = new CelestialBodyRenderEvent.CelestialRingRenderEvent.Pre(body, new Vector3f());
-        if (!CelestialBodyRenderEvent.CelestialRingRenderEvent.Pre.BUS.post(ring) && radius > 0F)
+        if (!NeoForge.EVENT_BUS.post(ring).isCanceled() && radius > 0F)
         {
             float grey = 0.1F + 0.65F * Math.max(0, 0.5F - relative);
             int color = ARGB.colorFromFloat(1, grey, grey, grey);
@@ -141,7 +143,7 @@ public final class GameScreenCelestial implements IGameScreen
                 }
             });
         }
-        CelestialBodyRenderEvent.CelestialRingRenderEvent.Post.BUS.post(new CelestialBodyRenderEvent.CelestialRingRenderEvent.Post(body));
+        NeoForge.EVENT_BUS.post(new CelestialBodyRenderEvent.CelestialRingRenderEvent.Post(body));
         icon(body, bounds, pose, collector, Mth.sin(angle) * radius, Mth.cos(angle) * radius, size * bounds.scale() / 70F);
     }
 
@@ -158,7 +160,7 @@ public final class GameScreenCelestial implements IGameScreen
             return;
         }
         var pre = new CelestialBodyRenderEvent.Pre(body, body.getBodyIcon(), 12);
-        if (!CelestialBodyRenderEvent.Pre.BUS.post(pre) && pre.celestialBodyTexture != null)
+        if (!NeoForge.EVENT_BUS.post(pre).isCanceled() && pre.celestialBodyTexture != null)
         {
             float x0 = x - size / 2F;
             float y0 = y - size / 2F;
@@ -169,7 +171,7 @@ public final class GameScreenCelestial implements IGameScreen
             GameScreenBasic.quad(pose, collector, RenderTypes.entityCutout(pre.celestialBodyTexture), -1,
                 left, top, right, bottom, 0F, (left - x0) / size, (top - y0) / size, (right - x0) / size, (bottom - y0) / size);
         }
-        CelestialBodyRenderEvent.Post.BUS.post(new CelestialBodyRenderEvent.Post(body));
+        NeoForge.EVENT_BUS.post(new CelestialBodyRenderEvent.Post(body));
     }
 
     private record Bounds(float edge, float width, float height)

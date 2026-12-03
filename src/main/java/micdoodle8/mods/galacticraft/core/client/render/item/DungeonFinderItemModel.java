@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.item;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import java.util.stream.IntStream;
 
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
@@ -16,7 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 
 public final class DungeonFinderItemModel
 {
@@ -29,9 +31,9 @@ public final class DungeonFinderItemModel
 
     public static void register()
     {
-        ModelEvent.ModifyBakingResult.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(ModelEvent.ModifyBakingResult.class, event ->
         {
-            var models = event.getResults().itemStackModels();
+            var models = event.getBakingResult().itemStackModels();
             ItemModel fallback = models.get(ID);
             if (fallback == null)
             {

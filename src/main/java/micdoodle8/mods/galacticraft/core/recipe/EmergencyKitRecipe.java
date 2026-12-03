@@ -23,26 +23,26 @@ import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class EmergencyKitRecipe extends CustomRecipe
 {
     private static final int SIZE = 3;
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Constants.MOD_ID_CORE);
-    private static final RegistryObject<RecipeSerializer<EmergencyKitRecipe>> SERIALIZER =
+        DeferredRegister.create(Registries.RECIPE_SERIALIZER, Constants.MOD_ID_CORE);
+    private static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<EmergencyKitRecipe>> SERIALIZER =
         SERIALIZERS.register("emergency_kit", () ->
         {
             EmergencyKitRecipe recipe = new EmergencyKitRecipe();
             return new RecipeSerializer<>(MapCodec.unit(recipe), StreamCodec.unit(recipe));
         });
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SERIALIZERS.register(context.getModBusGroup());
+        SERIALIZERS.register(modBus);
     }
 
     @Override

@@ -38,8 +38,8 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class PlanetDungeonStructure extends Structure
 {
@@ -74,16 +74,16 @@ public final class PlanetDungeonStructure extends Structure
 
     private final boolean mars;
 
-    public static void registerMars(FMLJavaModLoadingContext context)
+    public static void registerMars(IEventBus modBus)
     {
-        PLANET_STRUCTURES.register(context.getModBusGroup());
-        PLANET_PIECES.register(context.getModBusGroup());
+        PLANET_STRUCTURES.register(modBus);
+        PLANET_PIECES.register(modBus);
     }
 
-    public static void registerMoon(FMLJavaModLoadingContext context)
+    public static void registerMoon(IEventBus modBus)
     {
-        STRUCTURES.register(context.getModBusGroup());
-        PIECES.register(context.getModBusGroup());
+        STRUCTURES.register(modBus);
+        PIECES.register(modBus);
     }
 
     private PlanetDungeonStructure(StructureSettings settings, boolean mars)

@@ -7,10 +7,12 @@
 
 package micdoodle8.mods.galacticraft.planets.mars;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import micdoodle8.mods.galacticraft.api.event.wgen.GCCoreEventPopulate;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import java.lang.reflect.Method;
 import java.util.List;
 import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
@@ -41,8 +43,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
 public class MarsModule implements IPlanetsModule
 {
@@ -57,9 +59,9 @@ public class MarsModule implements IPlanetsModule
             .setRelativeDistanceFromCenter(new CelestialBody.ScalableDistance(1.25F, 1.25F)).setRelativeOrbitTime(1.8811610076670317634173055859803F);
 
         EventHandlerMars eventHandler = new EventHandlerMars();
-        GCCoreEventPopulate.Post.BUS.addListener(eventHandler::onPlanetDecorated);
-        LivingDeathEvent.BUS.addListener(eventHandler::onLivingDeath);
-        EventLandingPadRemoval.BUS.addListener(eventHandler::onLandingPadRemoved);
+        NeoForge.EVENT_BUS.addListener(GCCoreEventPopulate.Post.class, eventHandler::onPlanetDecorated);
+        NeoForge.EVENT_BUS.addListener(LivingDeathEvent.class, eventHandler::onLivingDeath);
+        NeoForge.EVENT_BUS.addListener(EventLandingPadRemoval.class, eventHandler::onLandingPadRemoved);
     }
 
     @Override

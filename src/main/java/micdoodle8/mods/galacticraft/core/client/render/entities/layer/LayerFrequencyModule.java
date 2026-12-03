@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.entities.layer;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -25,7 +27,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class LayerFrequencyModule extends RenderLayer<AvatarRenderState, PlayerModel>
 {
@@ -45,11 +47,11 @@ public final class LayerFrequencyModule extends RenderLayer<AvatarRenderState, P
 
     public static void register()
     {
-        EntityRenderersEvent.AddLayers.BUS.addListener(event -> {
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.AddLayers.class, event -> {
             ResourceManager resources = Minecraft.getInstance().getResourceManager();
             VehicleMesh module = VehicleMesh.loadFromNamespace(resources, NAMESPACE, "frequency_module", "Main");
             VehicleMesh radar = VehicleMesh.loadFromNamespace(resources, NAMESPACE, "frequency_module", "Radar");
-            for (var type : event.getModelTypes())
+            for (var type : event.getSkins())
             {
                 AvatarRenderer<AbstractClientPlayer> renderer = event.getPlayerRenderer(type);
                 if (renderer != null)

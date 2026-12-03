@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.mars.client.render.entity;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -17,7 +19,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class RenderCreeperBoss extends MobRenderer<EntityCreeperBoss, RenderCreeperBoss.State, ModelCreeperBoss>
 {
@@ -25,7 +27,7 @@ public final class RenderCreeperBoss extends MobRenderer<EntityCreeperBoss, Rend
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
                 event.registerEntityRenderer(GCEntityTypes.CREEPER_BOSS.get(), RenderCreeperBoss::new));
     }
 

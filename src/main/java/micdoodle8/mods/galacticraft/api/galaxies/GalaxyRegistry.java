@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.api.galaxies;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import java.util.ArrayList;
@@ -15,8 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.ModContainer;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.ModContainer;
 
 import micdoodle8.mods.galacticraft.annotations.ReplaceWith;
 import micdoodle8.mods.galacticraft.api.event.celestial.RegisterEvent;
@@ -179,34 +181,34 @@ public class GalaxyRegistry
         if (object instanceof SolarSystem)
         {
             SolarSystem solarSystem = (SolarSystem) object;
-            RegisterEvent registerEvent = new RegisterEvent(solarSystem, ModLoadingContext.get().getContainer());
+            RegisterEvent registerEvent = new RegisterEvent(solarSystem, ModLoadingContext.get().getActiveContainer());
             solarSystems.add(solarSystem);
             objects.add(solarSystem);
-            RegisterEvent.BUS.post(registerEvent);
+            NeoForge.EVENT_BUS.post(registerEvent);
         }
         if (object instanceof Planet)
         {
             Planet planet = (Planet) object;
-            RegisterEvent registerEvent = new RegisterEvent(planet, ModLoadingContext.get().getContainer());
+            RegisterEvent registerEvent = new RegisterEvent(planet, ModLoadingContext.get().getActiveContainer());
             planets.add(planet);
             objects.add(planet);
-            RegisterEvent.BUS.post(registerEvent);
+            NeoForge.EVENT_BUS.post(registerEvent);
         }
         if (object instanceof Moon)
         {
             Moon moon = (Moon) object;
-            RegisterEvent registerEvent = new RegisterEvent(moon, ModLoadingContext.get().getContainer());
+            RegisterEvent registerEvent = new RegisterEvent(moon, ModLoadingContext.get().getActiveContainer());
             moons.add(moon);
             objects.add(moon);
-            RegisterEvent.BUS.post(registerEvent);
+            NeoForge.EVENT_BUS.post(registerEvent);
         }
         if (object instanceof Satellite)
         {
             Satellite satellite = (Satellite) object;
-            RegisterEvent registerEvent = new RegisterEvent(satellite, ModLoadingContext.get().getContainer());
+            RegisterEvent registerEvent = new RegisterEvent(satellite, ModLoadingContext.get().getActiveContainer());
             satellites.add(satellite);
             objects.add(satellite);
-            RegisterEvent.BUS.post(registerEvent);
+            NeoForge.EVENT_BUS.post(registerEvent);
         }
         if (object instanceof CelestialBody)
         {
@@ -216,9 +218,9 @@ public class GalaxyRegistry
             {
                 ((CelestialBody) object).setType(CelestialType.create(unlocalizedPrefix));
             }
-            RegisterEvent registerEvent = new RegisterEvent(celestialType, ModLoadingContext.get().getContainer());
+            RegisterEvent registerEvent = new RegisterEvent(celestialType, ModLoadingContext.get().getActiveContainer());
             objects.add(celestialType);
-            RegisterEvent.BUS.post(registerEvent);
+            NeoForge.EVENT_BUS.post(registerEvent);
         }
     }
 

@@ -28,7 +28,8 @@ import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import net.minecraft.world.level.storage.DerivedLevelData;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 public final class StationLevels
 {
@@ -73,7 +74,7 @@ public final class StationLevels
         server.markWorldsDirty();
         level.getWorldBorder().setAbsoluteMaxSize(server.getAbsoluteMaxWorldSize());
         server.getPlayerList().addWorldborderListener(level);
-        ForgeEventFactory.onLevelLoad(level);
+        NeoForge.EVENT_BUS.post(new LevelEvent.Load(level));
         return level;
     }
 

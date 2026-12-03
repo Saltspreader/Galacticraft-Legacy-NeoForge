@@ -7,6 +7,10 @@
 
 package micdoodle8.mods.galacticraft.planets.venus.client;
 
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
 import java.util.Map;
 
 import net.minecraft.client.Minecraft;
@@ -20,7 +24,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import micdoodle8.mods.galacticraft.planets.venus.client.fx.ParticleAcidVapor;
 
-import net.minecraftforge.event.TickEvent;
 
 import micdoodle8.mods.galacticraft.planets.venus.ConfigManagerVenus;
 import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
@@ -53,7 +56,7 @@ public class TickHandlerClientVenus
 
     public void register()
     {
-        TickEvent.ClientTickEvent.Post.BUS.addListener(event -> this.tick());
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> this.tick());
     }
 
     private void tick()

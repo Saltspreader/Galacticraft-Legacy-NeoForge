@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.entities;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -27,7 +29,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class RenderSchematic extends EntityRenderer<EntityHangingSchematic, RenderSchematic.State>
 {
@@ -40,7 +42,7 @@ public final class RenderSchematic extends EntityRenderer<EntityHangingSchematic
     {
         ItemSchematic.registerTextures();
         ItemSchematicTier2.registerTextures();
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerEntityRenderer(GCEntityTypes.HANGING_SCHEMATIC.get(), RenderSchematic::new));
     }
 

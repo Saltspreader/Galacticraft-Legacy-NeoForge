@@ -33,8 +33,8 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class MapGenVillageMoon extends Structure
 {
@@ -47,10 +47,10 @@ public final class MapGenVillageMoon extends Structure
         STRUCTURES.register("moon_village", () -> () -> CODEC);
     private static final Supplier<StructurePieceType> PIECE = PIECES.register("moon_village", () -> VillagePiece::new);
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        STRUCTURES.register(context.getModBusGroup());
-        PIECES.register(context.getModBusGroup());
+        STRUCTURES.register(modBus);
+        PIECES.register(modBus);
     }
 
     private MapGenVillageMoon(StructureSettings settings)

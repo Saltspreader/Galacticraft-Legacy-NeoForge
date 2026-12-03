@@ -7,12 +7,14 @@
 
 package micdoodle8.mods.galacticraft.planets.venus;
 
-import java.util.function.Consumer;
+import net.neoforged.neoforge.common.NeoForge;
+
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import micdoodle8.mods.galacticraft.core.util.DamageSourceGC;
 import micdoodle8.mods.galacticraft.planets.venus.blocks.BlockSulphuricAcid;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -29,73 +31,48 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fluids.ForgeFlowingFluid;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.bus.api.IEventBus;
+import micdoodle8.mods.galacticraft.core.GCFluids;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class VenusAcid
 {
     private static final String NAME = "sulphuric_acid";
     private static final String BUCKET_NAME = "bucket_sulphuric_acid";
-    private static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_PLANETS);
-    private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, Constants.MOD_ID_PLANETS);
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Constants.MOD_ID_PLANETS);
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MOD_ID_PLANETS);
+    private static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_PLANETS);
+    private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, Constants.MOD_ID_PLANETS);
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, Constants.MOD_ID_PLANETS);
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_PLANETS);
 
-    private static final RegistryObject<FluidType> TYPE = TYPES.register(NAME, () -> new FluidType(FluidType.Properties.create().density(6229).viscosity(1400))
-    {
-        @Override
-        public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer)
-        {
-            consumer.accept(new IClientFluidTypeExtensions()
-            {
-                @Override
-                public Identifier getStillTexture()
-                {
-                    return id("blocks/fluids/sulphuric_acid_still");
-                }
-
-                @Override
-                public Identifier getFlowingTexture()
-                {
-                    return id("blocks/fluids/sulphuric_acid_flow");
-                }
-
-                @Override
-                public Identifier getRenderOverlayTexture(Minecraft minecraft)
-                {
-                    return id("textures/misc/underacid.png");
-                }
-            });
-        }
-    });
-    private static final RegistryObject<ForgeFlowingFluid.Source> SOURCE = FLUIDS.register(NAME, () -> new ForgeFlowingFluid.Source(fluidProperties()));
-    private static final RegistryObject<ForgeFlowingFluid.Flowing> FLOWING = FLUIDS.register("flowing_" + NAME, () -> new ForgeFlowingFluid.Flowing(fluidProperties()));
-    public static final RegistryObject<BlockSulphuricAcid> BLOCK = BLOCKS.register(NAME, () -> new BlockSulphuricAcid(SOURCE.get(),
+    private static final DeferredHolder<FluidType, FluidType> TYPE = TYPES.register(NAME, () -> new FluidType(FluidType.Properties.create().density(6229).viscosity(1400)));
+    private static final DeferredHolder<Fluid, BaseFlowingFluid.Source> SOURCE = FLUIDS.register(NAME, () -> new BaseFlowingFluid.Source(fluidProperties()));
+    private static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING = FLUIDS.register("flowing_" + NAME, () -> new BaseFlowingFluid.Flowing(fluidProperties()));
+    public static final DeferredHolder<Block, BlockSulphuricAcid> BLOCK = BLOCKS.register(NAME, () -> new BlockSulphuricAcid(SOURCE.get(),
         BlockUtil.properties(Constants.MOD_ID_PLANETS, NAME).mapColor(MapColor.EMERALD).noCollision().replaceable().strength(100F).noLootTable().liquid().lightLevel(state -> 1)));
-    private static final RegistryObject<Item> BUCKET = ITEMS.register(BUCKET_NAME, () -> new BucketItem(SOURCE.get(),
+    private static final DeferredHolder<Item, Item> BUCKET = ITEMS.register(BUCKET_NAME, () -> new BucketItem(SOURCE.get(),
         new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(BUCKET_NAME))).stacksTo(1)));
 
     private VenusAcid()
     {
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        TYPES.register(context.getModBusGroup());
-        FLUIDS.register(context.getModBusGroup());
-        BLOCKS.register(context.getModBusGroup());
-        ITEMS.register(context.getModBusGroup());
-        FMLCommonSetupEvent.getBus(context.getModBusGroup()).addListener(event -> event.enqueueWork(() ->
+        TYPES.register(modBus);
+        FLUIDS.register(modBus);
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        GCFluids.registerClientTextures(modBus, TYPE, id("blocks/fluids/sulphuric_acid_still"),
+                id("blocks/fluids/sulphuric_acid_flow"), id("textures/misc/underacid.png"));
+        modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() ->
             DispenserBlock.registerBehavior(BUCKET.get(), DispenserBlock.DISPENSER_REGISTRY.get(Items.WATER_BUCKET))));
-        TickEvent.LevelTickEvent.Pre.BUS.addListener(event -> {
-            if (event.level() instanceof ServerLevel level)
+        NeoForge.EVENT_BUS.addListener(LevelTickEvent.Pre.class, event -> {
+            if (event.getLevel() instanceof ServerLevel level)
             {
                 damageEntities(level);
             }
@@ -136,9 +113,9 @@ public final class VenusAcid
         return false;
     }
 
-    private static ForgeFlowingFluid.Properties fluidProperties()
+    private static BaseFlowingFluid.Properties fluidProperties()
     {
-        return new ForgeFlowingFluid.Properties(TYPE, SOURCE, FLOWING).block(BLOCK).bucket(BUCKET).slopeFindDistance(4).tickRate(7);
+        return new BaseFlowingFluid.Properties(TYPE, SOURCE, FLOWING).block(BLOCK).bucket(BUCKET).slopeFindDistance(4).tickRate(7);
     }
 
     private static Identifier id(String path)

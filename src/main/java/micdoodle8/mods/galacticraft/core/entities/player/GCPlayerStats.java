@@ -23,15 +23,14 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.NonNullList;
 
-import net.minecraftforge.common.capabilities.AutoRegisterCapability;
 
-@AutoRegisterCapability
+
 public abstract class GCPlayerStats
 {
 
     public static GCPlayerStats get(Entity entity)
     {
-        return entity.getCapability(GCCapabilities.GC_STATS_CAPABILITY).orElse(null);
+        return entity instanceof ServerPlayer ? entity.getData(GCCapabilities.PLAYER_STATS) : null;
     }
 
     public abstract void saveNBTData(HolderLookup.Provider registries, CompoundTag nbt);

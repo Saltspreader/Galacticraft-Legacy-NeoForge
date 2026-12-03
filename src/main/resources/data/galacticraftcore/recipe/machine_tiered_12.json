@@ -15,16 +15,16 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "W": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "meteoric_iron_ingot"
     },
     "X": "galacticraftcore:heavy_plating",
     "Y": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "waferAdvanced"
     },
     "Z": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:machine_tiered",
       "variant": 4
     }

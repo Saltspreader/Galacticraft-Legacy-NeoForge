@@ -5,7 +5,7 @@
   "ingredients": [
     "minecraft:crafting_table",
     {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedIron"
     }
   ],

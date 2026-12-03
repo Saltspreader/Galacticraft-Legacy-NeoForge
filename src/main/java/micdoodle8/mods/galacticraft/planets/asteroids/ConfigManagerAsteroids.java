@@ -9,7 +9,7 @@ package micdoodle8.mods.galacticraft.planets.asteroids;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.planets.PlanetConfigMigration;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ConfigManagerAsteroids
 {
@@ -22,20 +22,20 @@ public final class ConfigManagerAsteroids
     public static boolean disableAluminumGen = false;
     public static boolean disableIlmeniteGen = false;
 
-    private static ForgeConfigSpec.IntValue dimensionIDAsteroidsValue;
-    private static ForgeConfigSpec.IntValue idSchematicRocketT3Value;
-    private static ForgeConfigSpec.BooleanValue disableGalacticraftHeliumValue;
-    private static ForgeConfigSpec.IntValue astroMinerMaxValue;
-    private static ForgeConfigSpec.BooleanValue disableSmallAsteroidsValue;
-    private static ForgeConfigSpec.BooleanValue disableIronGenValue;
-    private static ForgeConfigSpec.BooleanValue disableAluminumGenValue;
-    private static ForgeConfigSpec.BooleanValue disableIlmeniteGenValue;
+    private static ModConfigSpec.IntValue dimensionIDAsteroidsValue;
+    private static ModConfigSpec.IntValue idSchematicRocketT3Value;
+    private static ModConfigSpec.BooleanValue disableGalacticraftHeliumValue;
+    private static ModConfigSpec.IntValue astroMinerMaxValue;
+    private static ModConfigSpec.BooleanValue disableSmallAsteroidsValue;
+    private static ModConfigSpec.BooleanValue disableIronGenValue;
+    private static ModConfigSpec.BooleanValue disableAluminumGenValue;
+    private static ModConfigSpec.BooleanValue disableIlmeniteGenValue;
 
     private ConfigManagerAsteroids()
     {
     }
 
-    public static void define(ForgeConfigSpec.Builder builder, PlanetConfigMigration migration)
+    public static void define(ModConfigSpec.Builder builder, PlanetConfigMigration migration)
     {
         dimensionIDAsteroids = migration.readInt(Constants.CONFIG_CATEGORY_DIMENSIONS, "dimensionIDAsteroids", null, -30);
         dimensionIDAsteroidsValue = builder.comment("Dimension ID for Asteroids")

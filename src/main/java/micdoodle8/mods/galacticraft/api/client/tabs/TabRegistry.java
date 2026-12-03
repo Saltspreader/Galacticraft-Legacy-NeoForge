@@ -6,12 +6,14 @@
  */
 
 package micdoodle8.mods.galacticraft.api.client.tabs;
+
+import net.neoforged.neoforge.common.NeoForge;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraftforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 public final class TabRegistry
 {
@@ -31,7 +33,7 @@ public final class TabRegistry
 
     public static void registerScreenListener()
     {
-        ScreenEvent.Init.Post.BUS.addListener(event -> {
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, event -> {
             if (event.getScreen() instanceof InventoryScreen screen)
             {
                 addTabs(screen, InventoryTabVanilla.class, event::addListener);

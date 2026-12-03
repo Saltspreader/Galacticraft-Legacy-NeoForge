@@ -8,7 +8,7 @@
 package micdoodle8.mods.galacticraft.api.vector;
 
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.world.level.block.Block;

@@ -3,25 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredient": {
-    "type": "forge:compound",
-    "children": [
-      {
-        "type": "forge:difference",
-        "base": "galacticraftcore:canister",
-        "subtracted": {
-          "type": "forge:nbt",
-          "items": "galacticraftcore:canister",
-          "nbt": "{}",
-          "strict": false
-        }
-      },
-      {
-        "type": "forge:nbt",
-        "items": "galacticraftcore:canister",
-        "nbt": "{GalacticraftVariant:0}",
-        "strict": false
-      }
-    ]
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftcore:canister",
+    "variant": 0
   },
   "result": {
     "id": "galacticraftcore:basic_item",

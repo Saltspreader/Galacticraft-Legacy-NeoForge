@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.energy.grid;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import java.util.ArrayList;
 import micdoodle8.mods.galacticraft.api.transmission.tile.INetworkConnection;
 import micdoodle8.mods.galacticraft.core.blocks.BlockTransmitter;
@@ -17,7 +19,7 @@ import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraftforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 
 public class ChunkPowerHandler
 {
@@ -28,7 +30,7 @@ public class ChunkPowerHandler
         if (!initiated)
         {
             initiated = true;
-            ChunkEvent.Load.BUS.addListener(ChunkPowerHandler::onChunkLoad);
+            NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, ChunkPowerHandler::onChunkLoad);
         }
     }
 

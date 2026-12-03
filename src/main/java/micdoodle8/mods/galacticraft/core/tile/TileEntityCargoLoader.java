@@ -10,7 +10,7 @@ package micdoodle8.mods.galacticraft.core.tile;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;

@@ -15,12 +15,12 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "item": "galacticraftcore:oxygen_tank_heavy_full",
       "variant": 2700
     },
     "S": {
-      "type": "galacticraftcore:legacy_stack",
+      "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
       "ore": "compressedSteel"
     }
   }

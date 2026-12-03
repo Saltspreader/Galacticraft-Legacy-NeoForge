@@ -1,7 +1,7 @@
 package micdoodle8.mods.galacticraft.core.wrappers;
 
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.IFluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.IFluidTank;
 
 public record FluidTankSnapshot(FluidStack fluid, int capacity)
 {

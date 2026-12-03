@@ -68,7 +68,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 public class EntitySlimeling extends TamableAnimal implements IEntityBreathable
 {
@@ -780,6 +780,6 @@ public class EntitySlimeling extends TamableAnimal implements IEntityBreathable
         }
 
         this.needsSync = true;
-        ForgeHooks.onLivingJump(this);
+        CommonHooks.onLivingJump(this);
     }
 }

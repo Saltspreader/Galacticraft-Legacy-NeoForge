@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids.client.render.entity;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -33,7 +35,7 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class RenderAstroMiner extends EntityRenderer<EntityAstroMiner, RenderAstroMiner.State>
 {
@@ -55,7 +57,7 @@ public final class RenderAstroMiner extends EntityRenderer<EntityAstroMiner, Ren
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerEntityRenderer(GCEntityTypes.ASTRO_MINER.get(), RenderAstroMiner::new));
     }
 

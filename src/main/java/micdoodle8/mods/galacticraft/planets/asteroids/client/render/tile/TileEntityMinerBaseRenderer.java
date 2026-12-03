@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.planets.asteroids.client.render.tile;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.core.Constants;
@@ -25,7 +27,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityMinerBaseRenderer
     implements BlockEntityRenderer<TileEntityMinerBase, TileEntityMinerBaseRenderer.State>
@@ -37,7 +39,7 @@ public final class TileEntityMinerBaseRenderer
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event ->
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event ->
             event.registerBlockEntityRenderer(GCBlockEntities.MINER_BASE.get(), context -> new TileEntityMinerBaseRenderer()));
     }
 

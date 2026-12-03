@@ -7,12 +7,14 @@
 
 package micdoodle8.mods.galacticraft.core;
 
+import net.neoforged.neoforge.common.NeoForge;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.server.permission.PermissionAPI;
-import net.minecraftforge.server.permission.events.PermissionGatherEvent;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
-import net.minecraftforge.server.permission.nodes.PermissionTypes;
+import net.neoforged.neoforge.server.permission.PermissionAPI;
+import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
 
 public final class GCPermissions
 {
@@ -26,7 +28,7 @@ public final class GCPermissions
 
     public static void register()
     {
-        PermissionGatherEvent.Nodes.BUS.addListener(event -> event.addNodes(CREATE_STATION));
+        NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, event -> event.addNodes(CREATE_STATION));
     }
 
     public static boolean canCreateStation(ServerPlayer player)

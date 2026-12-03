@@ -9,7 +9,7 @@ package micdoodle8.mods.galacticraft.planets.mars;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.planets.PlanetConfigMigration;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ConfigManagerMars
 {
@@ -23,21 +23,21 @@ public final class ConfigManagerMars
     public static boolean disableTinGen = false;
     public static boolean disableDeshGen = false;
 
-    private static ForgeConfigSpec.IntValue dimensionIDMarsValue;
-    private static ForgeConfigSpec.IntValue idSchematicRocketT2Value;
-    private static ForgeConfigSpec.IntValue idSchematicCargoRocketValue;
-    private static ForgeConfigSpec.BooleanValue launchControllerChunkLoadValue;
-    private static ForgeConfigSpec.BooleanValue launchControllerAllDimsValue;
-    private static ForgeConfigSpec.BooleanValue disableIronGenValue;
-    private static ForgeConfigSpec.BooleanValue disableCopperGenValue;
-    private static ForgeConfigSpec.BooleanValue disableTinGenValue;
-    private static ForgeConfigSpec.BooleanValue disableDeshGenValue;
+    private static ModConfigSpec.IntValue dimensionIDMarsValue;
+    private static ModConfigSpec.IntValue idSchematicRocketT2Value;
+    private static ModConfigSpec.IntValue idSchematicCargoRocketValue;
+    private static ModConfigSpec.BooleanValue launchControllerChunkLoadValue;
+    private static ModConfigSpec.BooleanValue launchControllerAllDimsValue;
+    private static ModConfigSpec.BooleanValue disableIronGenValue;
+    private static ModConfigSpec.BooleanValue disableCopperGenValue;
+    private static ModConfigSpec.BooleanValue disableTinGenValue;
+    private static ModConfigSpec.BooleanValue disableDeshGenValue;
 
     private ConfigManagerMars()
     {
     }
 
-    public static void define(ForgeConfigSpec.Builder builder, PlanetConfigMigration migration)
+    public static void define(ModConfigSpec.Builder builder, PlanetConfigMigration migration)
     {
         dimensionIDMars = migration.readInt(Constants.CONFIG_CATEGORY_DIMENSIONS, "dimensionIDMars", null, -29);
         dimensionIDMarsValue = builder.comment("Dimension ID for Mars")

@@ -24,21 +24,20 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.minecraftforge.common.crafting.ingredients.AbstractIngredient;
-import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.crafting.ICustomIngredient;
+import net.neoforged.neoforge.common.crafting.IngredientType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-public final class IngredientAdvancedMetal extends AbstractIngredient
+public final class IngredientAdvancedMetal implements ICustomIngredient
 {
-    private static final DeferredRegister<IIngredientSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.INGREDIENT_SERIALIZERS, Constants.MOD_ID_CORE);
-    private static final RegistryObject<IIngredientSerializer<IngredientAdvancedMetal>> SERIALIZER =
-        SERIALIZERS.register("advanced_metal", () -> IIngredientSerializer.simple(
+    private static final DeferredRegister<IngredientType<?>> SERIALIZERS =
+        DeferredRegister.create(NeoForgeRegistries.Keys.INGREDIENT_TYPES, Constants.MOD_ID_CORE);
+    private static final DeferredHolder<IngredientType<?>, IngredientType<IngredientAdvancedMetal>> SERIALIZER =
+        SERIALIZERS.register("advanced_metal", () -> new IngredientType<>(
             Metal.CODEC.fieldOf("metal").xmap(IngredientAdvancedMetal::new, ingredient -> ingredient.metal),
             ByteBufCodecs.fromCodec(Metal.CODEC)
                 .map(IngredientAdvancedMetal::new, ingredient -> ingredient.metal)
@@ -51,9 +50,9 @@ public final class IngredientAdvancedMetal extends AbstractIngredient
         this.metal = metal;
     }
 
-    public static void register(FMLJavaModLoadingContext context)
+    public static void register(IEventBus modBus)
     {
-        SERIALIZERS.register(context.getModBusGroup());
+        SERIALIZERS.register(modBus);
     }
 
     private List<ItemStack> alternatives()
@@ -111,7 +110,7 @@ public final class IngredientAdvancedMetal extends AbstractIngredient
     }
 
     @Override
-    public IIngredientSerializer<? extends Ingredient> serializer()
+    public IngredientType<?> getType()
     {
         return SERIALIZER.get();
     }

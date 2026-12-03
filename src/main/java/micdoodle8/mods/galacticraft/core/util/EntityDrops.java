@@ -16,7 +16,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraftforge.event.ForgeEventFactory;
 
 public final class EntityDrops
 {
@@ -37,6 +36,6 @@ public final class EntityDrops
             var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.LOOTING);
             looting = enchantment.map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, attacker.getMainHandItem())).orElse(0);
         }
-        return Math.max(0, ForgeEventFactory.fireLootingLevel(victim, source, looting).getLootingLevel());
+        return Math.max(0, looting);
     }
 }

@@ -9,12 +9,10 @@ package micdoodle8.mods.galacticraft.core.event;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.event.MutableEvent;
+import net.neoforged.bus.api.Event;
 
-public final class EventLandingPadRemoval extends MutableEvent
+public final class EventLandingPadRemoval extends Event
 {
-    public static final EventBus<EventLandingPadRemoval> BUS = EventBus.create(EventLandingPadRemoval.class);
 
     public boolean allow = true;
     public final BlockPos pos;

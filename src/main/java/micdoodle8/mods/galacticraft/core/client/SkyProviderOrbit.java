@@ -7,27 +7,24 @@
 
 package micdoodle8.mods.galacticraft.core.client;
 
-import com.mojang.blaze3d.framegraph.FramePass;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.resource.ResourceHandle;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.dimension.SpinManager;
 import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.FogType;
-import net.minecraftforge.client.FramePassManager;
-import net.minecraftforge.client.event.AddFramePassEvent;
 import org.joml.Matrix4f;
 
-public final class SkyProviderOrbit implements FramePassManager.PassDefinition
+public final class SkyProviderOrbit
 {
-    private static final Identifier PASS_ID = Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "orbit_sky");
     private static final Identifier EARTH = Identifier.fromNamespaceAndPath(
         Constants.MOD_ID_CORE, "textures/gui/celestialbodies/earth.png");
-    private ResourceHandle<RenderTarget> target;
+    private boolean renderCelestialTexture;
     private ClientLevel previousLevel;
     private double previousTime;
     private float spinAngle;
@@ -39,25 +36,16 @@ public final class SkyProviderOrbit implements FramePassManager.PassDefinition
     public static void register()
     {
         CelestialTextureRenderer.register();
-        AddFramePassEvent.BUS.addListener(new java.util.function.Consumer<AddFramePassEvent>() {
-            private boolean installed;
-
-            @Override
-            public void accept(AddFramePassEvent event)
-            {
-                if (!this.installed)
-                {
-                    event.addPass(PASS_ID, new SkyProviderOrbit());
-                    this.installed = true;
-                }
-            }
-        });
+        SkyProviderOrbit sky = new SkyProviderOrbit();
+        NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class,
+                event -> sky.extract(event.getRenderState()));
+        NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.AfterSky.class,
+                event -> sky.render(event.getLevelRenderState(), Minecraft.getInstance().getMainRenderTarget()));
     }
 
-    @Override
-    public void extracts(LevelTargetBundle bundle, FramePass pass, LevelRenderState state)
+    private void extract(LevelRenderState state)
     {
-        this.target = null;
+        this.renderCelestialTexture = false;
         ClientLevel level = Minecraft.getInstance().level;
         SpinManager spin = SpinManager.get(level);
         if (level != this.previousLevel)
@@ -88,19 +76,18 @@ public final class SkyProviderOrbit implements FramePassManager.PassDefinition
         state.skyRenderState.starBrightness = 1F;
         state.skyRenderState.starAngle += (float) Math.toRadians(this.spinAngle);
         state.skyRenderState.shouldRenderDarkDisc = false;
-        this.target = bundle.main = pass.readsAndWrites(bundle.main);
+        this.renderCelestialTexture = true;
     }
 
-    @Override
-    public void executes(LevelRenderState state)
+    private void render(LevelRenderState state, RenderTarget target)
     {
-        if (this.target == null)
+        if (!this.renderCelestialTexture)
         {
             return;
         }
 
         Matrix4f transform = new Matrix4f(state.cameraRenderState.viewRotationMatrix)
             .rotateY((float) Math.toRadians(this.spinAngle));
-        CelestialTextureRenderer.draw(this.target.get(), transform, EARTH, 28F, -100F);
+        CelestialTextureRenderer.draw(target, transform, EARTH, 28F, -100F);
     }
 }

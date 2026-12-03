@@ -3,10 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredient": {
-    "type": "forge:nbt",
-    "items": "galacticraftcore:basic_block_moon",
-    "nbt": "{GalacticraftVariant:2}",
-    "strict": false
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftcore:basic_block_moon",
+    "variant": 2
   },
   "result": {
     "id": "galacticraftcore:cheese_curd"

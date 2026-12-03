@@ -18,7 +18,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.fml.LogicalSide;
 import micdoodle8.mods.galacticraft.core.util.GCDyeColors;
 import java.util.Iterator;
 import java.util.List;
@@ -34,7 +34,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.AABB;
 
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 import micdoodle8.mods.miccore.Annotations.NetworkedField;
 

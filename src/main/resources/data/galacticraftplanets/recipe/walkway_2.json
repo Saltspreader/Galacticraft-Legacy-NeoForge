@@ -16,7 +16,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "X": {
-      "type": "galacticraftcore:advanced_metal",
+      "neoforge:ingredient_type": "galacticraftcore:advanced_metal",
       "metal": "titanium_plate"
     },
     "Y": "galacticraftcore:fluid_pipe"

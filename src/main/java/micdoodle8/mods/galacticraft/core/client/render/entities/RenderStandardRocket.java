@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.entities;
 
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntitySpaceshipBase;
@@ -25,7 +27,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Vector3f;
 
 public final class RenderStandardRocket extends EntityRenderer<EntitySpaceshipBase, RenderStandardRocket.State>
@@ -40,7 +42,7 @@ public final class RenderStandardRocket extends EntityRenderer<EntitySpaceshipBa
 
     public static void register()
     {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event -> {
+        GalacticraftCore.modEventBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
             event.registerEntityRenderer(GCEntityTypes.ROCKET_TIER_1.get(), context -> new RenderStandardRocket(context, Variant.TIER_1));
             event.registerEntityRenderer(GCEntityTypes.ROCKET_TIER_2.get(), context -> new RenderStandardRocket(context, Variant.TIER_2));
             event.registerEntityRenderer(GCEntityTypes.CARGO_ROCKET.get(), context -> new RenderStandardRocket(context, Variant.CARGO));

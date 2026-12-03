@@ -3,10 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredient": {
-    "type": "forge:nbt",
-    "items": "galacticraftcore:ic2compat",
-    "nbt": "{GalacticraftVariant:2}",
-    "strict": false
+    "neoforge:ingredient_type": "galacticraftcore:legacy_stack",
+    "item": "galacticraftcore:ic2compat",
+    "variant": 2
   },
   "result": {
     "id": "galacticraftcore:basic_item",
@@ -16,8 +15,10 @@
       }
     }
   },
-  "forge:condition": {
-    "type": "forge:mod_loaded",
-    "modid": "ic2"
-  }
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ic2"
+    }
+  ]
 }
