@@ -200,12 +200,17 @@ public class TransformerHooks
     {
         private static void orientCamera(float partialTicks)
         {
-            LocalPlayer player = ClientProxyCore.mc.player;
+            Minecraft minecraft = Minecraft.getInstance();
+            if (minecraft == null || minecraft.player == null)
+            {
+                return;
+            }
+            LocalPlayer player = minecraft.player;
             GCPlayerStatsClient stats = GCPlayerStatsClient.get(player);
 
-            Entity viewEntity = ClientProxyCore.mc.getCameraEntity();
+            Entity viewEntity = minecraft.getCameraEntity();
 
-            if (player.getVehicle() instanceof ICameraZoomEntity && ClientProxyCore.mc.options.getCameraType().isFirstPerson())
+            if (player.getVehicle() instanceof ICameraZoomEntity && minecraft.options.getCameraType().isFirstPerson())
             {
                 Entity entity = player.getVehicle();
                 float offset = ((ICameraZoomEntity) entity).getRotateOffset();

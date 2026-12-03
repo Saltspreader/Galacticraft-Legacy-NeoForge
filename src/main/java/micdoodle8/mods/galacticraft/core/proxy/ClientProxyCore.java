@@ -114,7 +114,6 @@ public class ClientProxyCore extends CommonProxyCore
     public static HashMap<Integer, Integer>     clientSpaceStationID = Maps.newHashMap();
     public static Map<Fluid, Identifier>  submergedTextures    = Maps.newHashMap();
     public static PlayerClient                  playerClientHandler  = new PlayerClient();
-    public static Minecraft                     mc                   = Minecraft.getInstance();
     public static List<UUID>                    gearDataRequests     = Lists.newArrayList();
     public static final Identifier OVERWORLD_MAP = Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "dynamic/overworld_map");
     public static DynamicTextureProper          overworldTextureClient;
@@ -177,7 +176,8 @@ public class ClientProxyCore extends CommonProxyCore
     @Override
     public Level getClientWorld()
     {
-        return ClientProxyCore.mc.level;
+        Minecraft minecraft = Minecraft.getInstance();
+        return minecraft == null ? null : minecraft.level;
     }
 
     @Override
@@ -194,7 +194,7 @@ public class ClientProxyCore extends CommonProxyCore
             return WorldUtil.getWorldForDimensionServer(dimensionID);
         }
 
-        Level world = ClientProxyCore.mc.level;
+        Level world = this.getClientWorld();
 
         if (world != null && GCCoreUtil.getDimensionID(world) == dimensionID)
         {
