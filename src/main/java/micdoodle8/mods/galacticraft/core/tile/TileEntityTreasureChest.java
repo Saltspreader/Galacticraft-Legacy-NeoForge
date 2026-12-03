@@ -490,7 +490,6 @@ public class TileEntityTreasureChest extends TileEntityAdvanced implements Conta
         this.setChanged();
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

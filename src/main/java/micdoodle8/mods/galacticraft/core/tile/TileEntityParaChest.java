@@ -34,7 +34,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.AABB;
 
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 
 import micdoodle8.mods.miccore.Annotations.NetworkedField;
 

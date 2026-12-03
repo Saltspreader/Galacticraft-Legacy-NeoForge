@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.blocks;
 
+import net.minecraft.world.item.ItemStack;
 import micdoodle8.mods.galacticraft.api.block.IBlockFaceSupport;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
@@ -56,7 +57,7 @@ public class BlockFluidGC extends LiquidBlock
     }
 
     @Override
-    public boolean onCaughtFire(BlockState state, Level level, BlockPos pos, @Nullable Direction face, @Nullable LivingEntity igniter)
+    public boolean onCaughtFire(BlockState state, Level level, BlockPos pos, @Nullable Direction face, @Nullable LivingEntity igniter, ItemStack ignitionItem)
     {
         if (this.fuel && level instanceof ServerLevel server)
         {

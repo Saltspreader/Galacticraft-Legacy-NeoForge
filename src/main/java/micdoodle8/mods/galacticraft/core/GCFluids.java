@@ -68,9 +68,9 @@ public class GCFluids
         FLUIDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
-        registerClientTextures(modBus, OIL.type, id("blocks/fluids/oil_still"),
+        registerClientTextures(modBus, OIL.type, OIL.source, OIL.flowing, id("blocks/fluids/oil_still"),
                 id("blocks/fluids/oil_flow"), id("textures/misc/underoil.png"));
-        registerClientTextures(modBus, FUEL.type, id("blocks/fluids/fuel_still"),
+        registerClientTextures(modBus, FUEL.type, FUEL.source, FUEL.flowing, id("blocks/fluids/fuel_still"),
                 id("blocks/fluids/fuel_flow"), id("textures/misc/underfuel.png"));
         bus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
             var bucketBehavior = DispenserBlock.DISPENSER_REGISTRY.get(Items.WATER_BUCKET);
@@ -81,33 +81,34 @@ public class GCFluids
     }
 
     public static void registerClientTextures(IEventBus modBus, DeferredHolder<FluidType, FluidType> type,
+            java.util.function.Supplier<? extends Fluid> source, java.util.function.Supplier<? extends Fluid> flowingFluid,
             Identifier still, Identifier flowing, Identifier overlay)
     {
         if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
-            ClientTextures.register(modBus, type, still, flowing, overlay);
+            ClientTextures.register(modBus, type, source, flowingFluid, still, flowing, overlay);
         }
     }
 
     private static final class ClientTextures
     {
         private static void register(IEventBus modBus, DeferredHolder<FluidType, FluidType> type,
-                Identifier still, Identifier flowing, Identifier overlay)
+                java.util.function.Supplier<? extends Fluid> source, java.util.function.Supplier<? extends Fluid> flowingFluid,
+            Identifier still, Identifier flowing, Identifier overlay)
         {
+            modBus.addListener(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent.class, event -> {
+                var model = new net.minecraft.client.renderer.block.FluidModel.Unbaked(
+                        new net.minecraft.client.resources.model.sprite.Material(still, false),
+                        new net.minecraft.client.resources.model.sprite.Material(flowing, false), null,
+                        (net.neoforged.neoforge.client.fluid.FluidTintSource) null);
+                event.register(model, source, flowingFluid);
+            });
+            if (overlay == null) {
+                return;
+            }
             modBus.addListener(RegisterClientExtensionsEvent.class, event ->
                     event.registerFluidType(new IClientFluidTypeExtensions()
                     {
-                        @Override
-                        public Identifier getStillTexture()
-                        {
-                            return still;
-                        }
-
-                        @Override
-                        public Identifier getFlowingTexture()
-                        {
-                            return flowing;
-                        }
 
                         @Override
                         public Identifier getRenderOverlayTexture(Minecraft minecraft)

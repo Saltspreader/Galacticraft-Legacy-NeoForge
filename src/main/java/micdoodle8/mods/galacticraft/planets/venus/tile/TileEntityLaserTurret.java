@@ -594,7 +594,6 @@ public class TileEntityLaserTurret extends TileBaseElectricBlockWithInventory im
 
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

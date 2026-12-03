@@ -31,6 +31,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityBeamReceiverRenderer implements BlockEntityRenderer<TileEntityBeamReceiver, TileEntityBeamReceiverRenderer.State>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityBeamReceiver blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final net.minecraft.client.renderer.rendertype.RenderType TEXTURE = RenderTypes.entityCutout(
         Identifier.fromNamespaceAndPath(Constants.MOD_ID_PLANETS, "textures/blocks/beam_receiver.png"));
     private static final net.minecraft.client.renderer.rendertype.RenderType COLOR = RenderTypes.entityCutout(

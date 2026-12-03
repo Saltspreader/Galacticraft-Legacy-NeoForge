@@ -14,7 +14,7 @@ import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandlerItem;
 
 public class ItemCanisterGenericHandler implements IFluidHandlerItem
 {

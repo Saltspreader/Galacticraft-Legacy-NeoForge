@@ -29,6 +29,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public final class TileEntityBeamReflectorRenderer implements BlockEntityRenderer<TileEntityBeamReflector, TileEntityBeamReflectorRenderer.State>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityBeamReflector blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final net.minecraft.client.renderer.rendertype.RenderType TEXTURE = RenderTypes.entityCutout(
         Identifier.fromNamespaceAndPath(Constants.MOD_ID_PLANETS, "textures/blocks/beam_reflector.png"));
     private final VehicleMesh base;

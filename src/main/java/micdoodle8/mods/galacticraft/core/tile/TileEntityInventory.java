@@ -231,7 +231,7 @@ public abstract class TileEntityInventory extends BlockEntity implements Worldly
     }
 
     @Override
-    public synchronized void handleUpdateTag(ValueInput input, HolderLookup.Provider registries)
+    public synchronized void handleUpdateTag(ValueInput input)
     {
         this.loadWithComponents(input);
     }

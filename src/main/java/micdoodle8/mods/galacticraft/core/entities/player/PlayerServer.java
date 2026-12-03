@@ -45,11 +45,11 @@ public final class PlayerServer
                 float amount = attackEntityFrom(player, event.getSource(), event.getAmount());
                 if (amount < 0F)
                 {
-                    return true;
+                    event.setCanceled(true);
+                    return;
                 }
                 event.setAmount(amount);
             }
-            return false;
         });
     }
 

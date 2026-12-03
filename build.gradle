@@ -27,7 +27,12 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    if (providers.gradleProperty('jeiRuntimeVersion').isPresent()) {
+        maven {
+            url = 'https://maven.blamejared.com'
+            content { includeGroup('mezz.jei') }
+        }
+    }
 }
 
 base {
@@ -111,12 +116,9 @@ configurations {
 }
 
 dependencies {
-    // Example optional mod dependency with JEI
-    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    if (providers.gradleProperty('jeiRuntimeVersion').isPresent()) {
+        localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${providers.gradleProperty('jeiRuntimeVersion').get()}"
+    }
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
@@ -169,6 +171,59 @@ publishing {
             url "file://${project.projectDir}/repo"
         }
     }
+}
+
+// Keep the JEI API on the compile classpath and out of the mod JAR.
+def jeiCommit = '41e5fdf9bf981eb531389b9efdf9927a791ae5e0'
+def jeiChecksum = '7963bf577b42d4d4e4072ca987ea51568da10c461bfc80077c88ecbc553b5a79'
+def jeiArchive = layout.buildDirectory.file("jei-api/${jeiCommit}.tar.gz")
+def jeiSources = layout.buildDirectory.dir('jei-api/sources')
+def downloadJeiApi = tasks.register('downloadJeiApi') {
+    inputs.property('commit', jeiCommit)
+    inputs.property('checksum', jeiChecksum)
+    outputs.file(jeiArchive)
+    doLast {
+        File output = jeiArchive.get().asFile
+        output.parentFile.mkdirs()
+        File temporary = new File(output.parentFile, output.name + '.part')
+        try {
+            def connection = URI.create("https://codeload.github.com/mezz/JustEnoughItems/tar.gz/${jeiCommit}").toURL().openConnection()
+            connection.connectTimeout = 15000
+            connection.readTimeout = 60000
+            connection.inputStream.withCloseable { input ->
+                temporary.withOutputStream { stream -> input.transferTo(stream) }
+            }
+            def digest = java.security.MessageDigest.getInstance('SHA-256').digest(temporary.bytes).encodeHex().toString()
+            if (digest != jeiChecksum) {
+                throw new GradleException("JEI API source archive checksum mismatch: ${digest}")
+            }
+            java.nio.file.Files.move(temporary.toPath(), output.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            temporary.delete()
+        }
+    }
+}
+def extractJeiApi = tasks.register('extractJeiApi', Sync) {
+    dependsOn(downloadJeiApi)
+    from(tarTree(resources.gzip(jeiArchive))) {
+        include("JustEnoughItems-${jeiCommit}/Common/src/api/java/**")
+        eachFile { entry ->
+            entry.relativePath = new RelativePath(true, entry.relativePath.segments.drop(5) as String[])
+        }
+        includeEmptyDirs = false
+    }
+    into(jeiSources)
+}
+def compileJeiApi = tasks.register('compileJeiApi', JavaCompile) {
+    dependsOn(extractJeiApi)
+    source(fileTree(jeiSources) { include('**/*.java') })
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('jei-api/classes')
+    javaCompiler = javaToolchains.compilerFor(java.toolchain)
+    options.compilerArgs.add('-proc:none')
+}
+tasks.named('compileJava', JavaCompile) {
+    classpath += files(compileJeiApi.flatMap { it.destinationDirectory })
 }
 
 tasks.named('jar', Jar).configure {

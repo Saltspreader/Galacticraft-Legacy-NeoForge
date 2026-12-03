@@ -30,6 +30,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class TileEntityTreasureChestRenderer
     implements BlockEntityRenderer<TileEntityTreasureChest, TileEntityTreasureChestRenderer.RenderState>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityTreasureChest blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final Identifier MOON_TEXTURE =
         Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "textures/model/treasure.png");
     private static final Identifier MARS_TEXTURE =

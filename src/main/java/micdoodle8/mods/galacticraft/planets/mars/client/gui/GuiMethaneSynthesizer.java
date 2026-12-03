@@ -25,7 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 
 public final class GuiMethaneSynthesizer extends GuiContainerGC<ContainerMethaneSynthesizer>
 {
@@ -127,7 +127,7 @@ public final class GuiMethaneSynthesizer extends GuiContainerGC<ContainerMethane
         lines.add(GCCoreUtil.translate(key));
         if (!fluid.isEmpty())
         {
-            lines.add("(" + fluid.getDisplayName().getString() + ")");
+            lines.add("(" + fluid.getHoverName().getString() + ")");
         }
         lines.add(EnumColor.YELLOW + " " + tank.getFluidAmount() + " / " + tank.getCapacity());
         return lines;

@@ -291,7 +291,6 @@ public class BlockMulti extends BlockAdvanced implements IPartialSealableBlock, 
         return ItemStack.EMPTY;
     }
 
-    @Override
     public Direction getBedDirection(BlockState state, LevelReader world, BlockPos pos)
     {
         BlockEntity tileEntity = world.getBlockEntity(pos);
@@ -302,14 +301,14 @@ public class BlockMulti extends BlockAdvanced implements IPartialSealableBlock, 
             if (mainBlockPosition != null && !mainBlockPosition.equals(pos))
             {
                 BlockState mainState = world.getBlockState(mainBlockPosition);
-                return mainState.getBlock().getBedDirection(mainState, world, mainBlockPosition);
+                return mainState.getBlock() instanceof micdoodle8.mods.galacticraft.planets.mars.blocks.BlockMachineMars machine
+                        ? machine.getBedDirection(mainState, world, mainBlockPosition) : Direction.NORTH;
             }
         }
 
         return Direction.UP; // TODO
     }
 
-    @Override
     public boolean isBed(BlockState state, BlockGetter world, BlockPos pos, Entity player)
     {
         BlockEntity tileEntity = world.getBlockEntity(pos);
@@ -320,25 +319,24 @@ public class BlockMulti extends BlockAdvanced implements IPartialSealableBlock, 
             if (mainBlockPosition != null && !mainBlockPosition.equals(pos))
             {
                 BlockState mainState = world.getBlockState(mainBlockPosition);
-                return mainState.getBlock().isBed(mainState, world, mainBlockPosition, player);
+                return mainState.getBlock() instanceof micdoodle8.mods.galacticraft.planets.mars.blocks.BlockMachineMars machine
+                        && machine.isBed(mainState, world, mainBlockPosition, player);
             }
         }
 
-        return super.isBed(state, world, pos, player);
+        return false;
     }
 
-    @Override
     public void setBedOccupied(BlockState state, Level world, BlockPos pos, LivingEntity player, boolean occupied)
     {
         BlockEntity tileEntity = world.getBlockEntity(pos);
         if (tileEntity instanceof TileEntityMulti part && part.mainBlockPosition != null && !part.mainBlockPosition.equals(pos))
         {
             BlockState mainState = world.getBlockState(part.mainBlockPosition);
-            mainState.getBlock().setBedOccupied(mainState, world, part.mainBlockPosition, player, occupied);
-        }
-        else
-        {
-            super.setBedOccupied(state, world, pos, player, occupied);
+            if (mainState.getBlock() instanceof micdoodle8.mods.galacticraft.planets.mars.blocks.BlockMachineMars machine)
+            {
+                machine.setBedOccupied(mainState, world, part.mainBlockPosition, player, occupied);
+            }
         }
     }
 

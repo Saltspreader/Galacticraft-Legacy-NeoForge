@@ -143,7 +143,6 @@ public class BlockAirLockFrame extends BlockAdvancedTile implements EntityBlock,
             ? (world, pos, blockState, tile) -> ((TileEntityAirLockController) tile).update() : null;
     }
 
-    @Override
     public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side)
     {
         return true;

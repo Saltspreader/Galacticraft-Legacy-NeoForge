@@ -158,7 +158,6 @@ public class TileEntityOxygenDistributor extends TileEntityOxygen implements IBu
         }
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         return new AABB(this.getBlockPos().getX() - this.bubbleSize, this.getBlockPos().getY() - this.bubbleSize, this.getBlockPos().getZ() - this.bubbleSize, this.getBlockPos().getX() + this.bubbleSize,

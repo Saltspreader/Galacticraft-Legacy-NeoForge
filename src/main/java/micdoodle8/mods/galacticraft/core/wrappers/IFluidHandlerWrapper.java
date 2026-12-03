@@ -9,7 +9,7 @@ package micdoodle8.mods.galacticraft.core.wrappers;
 
 import java.util.List;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 

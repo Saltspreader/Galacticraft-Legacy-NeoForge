@@ -159,7 +159,7 @@ public class BlockGrating extends Block implements ISortableBlock, IPartialSeala
         Player player, InteractionHand hand, BlockHitResult hit)
     {
         if (!ConfigManagerCore.allowLiquidGratings || this != DRY.get()
-            || !(stack.getItem() instanceof BucketItem bucket) || !(bucket.getFluid() instanceof FlowingFluid fluid)
+            || !(stack.getItem() instanceof BucketItem bucket) || !(new micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.wrappers.FluidBucketWrapper(stack).getFluid().getFluid() instanceof FlowingFluid fluid)
             || Fluids.WATER.isSame(fluid) || forFluid(fluid) == null)
         {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);

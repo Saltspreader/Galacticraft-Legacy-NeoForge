@@ -7,14 +7,14 @@
 
 package micdoodle8.mods.galacticraft.core.tile;
 
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 
 import java.util.List;
 
 
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -316,7 +316,6 @@ public class TileEntityFluidPipe extends TileEntityFluidTransmitter implements I
         return ((BlockFluidPipe) currentType).getMode() != BlockFluidPipe.EnumPipeMode.PULL;
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

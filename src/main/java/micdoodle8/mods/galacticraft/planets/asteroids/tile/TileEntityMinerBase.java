@@ -409,7 +409,7 @@ public class TileEntityMinerBase extends TileBaseElectricBlockWithInventory impl
     }
 
     @Override
-    public synchronized void handleUpdateTag(ValueInput input, HolderLookup.Provider registries)
+    public synchronized void handleUpdateTag(ValueInput input)
     {
         this.isMaster = input.getBooleanOr("isMaster", false);
         this.masterTile = null;
@@ -426,9 +426,9 @@ public class TileEntityMinerBase extends TileBaseElectricBlockWithInventory impl
     }
 
     @Override
-    public void onDataPacket(Connection connection, ValueInput input, HolderLookup.Provider registries)
+    public void onDataPacket(Connection connection, ValueInput input)
     {
-        this.handleUpdateTag(input, registries);
+        this.handleUpdateTag(input);
     }
 
     private void sendDockUpdate()
@@ -713,7 +713,6 @@ public class TileEntityMinerBase extends TileBaseElectricBlockWithInventory impl
     // maybe 2 electrical inputs are needed?
     // chest goes above (could be 2 chests or other mods storage)
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

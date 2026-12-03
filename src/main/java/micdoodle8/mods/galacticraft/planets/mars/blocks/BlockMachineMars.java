@@ -251,14 +251,14 @@ public class BlockMachineMars extends BlockAdvanced implements EntityBlock, IShi
 
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level world, BlockPos pos, Player player,
-        boolean willHarvest, FluidState fluid)
+        ItemStack toolStack, boolean willHarvest, FluidState fluid)
     {
         if (getMetaFromState(state) >= BlockMachineMars.LAUNCH_CONTROLLER_METADATA)
         {
             WorldUtil.markAdjacentPadForUpdate(world, pos);
         }
 
-        return super.onDestroyedByPlayer(state, world, pos, player, willHarvest, fluid);
+        return super.onDestroyedByPlayer(state, world, pos, player, toolStack, willHarvest, fluid);
     }
 
     public ItemStack getTerraformer()
@@ -284,13 +284,11 @@ public class BlockMachineMars extends BlockAdvanced implements EntityBlock, IShi
         list.add(this.getLaunchController());
     }
 
-    @Override
     public boolean isBed(BlockState state, BlockGetter world, BlockPos pos, Entity player)
     {
         return state.getValue(TYPE) == EnumMachineType.CRYOGENIC_CHAMBER;
     }
 
-    @Override
     public void setBedOccupied(BlockState state, Level world, BlockPos pos, LivingEntity player, boolean occupied)
     {
         BlockEntity tile = world.getBlockEntity(pos);
@@ -301,7 +299,6 @@ public class BlockMachineMars extends BlockAdvanced implements EntityBlock, IShi
         }
     }
 
-    @Override
     public Direction getBedDirection(BlockState state, LevelReader world, BlockPos pos)
     {
         return state.getValue(FACING);

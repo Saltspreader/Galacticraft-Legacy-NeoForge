@@ -27,6 +27,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class TileEntityShortRangeTelepadRenderer
     implements BlockEntityRenderer<TileEntityShortRangeTelepad, BlockEntityRenderState>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityShortRangeTelepad blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final RenderType MAIN = RenderTypes.entityCutout(texture("telepad_short"));
     private static final RenderType CONNECTOR = RenderTypes.entityCutout(texture("telepad_short0"));
     private final VehicleMesh top;

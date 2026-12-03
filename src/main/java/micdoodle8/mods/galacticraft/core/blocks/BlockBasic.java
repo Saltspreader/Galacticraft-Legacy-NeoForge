@@ -267,8 +267,14 @@ public class BlockBasic extends Block implements IDetectableResource, ISortableB
     }
 
     @Override
-    public int getExpDrop(BlockState state, LevelReader level, RandomSource random, BlockPos pos, int fortune, int silkTouch)
+    public int getExpDrop(BlockState state, net.minecraft.world.level.LevelAccessor level, BlockPos pos,
+            net.minecraft.world.level.block.entity.BlockEntity blockEntity, net.minecraft.world.entity.Entity breaker, ItemStack tool)
     {
+        var random = level.getRandom();
+        int silkTouch = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .get(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH)
+                .map(enchantment -> net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool))
+                .orElse(0);
         if (silkTouch > 0 || !state.is(this))
             return 0;
 

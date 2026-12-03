@@ -172,7 +172,7 @@ public abstract class TileEntitySolarTransmitter extends TileEntityAdvanced impl
          */
         if (this.adjacentConnections == null)
         {
-            this.adjacentConnections = new BlockEntity[Direction.valuesView().size()];
+            this.adjacentConnections = new BlockEntity[Direction.values().length];
 
             BlockVec3 thisVec = new BlockVec3(this);
             for (Direction direction : Direction.values())

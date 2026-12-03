@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.BlockPos;
 
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 
 public class FluidTankGC extends FluidTank
 {

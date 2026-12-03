@@ -13,7 +13,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidHandlerWrapper;
 
 import micdoodle8.mods.galacticraft.core.network.GalacticraftChannelHandler.TargetPoint;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.fml.LogicalSide;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -34,7 +34,7 @@ import net.minecraft.world.level.Level;
 
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler;
 
 import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
 import micdoodle8.mods.galacticraft.api.transmission.grid.IGridNetwork;

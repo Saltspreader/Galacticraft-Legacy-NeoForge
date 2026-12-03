@@ -15,7 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.util.ExtraCodecs;
@@ -55,7 +55,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 public class TileEntityGasLiquefier extends TileBaseElectricBlockWithInventory implements IDisableableMachine, IFluidHandlerWrapper, IOxygenReceiver
@@ -202,7 +202,7 @@ public class TileEntityGasLiquefier extends TileBaseElectricBlockWithInventory i
                     }
                 } else
                 {
-                    FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(inputCanister).orElse(FluidStack.EMPTY);
+                    FluidStack liquid = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(inputCanister).orElse(FluidStack.EMPTY);
                     if (liquid != null && liquid.getAmount() > 0)
                     {
                         String inputName = FluidRegistryLookup.name(liquid);
@@ -786,7 +786,7 @@ public class TileEntityGasLiquefier extends TileBaseElectricBlockWithInventory i
 
                 if (fuelRequested > 0)
                 {
-                    int usedFuel = outputNetwork.emitToBuffer(new FluidStack(this.liquidTank.getFluid(), provide), true);
+                    int usedFuel = outputNetwork.emitToBuffer(this.liquidTank.getFluid().copyWithAmount(provide), true);
                     this.liquidTank.drain(usedFuel, FluidAction.EXECUTE);
 
                     return true;

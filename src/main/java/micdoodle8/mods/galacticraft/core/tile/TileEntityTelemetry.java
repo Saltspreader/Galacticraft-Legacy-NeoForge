@@ -221,7 +221,7 @@ public class TileEntityTelemetry extends BlockEntity
     }
 
     @Override
-    public void handleUpdateTag(ValueInput input, HolderLookup.Provider registries)
+    public void handleUpdateTag(ValueInput input)
     {
         this.clientName = input.getStringOr("Name", "");
         this.clientSubjectId = input.getIntOr("Subject", -1);
@@ -237,9 +237,9 @@ public class TileEntityTelemetry extends BlockEntity
     }
 
     @Override
-    public void onDataPacket(Connection connection, ValueInput input, HolderLookup.Provider registries)
+    public void onDataPacket(Connection connection, ValueInput input)
     {
-        this.handleUpdateTag(input, registries);
+        this.handleUpdateTag(input);
     }
 
     public void receiveUpdate(List<Object> data, int dimID)

@@ -70,8 +70,7 @@ public final class StationLevels
         var data = new DerivedLevelData(worldData, worldData.overworldData());
         var level = new ServerLevel(server, Util.backgroundExecutor(), server.storageSource, data, key, stem,
             false, BiomeManager.obfuscateSeed(server.overworld().getSeed()), List.of(), false);
-        server.forgeGetWorldMap().put(key, level);
-        server.markWorldsDirty();
+        server.levels.put(key, level);
         level.getWorldBorder().setAbsoluteMaxSize(server.getAbsoluteMaxWorldSize());
         server.getPlayerList().addWorldborderListener(level);
         NeoForge.EVENT_BUS.post(new LevelEvent.Load(level));

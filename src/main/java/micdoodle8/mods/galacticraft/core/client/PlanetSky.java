@@ -52,7 +52,7 @@ public final class PlanetSky
         NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class,
                 event -> sky.extract(event.getRenderState()));
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.AfterSky.class,
-                event -> sky.render(event.getLevelRenderState(), Minecraft.getInstance().getMainRenderTarget()));
+                event -> sky.render(event.getLevelRenderState(), Minecraft.getInstance().gameRenderer.mainRenderTarget()));
     }
 
     private void extract(LevelRenderState state)

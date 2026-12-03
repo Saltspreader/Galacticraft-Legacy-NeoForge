@@ -160,7 +160,6 @@ public abstract class TileBaseConductor extends BlockEntity implements IConducto
         return type == NetworkType.POWER;
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         return new AABB(this.getBlockPos().getX(), this.getBlockPos().getY(), this.getBlockPos().getZ(), this.getBlockPos().getX() + 1, this.getBlockPos().getY() + 1, this.getBlockPos().getZ() + 1);

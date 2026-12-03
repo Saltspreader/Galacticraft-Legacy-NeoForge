@@ -261,7 +261,6 @@ public class TileEntityLandingPad extends TileEntityMulti implements IMultiBlock
 		return new RemovalResult(EnumCargoLoadingState.NOTARGET, ItemStack.EMPTY);
 	}
 
-	@Override
 	public AABB getRenderBoundingBox()
 	{
 		return new AABB(getBlockPos().getX() - 1, getBlockPos().getY(), getBlockPos().getZ() - 1, getBlockPos().getX() + 2, getBlockPos().getY() + 0.4D, getBlockPos().getZ() + 2);

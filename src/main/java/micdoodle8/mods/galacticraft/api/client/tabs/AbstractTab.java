@@ -50,8 +50,8 @@ public abstract class AbstractTab extends AbstractButton
     {
         if (this.screen != null)
         {
-            this.setX(this.screen.getGuiLeft() + this.offset);
-            this.setY(this.screen.getGuiTop() - 28);
+            this.setX(this.screen.getLeftPos() + this.offset);
+            this.setY(this.screen.getTopPos() - 28);
         }
     }
 

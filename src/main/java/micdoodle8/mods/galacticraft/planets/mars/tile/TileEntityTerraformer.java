@@ -10,7 +10,7 @@ package micdoodle8.mods.galacticraft.planets.mars.tile;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.world.level.material.Fluids;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
@@ -53,7 +53,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 public class TileEntityTerraformer extends TileBaseElectricBlockWithInventory implements WorldlyContainer, IDisableableMachine, IBubbleProviderColored, IFluidHandlerWrapper
@@ -671,7 +671,6 @@ public class TileEntityTerraformer extends TileBaseElectricBlockWithInventory im
         {new FluidTankSnapshot(this.waterTank)};
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         return new AABB(this.getBlockPos().getX() - this.bubbleSize, this.getBlockPos().getY() - this.bubbleSize, this.getBlockPos().getZ() - this.bubbleSize, this.getBlockPos().getX() + this.bubbleSize, this.getBlockPos().getY() + this.bubbleSize, this.getBlockPos().getZ() + this.bubbleSize);

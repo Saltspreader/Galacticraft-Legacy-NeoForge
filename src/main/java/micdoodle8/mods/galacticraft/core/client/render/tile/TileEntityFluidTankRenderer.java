@@ -34,6 +34,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public final class TileEntityFluidTankRenderer
     implements BlockEntityRenderer<TileEntityFluidTank, TileEntityFluidTankRenderer.RenderState>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityFluidTank blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final float MIN = 0.101F;
     private static final float MAX = 0.899F;
     private final SpriteGetter sprites;
@@ -80,9 +86,10 @@ public final class TileEntityFluidTankRenderer
             return;
         }
 
-        var fluidRendering = IClientFluidTypeExtensions.of(composite.getFluid());
-        state.texture = fluidRendering.getStillTexture(composite);
-        int tint = fluidRendering.getTintColor(composite);
+        var model = net.minecraft.client.Minecraft.getInstance().getModelManager().getFluidStateModelSet()
+                .get(composite.getFluid().defaultFluidState());
+        state.texture = model.stillMaterial().sprite().contents().name();
+        int tint = model.fluidTintSource() == null ? 0xffffffff : model.fluidTintSource().colorAsStack(composite);
         if (gas)
         {
             float fullness = Mth.clamp(composite.getAmount() / (float) Math.max(1, snapshots[0].capacity()), 0, 1);

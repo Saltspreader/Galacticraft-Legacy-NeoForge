@@ -8,7 +8,7 @@
 package micdoodle8.mods.galacticraft.core.entities;
 
 import net.minecraft.world.damagesource.DamageTypes;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -48,7 +48,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.network.GalacticraftChannelHandler.TargetPoint;
 import net.neoforged.api.distmarker.OnlyIn;
 

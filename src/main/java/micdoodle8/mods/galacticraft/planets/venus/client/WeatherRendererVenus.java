@@ -50,7 +50,7 @@ public final class WeatherRendererVenus
         NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class,
                 event -> renderer.extract(event.getRenderState()));
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.AfterWeather.class,
-                event -> renderer.render(event.getLevelRenderState(), Minecraft.getInstance().getMainRenderTarget()));
+                event -> renderer.render(event.getLevelRenderState(), Minecraft.getInstance().gameRenderer.mainRenderTarget()));
     }
 
     private void extract(LevelRenderState state)

@@ -114,9 +114,9 @@ public class BlockCavernousVine extends Block implements IShiftDescription, ISor
     }
 
     @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level world, BlockPos pos, Player player, boolean willHarvest, FluidState fluid)
+    public boolean onDestroyedByPlayer(BlockState state, Level world, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest, FluidState fluid)
     {
-        if (super.onDestroyedByPlayer(state, world, pos, player, willHarvest, fluid))
+        if (super.onDestroyedByPlayer(state, world, pos, player, toolStack, willHarvest, fluid))
         {
             int y2 = pos.getY() - 1;
             while (world.getBlockState(new BlockPos(pos.getX(), y2, pos.getZ())).getBlock() == this)

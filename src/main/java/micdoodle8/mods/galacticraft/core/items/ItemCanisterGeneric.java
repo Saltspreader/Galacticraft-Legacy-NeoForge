@@ -60,7 +60,7 @@ public abstract class ItemCanisterGeneric extends Item implements GCRarity, Crea
     }
 
     @Override
-    public ItemStackTemplate getCraftingRemainder(ItemStack itemStack)
+    public ItemStackTemplate getCraftingRemainder(net.minecraft.world.item.ItemInstance itemStack)
     {
         // Workaround for strange behaviour in TE Transposer
         if (isTELoaded)

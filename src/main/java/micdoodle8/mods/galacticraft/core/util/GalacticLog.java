@@ -13,8 +13,6 @@ import java.util.List;
 
 import com.google.common.collect.ImmutableList;
 
-import lombok.Getter;
-//import lombok.Getter;
 import org.apache.commons.lang3.SystemUtils;
 import org.apache.commons.lang3.text.WordUtils;
 import org.apache.logging.log4j.Level;
@@ -24,12 +22,16 @@ import org.apache.logging.log4j.Logger;
 public class GalacticLog
 {
 
-    @Getter
     private final Logger logger;
 
     public GalacticLog(Object modClass)
     {
         this.logger = LogManager.getLogger(modClass.getClass().getSimpleName());
+    }
+
+    public Logger getLogger()
+    {
+        return this.logger;
     }
 
     public void catching(Throwable t)

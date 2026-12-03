@@ -171,12 +171,12 @@ public class BlockSlimelingEgg extends Block implements EntityBlock, IShiftDescr
 
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
-        boolean willHarvest, FluidState fluid)
+        ItemStack toolStack, boolean willHarvest, FluidState fluid)
     {
         ItemStack tool = player.getMainHandItem();
         if (tool.is(ItemTags.PICKAXES) || tool.isCorrectToolForDrops(BlockUtil.pickaxeReference(0)) || player.isCreative())
         {
-            return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+            return super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
         }
         this.beginHatch(level, pos, player, 0);
         return false;

@@ -339,7 +339,6 @@ public class TileEntityShortRangeTelepad extends TileBaseElectricBlock implement
         BlockUtil.destroyIfStillPlaced(this, true);
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

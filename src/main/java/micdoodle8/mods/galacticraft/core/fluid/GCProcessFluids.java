@@ -33,6 +33,9 @@ public final class GCProcessFluids
     private static final DeferredRegister<Fluid> PLANET_FLUIDS = DeferredRegister.create(Registries.FLUID, Constants.MOD_ID_PLANETS);
     private static final DeferredRegister<FluidType> PLANET_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Constants.MOD_ID_PLANETS);
 
+    private record FluidModelRegistration(DeferredHolder<FluidType, FluidType> type, DeferredHolder<Fluid, Fluid> fluid, Identifier texture) {}
+    private static final java.util.List<FluidModelRegistration> MODELS = new java.util.ArrayList<>();
+
     public static final DeferredHolder<Fluid, Fluid> OXYGEN = registerFluid(CORE_FLUIDS, CORE_TYPES, Constants.MOD_ID_CORE, "oxygen", "oxygen_gas", -1, 13, 295);
     public static final DeferredHolder<Fluid, Fluid> HYDROGEN = registerFluid(CORE_FLUIDS, CORE_TYPES, Constants.MOD_ID_CORE, "hydrogen", "hydrogen_gas", -1, 1, 295);
     public static final DeferredHolder<Fluid, Fluid> METHANE = planetFluid("methane", -1, 11, 295);
@@ -57,6 +60,9 @@ public final class GCProcessFluids
         PLANET_TYPES.register(bus);
         CORE_FLUIDS.register(bus);
         PLANET_FLUIDS.register(bus);
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) {
+            ClientModels.register(bus);
+        }
     }
 
     private static DeferredHolder<Fluid, Fluid> planetFluid(String name, int density, int viscosity, int temperature)
@@ -69,28 +75,24 @@ public final class GCProcessFluids
     {
         Identifier texture = Identifier.fromNamespaceAndPath(namespace, "blocks/fluids/" + textureName);
         DeferredHolder<FluidType, FluidType> type = types.register(name, () -> new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid." + name).density(density).viscosity(viscosity).temperature(temperature))
-        {
-            @Override
-            public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer)
-            {
-                consumer.accept(new IClientFluidTypeExtensions()
-                {
-                    @Override
-                    public Identifier getStillTexture()
-                    {
-                        return texture;
-                    }
+            .descriptionId("fluid." + name).density(density).viscosity(viscosity).temperature(temperature)));
+        DeferredHolder<Fluid, Fluid> fluid = fluids.register(name, () -> new TankFluid(type));
+        MODELS.add(new FluidModelRegistration(type, fluid, texture));
+        return fluid;
+    }
 
-                    @Override
-                    public Identifier getFlowingTexture()
-                    {
-                        return texture;
-                    }
-                });
-            }
-        });
-        return fluids.register(name, () -> new TankFluid(type));
+    private static final class ClientModels
+    {
+        private static void register(IEventBus bus)
+        {
+            bus.addListener(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent.class, event -> {
+                for (var entry : MODELS) {
+                    var material = new net.minecraft.client.resources.model.sprite.Material(entry.texture(), false);
+                    event.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(material, material,
+                            null, (net.neoforged.neoforge.client.fluid.FluidTintSource) null), entry.fluid());
+                }
+            });
+        }
     }
 
     private static final class TankFluid extends Fluid

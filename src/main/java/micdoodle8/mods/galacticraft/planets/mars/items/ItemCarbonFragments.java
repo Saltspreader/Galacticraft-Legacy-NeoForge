@@ -7,21 +7,25 @@
 
 package micdoodle8.mods.galacticraft.planets.mars.items;
 
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.items.ItemGC;
 import micdoodle8.mods.galacticraft.api.item.GCRarity;
 import micdoodle8.mods.galacticraft.core.items.ISortableItem;
 import micdoodle8.mods.galacticraft.core.util.EnumSortCategoryItem;
-import net.minecraft.world.item.ItemStack;
 
 public class ItemCarbonFragments extends ItemGC implements ISortableItem, GCRarity
 {
 
     public ItemCarbonFragments()
     {
-        super(GCItemData.properties(Constants.MOD_ID_PLANETS, "carbon_fragments"));
+        super(GCItemData.properties(Constants.MOD_ID_PLANETS, "carbon_fragments")
+                .component(DataComponents.COOKING_FUEL,
+                        new CookingFuel(new ResolvableInt.Constant(200), new ResolvableFloat.Constant(1.0F))));
     }
 
     @Override
@@ -30,9 +34,4 @@ public class ItemCarbonFragments extends ItemGC implements ISortableItem, GCRari
         return EnumSortCategoryItem.GENERAL;
     }
 
-    @Override
-    public int getBurnTime(ItemStack itemStack, RecipeType<?> recipeType)
-    {
-        return 200;
-    }
 }

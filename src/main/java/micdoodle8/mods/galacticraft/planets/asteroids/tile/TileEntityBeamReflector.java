@@ -137,7 +137,6 @@ public class TileEntityBeamReflector extends TileEntityBeamOutput implements ILa
 
     private AABB renderAABB;
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

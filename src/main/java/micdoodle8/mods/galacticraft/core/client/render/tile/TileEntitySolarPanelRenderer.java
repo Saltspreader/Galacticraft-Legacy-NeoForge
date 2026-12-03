@@ -28,6 +28,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class TileEntitySolarPanelRenderer
     implements BlockEntityRenderer<TileEntitySolar, TileEntitySolarPanelRenderer.RenderState>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntitySolar blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final Identifier BASIC = Identifier.fromNamespaceAndPath(Constants.ASSET_PREFIX, "textures/model/solar_panel_basic.png");
     private static final Identifier ADVANCED = Identifier.fromNamespaceAndPath(Constants.ASSET_PREFIX, "textures/model/solar_panel_advanced.png");
     private final ModelSolarPanel pole = new ModelSolarPanel(true);

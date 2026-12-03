@@ -56,7 +56,7 @@ public final class MarsSludge
         FLUIDS.register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
-        GCFluids.registerClientTextures(modBus, TYPE, id("blocks/fluids/sludge_still"),
+        GCFluids.registerClientTextures(modBus, TYPE, SOURCE, FLOWING, id("blocks/fluids/sludge_still"),
                 id("blocks/fluids/sludge_flow"), id("textures/misc/underbecterial.png"));
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() ->
             DispenserBlock.registerBehavior(BUCKET.get(), DispenserBlock.DISPENSER_REGISTRY.get(Items.WATER_BUCKET))));

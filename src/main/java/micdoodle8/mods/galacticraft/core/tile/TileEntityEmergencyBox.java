@@ -40,7 +40,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import micdoodle8.mods.galacticraft.core.compat.transfer.items.ItemHandlerHelper;
 
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3;

@@ -67,7 +67,7 @@ public final class VenusAcid
         FLUIDS.register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
-        GCFluids.registerClientTextures(modBus, TYPE, id("blocks/fluids/sulphuric_acid_still"),
+        GCFluids.registerClientTextures(modBus, TYPE, SOURCE, FLOWING, id("blocks/fluids/sulphuric_acid_still"),
                 id("blocks/fluids/sulphuric_acid_flow"), id("textures/misc/underacid.png"));
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() ->
             DispenserBlock.registerBehavior(BUCKET.get(), DispenserBlock.DISPENSER_REGISTRY.get(Items.WATER_BUCKET))));

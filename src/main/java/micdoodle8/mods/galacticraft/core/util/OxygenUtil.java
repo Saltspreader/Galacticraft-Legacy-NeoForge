@@ -472,7 +472,7 @@ public class OxygenUtil
 
     public static BlockEntity[] getAdjacentFluidConnections(BlockEntity tile, boolean ignoreConnect)
     {
-        BlockEntity[] adjacentConnections = new BlockEntity[Direction.valuesView().size()];
+        BlockEntity[] adjacentConnections = new BlockEntity[Direction.values().length];
 
         if (tile == null)
         {

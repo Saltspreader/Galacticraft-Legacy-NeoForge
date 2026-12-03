@@ -54,9 +54,15 @@ public class ItemCanisterOxygenInfinite extends ItemGC implements IItemOxygenSup
     }
 
     @Override
-    public ItemStackTemplate getCraftingRemainder(ItemStack stack)
+    public ItemStackTemplate getCraftingRemainder(net.minecraft.world.item.ItemInstance stack)
     {
-        return GCItems.oilCanister == null ? null : ItemStackTemplate.fromNonEmptyStack(stack.copyWithCount(1));
+        if (GCItems.oilCanister == null)
+        {
+            return null;
+        }
+        return stack instanceof ItemStack itemStack
+                ? ItemStackTemplate.fromNonEmptyStack(itemStack.copyWithCount(1))
+                : new ItemStackTemplate(stack.typeHolder());
     }
 
     @Override

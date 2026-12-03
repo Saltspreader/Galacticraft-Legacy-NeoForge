@@ -406,7 +406,6 @@ public class TileEntityBeamReceiver extends TileEntityBeamOutput implements IEne
 
     private AABB renderAABB;
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

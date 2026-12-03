@@ -85,6 +85,6 @@ public final class MachineCooking
         {
             return burnTime(machine, stack) > 0;
         }
-        return stack.has(DataComponents.COOKING_FUEL) || stack.getBurnTime(RecipeType.SMELTING) > 0;
+        return stack.has(DataComponents.COOKING_FUEL);
     }
 }

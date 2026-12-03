@@ -36,6 +36,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class TileEntityLaserTurretRenderer
     implements BlockEntityRenderer<TileEntityLaserTurret, TileEntityLaserTurretRenderer.RenderState>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityLaserTurret blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final RenderType LASER = RenderTypes.entityCutout(texture("laser"));
     private static final RenderType LASER_OFF = RenderTypes.entityCutout(texture("laser_off"));
     private static final RenderType ORB = RenderTypes.entityTranslucent(texture("orb"));

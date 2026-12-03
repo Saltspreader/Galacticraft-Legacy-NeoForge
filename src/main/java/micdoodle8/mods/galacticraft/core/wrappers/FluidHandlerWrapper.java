@@ -9,9 +9,9 @@ package micdoodle8.mods.galacticraft.core.wrappers;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.fluids.FluidUtil;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler;
 
 public final class FluidHandlerWrapper implements IFluidHandler
 {

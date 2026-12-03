@@ -11,7 +11,7 @@ import java.util.List;
 
 import micdoodle8.mods.galacticraft.core.fluid.GCProcessFluids;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.util.ExtraCodecs;
@@ -31,7 +31,7 @@ import net.minecraft.core.NonNullList;
 
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.wrappers.FluidTankSnapshot;
 
 import micdoodle8.mods.miccore.Annotations.NetworkedField;

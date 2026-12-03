@@ -13,9 +13,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import lombok.EqualsAndHashCode;
-
-@EqualsAndHashCode
 public final class CelestialType
 {
 
@@ -50,6 +47,18 @@ public final class CelestialType
     public String toString()
     {
         return name;
+    }
+
+    @Override
+    public boolean equals(Object other)
+    {
+        return other instanceof CelestialType type && this.name.equals(type.name);
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return this.name.hashCode();
     }
 
     public String getPrefix()

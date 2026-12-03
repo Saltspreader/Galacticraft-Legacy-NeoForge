@@ -98,7 +98,7 @@ public class GalacticraftPlanets
         ModConfigSpec spec = builder.build();
         modBus.addListener(ModConfigEvent.Loading.class, event -> loadConfig(event, spec));
         modBus.addListener(ModConfigEvent.Reloading.class, event -> loadConfig(event, spec));
-        container.registerConfig(ModConfig.Type.COMMON, spec, "galacticraft-planets.toml");
+        container.registerConfig(ModConfig.Type.STARTUP, spec, "galacticraft-planets.toml");
     }
 
     private static void loadConfig(ModConfigEvent event, ModConfigSpec spec)

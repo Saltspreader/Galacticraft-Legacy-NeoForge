@@ -32,6 +32,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class TileEntityMinerBaseRenderer
     implements BlockEntityRenderer<TileEntityMinerBase, TileEntityMinerBaseRenderer.State>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityMinerBase blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final RenderType DOCK = RenderTypes.entityCutout(
         Identifier.fromNamespaceAndPath(Constants.MOD_ID_PLANETS, "textures/blocks/minerbase.png"));
 

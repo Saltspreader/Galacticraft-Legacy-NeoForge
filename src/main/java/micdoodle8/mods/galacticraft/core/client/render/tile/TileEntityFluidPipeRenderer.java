@@ -48,6 +48,12 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 public final class TileEntityFluidPipeRenderer
     implements BlockEntityRenderer<TileEntityFluidPipe, TileEntityFluidPipeRenderer.RenderState>
 {
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TileEntityFluidPipe blockEntity)
+    {
+        return blockEntity.getRenderBoundingBox();
+    }
+
     private static final float RADIUS = 0.09F;
     private static final Identifier CONNECTOR = Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "textures/blocks/pipe_pull.png");
     private final SpriteGetter sprites;
@@ -117,9 +123,10 @@ public final class TileEntityFluidPipeRenderer
 
         if (fluid != null && scale > 0.01F)
         {
-            var rendering = IClientFluidTypeExtensions.of(fluid);
-            state.texture = rendering.getStillTexture();
-            state.color = rendering.getTintColor();
+            var model = net.minecraft.client.Minecraft.getInstance().getModelManager().getFluidStateModelSet()
+                    .get(fluid.defaultFluidState());
+            state.texture = model.stillMaterial().sprite().contents().name();
+            state.color = model.fluidTintSource() == null ? 0xffffffff : model.fluidTintSource().color(fluid.defaultFluidState());
             scale = Mth.clamp(scale, 0, 1);
             boolean gas = fluid.getFluidType().isLighterThanAir();
             if (gas)

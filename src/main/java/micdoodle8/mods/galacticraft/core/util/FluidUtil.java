@@ -7,7 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.util;
 
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
 import net.neoforged.neoforge.fluids.FluidType;
 import java.lang.reflect.Field;
@@ -30,15 +30,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidActionResult;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
-import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandlerItem;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.wrappers.FluidBucketWrapper;
+import micdoodle8.mods.galacticraft.core.compat.transfer.items.IItemHandler;
+import micdoodle8.mods.galacticraft.core.compat.transfer.items.ItemHandlerHelper;
+import micdoodle8.mods.galacticraft.core.compat.transfer.items.wrapper.PlayerMainInvWrapper;
 
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCItems;
@@ -73,7 +73,7 @@ public class FluidUtil
             return true;
         }
 
-        FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack liquid = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return liquid != null && FluidUtil.testFuel(FluidRegistryLookup.name(liquid));
     }
 
@@ -183,7 +183,7 @@ public class FluidUtil
             // same
             if (liquidInTank.getAmount() < tank.getCapacity())
             {
-                return tank.fill(new FluidStack(liquidInTank, liquid.getAmount()), doFill ? FluidAction.EXECUTE : FluidAction.SIMULATE);
+                return tank.fill(liquidInTank.copyWithAmount(liquid.getAmount()), doFill ? FluidAction.EXECUTE : FluidAction.SIMULATE);
             }
         }
 
@@ -210,7 +210,7 @@ public class FluidUtil
             return true;
         }
 
-        FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack liquid = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return isOil(liquid);
     }
 
@@ -228,7 +228,7 @@ public class FluidUtil
             return var4.getItem() == AsteroidsItems.methaneCanister && GCItemData.variant(var4) < var4.getMaxDamage();
         }
 
-        FluidStack stack = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack stack = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return stack != null && !stack.isEmpty() && FluidRegistryLookup.name(stack.getFluid()).toLowerCase().contains("methane");
     }
 
@@ -251,7 +251,7 @@ public class FluidUtil
             return true;
         }
 
-        FluidStack liquid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        FluidStack liquid = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return liquid != null;
     }
 
@@ -300,7 +300,7 @@ public class FluidUtil
                 return;
             }
 
-            IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(inventory.get(slot)).orElse(null);
+            IFluidHandlerItem handler = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(inventory.get(slot)).orElse(null);
             if (handler != null)
             {
                 final int used = handler.fill(liquid, FluidAction.EXECUTE);
@@ -343,13 +343,13 @@ public class FluidUtil
                     Item item = stack.isEmpty() ? null : stack.getItem();
                     if (!(item instanceof ItemCanisterGeneric || item instanceof ItemBucketGC))
                     {
-                        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack).orElse(null);
+                        IFluidHandlerItem handler = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(stack).orElse(null);
                         if (handler != null)
                         {
-                            FluidStack existingFluid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(stack).orElse(null);
+                            FluidStack existingFluid = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(stack).orElse(null);
                             if (existingFluid != null && !FluidRegistryLookup.name(existingFluid.getFluid()).equals(FluidRegistryLookup.name(GCFluids.FUEL.source.get())))
                             {
-                                liquid = new FluidStack(existingFluid, liquid.getAmount());
+                                liquid = existingFluid.copyWithAmount(liquid.getAmount());
                             }
                         }
                     }
@@ -392,7 +392,7 @@ public class FluidUtil
         {
             // A bucket is indivisible. Only exchange it after the entire amount fits.
             FluidStack offered = new FluidStack(desiredLiquid, FluidType.BUCKET_VOLUME);
-            if (slotItem.getCount() == 1 && amountOffered == FluidType.BUCKET_VOLUME && fluidsSame(bucket.getFluid(), desiredLiquid, true)
+            if (slotItem.getCount() == 1 && amountOffered == FluidType.BUCKET_VOLUME && fluidsSame(new FluidBucketWrapper(slotItem).getFluid().getFluid(), desiredLiquid, true)
                 && tank.fill(offered, FluidAction.SIMULATE) == offered.getAmount())
             {
                 tank.fill(offered, FluidAction.EXECUTE);
@@ -404,7 +404,7 @@ public class FluidUtil
             {
                 if (FluidUtil.isFilledContainer(slotItem) && slotItem.getCount() == 1)
                 {
-                    IFluidHandlerItem handlerItem = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(slotItem).orElse(null);
+                    IFluidHandlerItem handlerItem = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(slotItem).orElse(null);
                     if (handlerItem != null)
                     {
                         int used = tank.fill(new FluidStack(desiredLiquid, amountOffered), FluidAction.SIMULATE);
@@ -442,8 +442,8 @@ public class FluidUtil
             return GCItemData.variant(var4) == ItemCanisterGeneric.EMPTY || (var4.getItem() == canisterType && GCItemData.variant(var4) > 1);
         }
 
-        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
-        FluidStack containedFluid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        IFluidHandlerItem handler = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
+        FluidStack containedFluid = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).orElse(null);
 
         if (handler != null)
         {
@@ -493,7 +493,7 @@ public class FluidUtil
             return true;
         }
 
-        return fluidsSame(net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null), targetFluid);
+        return fluidsSame(micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).orElse(null), targetFluid);
     }
 
     /**
@@ -513,7 +513,7 @@ public class FluidUtil
         {
             container = container.copy();
             container.setCount(1);
-            IFluidHandlerItem fluidHandler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
+            IFluidHandlerItem fluidHandler = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(container).orElse(null);
             if (fluidHandler != null)
             {
                 FluidStack drain = fluidHandler.drain(Integer.MAX_VALUE, FluidAction.SIMULATE);
@@ -605,8 +605,8 @@ public class FluidUtil
             return true;
         }
 
-        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
-        FluidStack containedFluid = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).orElse(null);
+        IFluidHandlerItem handler = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(var4).orElse(null);
+        FluidStack containedFluid = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).orElse(null);
         return handler != null && (containedFluid == null || containedFluid.getAmount() == 0);
     }
 
@@ -631,7 +631,7 @@ public class FluidUtil
      */
     public static boolean isFilledContainer(ItemStack var4)
     {
-        if (!net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(var4).isPresent())
+        if (!micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(var4).isPresent())
         {
             return false;
         }
@@ -639,7 +639,7 @@ public class FluidUtil
         {
             return GCItemData.variant(var4) < ItemCanisterGeneric.EMPTY;
         }
-        return net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(var4).isPresent();
+        return micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(var4).isPresent();
     }
 
     /**
@@ -675,7 +675,7 @@ public class FluidUtil
             return contents.isEmpty() ? null : contents;
         }
 
-        return net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(container).orElse(null);
+        return micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidContained(container).orElse(null);
     }
 
     /**
@@ -688,7 +688,7 @@ public class FluidUtil
     public static boolean isValidContainer(ItemStack slotItem)
     {
         return slotItem != null && slotItem.getCount() == 1
-            && (slotItem.getItem() instanceof ItemCanisterGeneric || slotItem.getItem() instanceof ItemBucketGC || net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(slotItem).isPresent());
+            && (slotItem.getItem() instanceof ItemCanisterGeneric || slotItem.getItem() instanceof ItemBucketGC || micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(slotItem).isPresent());
     }
 
     /**
@@ -700,7 +700,7 @@ public class FluidUtil
      */
     public static ItemStack getUsedContainer(ItemStack container)
     {
-        IFluidHandlerItem handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
+        IFluidHandlerItem handler = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(container).orElse(null);
         if (FluidUtil.isBucket(container) && handler != null)
         {
             return new ItemStack(Items.BUCKET, container.getCount());
@@ -738,7 +738,7 @@ public class FluidUtil
             return false;
         }
 
-        IFluidHandlerItem handlerItem = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(container).orElse(null);
+        IFluidHandlerItem handlerItem = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFluidHandler(container).orElse(null);
         if (handlerItem != null)
         {
             if (container.getItem() == Items.BUCKET)
@@ -797,13 +797,13 @@ public class FluidUtil
         // armor slots!)-------
         IItemHandler playerInventory = new PlayerMainInvWrapper(player.getInventory());
 
-        FluidActionResult fillResult = net.neoforged.neoforge.fluids.FluidUtil.tryFillContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
+        FluidActionResult fillResult = micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.tryFillContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
         if (fillResult.isSuccess())
         {
             return fillResult;
         } else
         {
-            return net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
+            return micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.tryEmptyContainerAndStow(container, fluidHandler, playerInventory, Integer.MAX_VALUE, player, true);
         }
     }
 
@@ -836,7 +836,7 @@ public class FluidUtil
             return FluidActionResult.FAILURE;
         }
         ItemBucketGC customBucket = ItemBucketGC.getBucketForFluid(available.getFluid());
-        ItemStack filled = customBucket == null ? net.neoforged.neoforge.fluids.FluidUtil.getFilledBucket(available) : new ItemStack(customBucket);
+        ItemStack filled = customBucket == null ? micdoodle8.mods.galacticraft.core.compat.transfer.fluids.FluidUtil.getFilledBucket(available) : new ItemStack(customBucket);
         if (filled.isEmpty())
         {
             return FluidActionResult.FAILURE;

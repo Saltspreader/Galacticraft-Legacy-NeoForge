@@ -7,7 +7,7 @@
 
 package micdoodle8.mods.galacticraft.api.prefab.entity;
 
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import io.netty.buffer.ByteBuf;

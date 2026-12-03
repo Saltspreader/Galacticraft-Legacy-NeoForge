@@ -30,7 +30,7 @@ import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import micdoodle8.mods.galacticraft.core.compat.transfer.energy.IEnergyStorage;
 
 //import buildcraft.api.power.PowerHandler.Type;
 

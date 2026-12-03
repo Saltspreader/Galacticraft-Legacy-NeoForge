@@ -59,7 +59,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.Event;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 
 /**
  * Do not include this prefab class in your released mod download.

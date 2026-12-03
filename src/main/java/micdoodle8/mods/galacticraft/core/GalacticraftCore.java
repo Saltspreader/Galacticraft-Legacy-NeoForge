@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.core;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import micdoodle8.mods.galacticraft.planets.mars.tile.TileEntityCryogenicChamber;
 
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -300,7 +301,7 @@ public class GalacticraftCore
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, this::onServerStop);
         modBus.addListener(ModConfigEvent.Loading.class, EnergyConfigHandler::loadConfig);
         modBus.addListener(ModConfigEvent.Reloading.class, EnergyConfigHandler::loadConfig);
-        container.registerConfig(ModConfig.Type.COMMON, EnergyConfigHandler.SPEC, "galacticraft-energy.toml");
+        container.registerConfig(ModConfig.Type.STARTUP, EnergyConfigHandler.SPEC, "galacticraft-energy.toml");
         packetPipeline = GalacticraftChannelHandler.init(modBus);
         ConnectionEvents.register();
         registerCoreGameScreens();
@@ -351,6 +352,15 @@ public class GalacticraftCore
         BlockGrating.register(modBus);
         GCMachineMenus.register(modBus);
         NeoForge.EVENT_BUS.addListener(PlayerWakeUpEvent.class, EventHandlerMars::onPlayerWakeUp);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent.class, event -> {
+            var sleeper = event.getEntity();
+            sleeper.getSleepingPos().ifPresent(pos -> {
+                if (sleeper.level().getBlockEntity(pos) instanceof TileEntityCryogenicChamber)
+                {
+                    event.setContinueSleeping(true);
+                }
+            });
+        });
         GCEntityTypes.register(modBus);
         GCSounds.register(modBus);
         CanisterRecipes.register(modBus);
@@ -385,8 +395,7 @@ public class GalacticraftCore
             OverlayLaunchCountdown.register();
             OverlayLander.register();
             micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlaySubmergedFluid.register();
-            FMLClientSetupEvent.getBus(modBus)
-                .addListener(event -> event.enqueueWork(GCMachineScreens::register));
+            modBus.addListener(RegisterMenuScreensEvent.class, GCMachineScreens::register);
             RenderLander.register();
             RenderMeteor.register();
             RenderFlag.register();

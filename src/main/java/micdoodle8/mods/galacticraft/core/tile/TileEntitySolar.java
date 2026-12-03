@@ -442,7 +442,6 @@ public class TileEntitySolar extends TileBaseUniversalElectricalSource implement
         return this.byIndex();
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         if (this.renderAABB == null)

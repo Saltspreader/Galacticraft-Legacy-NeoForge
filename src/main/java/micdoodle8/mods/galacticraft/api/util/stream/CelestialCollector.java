@@ -13,13 +13,12 @@ import java.util.stream.Collector;
 import micdoodle8.mods.galacticraft.api.galaxies.CelestialObject;
 import micdoodle8.mods.galacticraft.core.util.list.CelestialList;
 
-import lombok.experimental.UtilityClass;
-
 import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 
-@UtilityClass
 public final class CelestialCollector
 {
+    private CelestialCollector() {}
+
     static final Set<Collector.Characteristics> CH_ID = from(IDENTITY_FINISH);
 
     static final Set<Collector.Characteristics> from(Collector.Characteristics... arr)

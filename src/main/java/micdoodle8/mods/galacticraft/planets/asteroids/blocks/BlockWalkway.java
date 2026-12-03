@@ -215,7 +215,7 @@ public class BlockWalkway extends BlockTransmitter implements EntityBlock, IShif
     @Override
     public BlockState connectedState(BlockState state, BlockGetter worldIn, BlockPos pos)
     {
-        Object[] connectable = new Object[Direction.valuesView().size()];
+        Object[] connectable = new Object[Direction.values().length];
 
         BlockEntity tileEntity = null;
 

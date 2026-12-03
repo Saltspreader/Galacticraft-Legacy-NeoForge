@@ -59,8 +59,11 @@ final class CelestialTextureRenderer
 
     static void register()
     {
-        RenderPipelines.PIPELINES_BY_LOCATION.put(PLANET.getLocation(), PLANET);
-        RenderPipelines.PIPELINES_BY_LOCATION.put(SUN.getLocation(), SUN);
+        micdoodle8.mods.galacticraft.core.GalacticraftCore.modEventBus().addListener(
+                net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent.class, event -> {
+                    event.registerPipeline(PLANET);
+                    event.registerPipeline(SUN);
+                });
     }
 
     static void draw(RenderTarget output, Matrix4f transform, Identifier sprite, float size, float distance)

@@ -26,7 +26,7 @@ import net.minecraft.world.level.Level;
 
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 
 
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3;

@@ -52,7 +52,6 @@ public class TileEntityCryogenicChamber extends TileEntityMulti implements IMult
         super(GCBlockEntities.CRYOGENIC_CHAMBER.get(), pos, state);
     }
 
-    @Override
     public AABB getRenderBoundingBox()
     {
         return new AABB(getBlockPos().getX() - 1, getBlockPos().getY(), getBlockPos().getZ() - 1, getBlockPos().getX() + 2, getBlockPos().getY() + 3, getBlockPos().getZ() + 2);
@@ -77,10 +76,11 @@ public class TileEntityCryogenicChamber extends TileEntityMulti implements IMult
             player.sendSystemMessage(Component.literal(GCCoreUtil.translateWithFormat("gui.cryogenic.chat.cant_use", cooldown / 20)));
             return false;
         }
-        if (!player.startSleeping(this.getBlockPos()))
-        {
-            return false;
-        }
+        // Vanilla 26.3 only starts sleep on AbstractBedBlock. The chamber is a multiblock machine.
+        player.stopRiding();
+        player.setPose(net.minecraft.world.entity.Pose.SLEEPING);
+        player.setSleepingPos(this.getBlockPos());
+        player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
         this.setOccupied(true);
         BlockPos pos = this.getBlockPos();
         player.connection.teleport(pos.getX() + 0.5, pos.getY() + 1.9, pos.getZ() + 0.5, player.getYRot(), player.getXRot());
