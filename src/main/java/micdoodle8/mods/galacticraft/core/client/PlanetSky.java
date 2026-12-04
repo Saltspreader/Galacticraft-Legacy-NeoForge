@@ -33,8 +33,6 @@ public final class PlanetSky
     private static final Identifier EARTH = texture("textures/gui/celestialbodies/earth.png");
     private static final Identifier MARS_SUN = texture("textures/gui/planets/atmosphericsun.png");
     private static final Identifier ASTEROID_SUN = texture("textures/gui/planets/orbitalsun.png");
-    private static final Vector3f VENUS_DAY = new Vector3f(1F, 207F / 255F, 81F / 255F);
-    private static final Vector3f VENUS_NIGHT = new Vector3f(118F / 255F, 89F / 255F, 21F / 255F);
 
     private boolean renderCelestialTexture;
     private Profile profile;
@@ -84,7 +82,7 @@ public final class PlanetSky
         this.earthAngle = this.profile == Profile.MOON
             ? (float) (level.getRespawnData().pos().getZ() - state.cameraRenderState.pos.z()) * 0.01F : 0F;
         sky.starBrightness = this.profile == Profile.ASTEROIDS ? 0.7F : starBrightness(this.sunAngle, this.profile != Profile.MOON);
-        sky.starAngle = this.profile == Profile.VENUS ? -this.sunAngle : this.sunAngle;
+        sky.starAngle = this.sunAngle;
         sky.rainBrightness = 0F;
         sky.shouldRenderDarkDisc = this.profile != Profile.ASTEROIDS && state.cameraRenderState.pos.y() < 44D;
         state.cloudColor = 0;
@@ -93,17 +91,9 @@ public final class PlanetSky
             float daylight = 1F - sky.starBrightness;
             sky.skyColor = new Vector3f(154F / 255F, 114F / 255F, 66F / 255F).mul(daylight);
         }
-        else if (this.profile == Profile.VENUS)
-        {
-            sky.skyColor = new Vector3f(VENUS_DAY).lerp(VENUS_NIGHT, sky.starBrightness);
-        }
         else if (this.profile == Profile.ASTEROIDS)
         {
             sky.skyColor = new Vector3f();
-        }
-        if (this.profile == Profile.VENUS)
-        {
-            return;
         }
         this.renderCelestialTexture = true;
     }
@@ -145,7 +135,6 @@ public final class PlanetSky
     {
         MOON(GCDimensions.MOON, ASTEROID_SUN, 20F),
         MARS(GCPlanetDimensions.MARS, MARS_SUN, 14F),
-        VENUS(GCPlanetDimensions.VENUS, null, 0F),
         ASTEROIDS(GCPlanetDimensions.ASTEROIDS, ASTEROID_SUN, 17.5F / 1.375F / 1.2F);
 
         private final ResourceKey<Level> dimension;

@@ -30,7 +30,8 @@ final class VenusWeather
     static void register()
     {
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> {
-            if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(GCPlanetDimensions.VENUS))
+            if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(GCPlanetDimensions.VENUS)
+                && level.tickRateManager().runsNormally())
             {
                 STORMS.computeIfAbsent(level, Storm::new).tick(level);
             }
@@ -44,15 +45,13 @@ final class VenusWeather
 
     private static final class Storm
     {
-        private boolean raining;
         private int intensityTime;
         private float target;
         private float intensity;
 
         Storm(ServerLevel level)
         {
-            this.raining = level.getWeatherData().isRaining();
-            this.intensity = Mth.clamp(level.getRainLevel(1F), 0F, 0.6F);
+            this.intensity = level.getWeatherData().isRaining() ? 0.25F : 0F;
         }
 
         void tick(ServerLevel level)
@@ -61,14 +60,13 @@ final class VenusWeather
             var random = level.getRandom();
             boolean wet = weather.isRaining();
             if (level.getGameRules().get(GameRules.ADVANCE_WEATHER) && weather.getClearWeatherTime() == 0
-                && (wet != this.raining || weather.getRainTime() > (wet ? 4599 : 2999)))
+                && (weather.getRainTime() == 0 || weather.getRainTime() > (wet ? 4599 : 2999)))
             {
                 weather.setRainTime(1000 + random.nextInt(wet ? 3600 : 2000));
             }
-            this.raining = wet;
             if (--this.intensityTime <= 0)
             {
-                this.target = 0.15F + random.nextFloat() * 0.45F;
+                this.target = 0.25F + random.nextFloat() * 0.35F;
                 this.intensityTime = 100 + random.nextInt(200);
             }
 

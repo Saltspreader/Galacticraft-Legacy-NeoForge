@@ -38,7 +38,7 @@ public final class GCWorldProperties
     private static final Profile STANDARD = new Profile(0F, 0.05F, 24000, 1F);
     private static final Profile MOON = new Profile(0.062F, 0.005F, 192000, 0.18F);
     private static final Profile MARS = new Profile(0.058F, 0.015F, 24660, 0.38F);
-    private static final Profile VENUS = new Profile(0.0375F, 0.0275F, 720000, 0.38F);
+    private static final Profile VENUS = new Profile(0.0375F, 0.0275F, 24000, 0.38F);
     private static final Profile ASTEROIDS = new Profile(0.072F, 0.002F, 0, 0.1F);
     private static final Profile ORBIT = new Profile(0.075F, 0.005F, 24000, 0.4F);
 

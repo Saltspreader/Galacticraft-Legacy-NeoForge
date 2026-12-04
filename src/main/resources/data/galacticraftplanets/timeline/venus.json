@@ -1,60 +1,60 @@
 {
   "clock": "galacticraftplanets:venus",
-  "period_ticks": 720000,
+  "period_ticks": 24000,
   "time_markers": {
     "minecraft:day": {
       "show_in_commands": true,
-      "ticks": 30015
+      "ticks": 1000
     },
     "minecraft:noon": {
       "show_in_commands": true,
-      "ticks": 180000
+      "ticks": 6000
     },
     "minecraft:night": {
       "show_in_commands": true,
-      "ticks": 390015
+      "ticks": 13000
     },
     "minecraft:midnight": {
       "show_in_commands": true,
-      "ticks": 540000
+      "ticks": 18000
     },
     "minecraft:wake_up_from_sleep": 0
   },
   "tracks": {
     "minecraft:visual/sky_color": {
       "keyframes": [
-        { "ticks": 4000, "value": "#ffffff" },
-        { "ticks": 356000, "value": "#ffffff" },
-        { "ticks": 410102, "value": "#181218" },
-        { "ticks": 669898, "value": "#181218" }
+        { "ticks": 133, "value": "#ffffff" },
+        { "ticks": 11867, "value": "#ffffff" },
+        { "ticks": 13670, "value": "#181218" },
+        { "ticks": 22330, "value": "#181218" }
       ],
       "modifier": "multiply"
     },
     "minecraft:visual/fog_color": {
       "keyframes": [
-        { "ticks": 4000, "value": "#ffffff" },
-        { "ticks": 356000, "value": "#ffffff" },
-        { "ticks": 410102, "value": "#19151b" },
-        { "ticks": 669898, "value": "#19151b" }
+        { "ticks": 133, "value": "#ffffff" },
+        { "ticks": 11867, "value": "#ffffff" },
+        { "ticks": 13670, "value": "#19151b" },
+        { "ticks": 22330, "value": "#19151b" }
       ],
       "modifier": "multiply"
     },
     "minecraft:visual/sky_light_factor": {
       "keyframes": [
         {
-          "ticks": 4000,
+          "ticks": 133,
           "value": 1.0
         },
         {
-          "ticks": 356000,
+          "ticks": 11867,
           "value": 1.0
         },
         {
-          "ticks": 410102,
+          "ticks": 13670,
           "value": 0.24
         },
         {
-          "ticks": 669898,
+          "ticks": 22330,
           "value": 0.24
         }
       ],
@@ -63,11 +63,11 @@
     "minecraft:visual/sun_angle": {
       "keyframes": [
         {
-          "ticks": 180000,
+          "ticks": 6000,
           "value": 0
         },
         {
-          "ticks": 180000,
+          "ticks": 6000,
           "value": 360
         }
       ],
@@ -83,11 +83,11 @@
     "minecraft:visual/moon_angle": {
       "keyframes": [
         {
-          "ticks": 180000,
+          "ticks": 6000,
           "value": 540
         },
         {
-          "ticks": 180000,
+          "ticks": 6000,
           "value": 180
         }
       ],
@@ -103,11 +103,11 @@
     "minecraft:visual/star_angle": {
       "keyframes": [
         {
-          "ticks": 180000,
+          "ticks": 6000,
           "value": 360
         },
         {
-          "ticks": 180000,
+          "ticks": 6000,
           "value": 0
         }
       ],
@@ -123,19 +123,19 @@
     "minecraft:gameplay/sky_light_level": {
       "keyframes": [
         {
-          "ticks": 4000,
+          "ticks": 133,
           "value": 1.0
         },
         {
-          "ticks": 356000,
+          "ticks": 11867,
           "value": 1.0
         },
         {
-          "ticks": 410102,
+          "ticks": 13670,
           "value": 0.26666668
         },
         {
-          "ticks": 669898,
+          "ticks": 22330,
           "value": 0.26666668
         }
       ],
@@ -148,15 +148,15 @@
           "value": 0.3
         },
         {
-          "ticks": 180000,
+          "ticks": 6000,
           "value": 0.3
         },
         {
-          "ticks": 360000,
+          "ticks": 12000,
           "value": 0.3
         },
         {
-          "ticks": 540000,
+          "ticks": 18000,
           "value": 0.8
         }
       ],
