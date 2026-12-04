@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.google.common.base.CaseFormat;
+import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -107,7 +108,6 @@ public final class RecipeItemTags
         case "dyeOrange" -> addItem(result, Items.DYE.pick(DyeColor.ORANGE));
         case "dyeRed" -> addItem(result, Items.DYE.pick(DyeColor.RED));
         case "dyeYellow" -> addItem(result, Items.DYE.pick(DyeColor.YELLOW));
-        case "ingotCopper" -> addItem(result, Items.COPPER_INGOT);
         case "leather" -> addItem(result, Items.LEATHER);
         case "oreCoal" -> { addItem(result, Items.COAL_ORE); addItem(result, Items.DEEPSLATE_COAL_ORE); }
         case "oreDiamond" -> { addItem(result, Items.DIAMOND_ORE); addItem(result, Items.DEEPSLATE_DIAMOND_ORE); }
@@ -122,7 +122,23 @@ public final class RecipeItemTags
         case "charcoal", "itemCharcoal" -> addItem(result, Items.CHARCOAL);
         default -> { }
         }
+        if (isCopperIngotName(name))
+        {
+            if (ConfigManagerCore.canUseVanillaCopper)
+            {
+                addItem(result, Items.COPPER_INGOT);
+            }
+            else
+            {
+                result.removeIf(stack -> stack.is(Items.COPPER_INGOT));
+            }
+        }
         return result;
+    }
+
+    public static boolean isCopperIngotName(String name)
+    {
+        return name.equals("ingotCopper") || name.equals("c:ingots/copper") || name.equals("forge:ingots/copper");
     }
 
     private static void addTag(NonNullList<ItemStack> entries, Identifier id)

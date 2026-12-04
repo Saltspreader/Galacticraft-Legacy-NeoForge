@@ -50,9 +50,10 @@ public class ShapelessOreRecipeGC implements IRecipeUpdatable
             } else if (in instanceof Block)
             {
                 input.add(new ItemStack((Block) in));
-            } else if (in instanceof String)
+            } else if (in instanceof String name)
             {
-                input.add(RecipeItemTags.getOres((String) in));
+                // Copper alternatives depend on the loaded tags and the server's config.
+                input.add(RecipeItemTags.isCopperIngotName(name) ? name : RecipeItemTags.getOres(name));
             } else
             {
                 StringBuilder ret = new StringBuilder("Invalid compressor shapeless ore recipe: ");
@@ -88,7 +89,7 @@ public class ShapelessOreRecipeGC implements IRecipeUpdatable
     @Override
     public boolean matches(CraftingContainer var1, Level world)
     {
-        List<Object> required = new LinkedList<>(input);
+        List<Object> required = new LinkedList<>(getInput());
 
         for (int x = 0; x < var1.getContainerSize(); x++)
         {
@@ -138,7 +139,7 @@ public class ShapelessOreRecipeGC implements IRecipeUpdatable
     @SuppressWarnings("unchecked")
     public boolean matches(List<ItemStack> var1)
     {
-        List<Object> required = new LinkedList<>(input);
+        List<Object> required = new LinkedList<>(getInput());
 
         for (ItemStack slot : var1)
         {
@@ -185,7 +186,17 @@ public class ShapelessOreRecipeGC implements IRecipeUpdatable
 
     public ArrayList<Object> getInput()
     {
-        return this.input;
+        ArrayList<Object> resolved = new ArrayList<>(this.input.size());
+        for (Object ingredient : this.input)
+        {
+            resolved.add(resolveIngredient(ingredient));
+        }
+        return resolved;
+    }
+
+    private static Object resolveIngredient(Object ingredient)
+    {
+        return ingredient instanceof String name ? RecipeItemTags.getOres(name) : ingredient;
     }
 
     @Override
@@ -193,7 +204,7 @@ public class ShapelessOreRecipeGC implements IRecipeUpdatable
     {
         for (int i = 0; i < this.input.size(); i++)
         {
-            Object test = this.input.get(i);
+            Object test = resolveIngredient(this.input.get(i));
             if (test instanceof ItemStack && GCItemData.sameItemAndMetadata(inputA, (ItemStack) test) && RecipeUtil.areItemStackTagsEqual(inputA, (ItemStack) test))
             {
                 this.input.set(i, inputB);
@@ -209,7 +220,7 @@ public class ShapelessOreRecipeGC implements IRecipeUpdatable
     {
         for (int i = 0; i < this.input.size(); i++)
         {
-            Object test = this.input.get(i);
+            Object test = resolveIngredient(this.input.get(i));
             if (test instanceof List<?> && itemListContains((List<?>) test, inputB))
             {
                 this.input.set(i, inputB);

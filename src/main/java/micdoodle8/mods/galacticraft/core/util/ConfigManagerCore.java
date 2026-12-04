@@ -52,6 +52,7 @@ public class ConfigManagerCore
     public static boolean                    enableSealerEdgeChecks;
     public static boolean                    disableLander;
     public static boolean                    recipesRequireGCAdvancedMetals = true;
+    public static boolean                    canUseVanillaCopper;
     public static boolean                    allowLiquidGratings = true;
 
     // DIMENSIONS
@@ -343,6 +344,9 @@ public class ConfigManagerCore
         otherModsSilicon = values.getString(Constants.CONFIG_CATEGORY_COMPATIBILITY, "OreDict name of other mod's silicon", "itemSilicon",
             "Use an item tag such as c:gems/silicon, or keep the legacy ore name. Use an unused tag name to disable.");
 
+        canUseVanillaCopper = values.getBoolean(Constants.CONFIG_CATEGORY_COMPATIBILITY, "Can Use Vanilla Copper", false,
+            "Allow vanilla copper ingots in Galacticraft copper recipes. Copper ingots from other mods are unaffected.");
+
         recipesRequireGCAdvancedMetals = values.getBoolean(Constants.CONFIG_CATEGORY_COMPATIBILITY, "Must use GC's own space metals in recipes", true,
             "Should normally be true. If you set this to false, in a modpack with other mods with the same metals, players may be able to craft advanced GC items without travelling to Moon, Mars, Asteroids etc.");
 
@@ -513,6 +517,7 @@ public class ConfigManagerCore
         modeFlags += ConfigManagerCore.recipesRequireGCAdvancedMetals ? 16 : 0;
         modeFlags += ConfigManagerCore.challengeRecipes ? 32 : 0;
         modeFlags += ConfigManagerCore.allowLiquidGratings ? 64 : 0;
+        modeFlags += ConfigManagerCore.canUseVanillaCopper ? 128 : 0;
         returnList.add(modeFlags);
         returnList.add(ConfigManagerCore.dungeonBossHealthMod);
         returnList.add(ConfigManagerCore.suffocationDamage);
@@ -540,6 +545,7 @@ public class ConfigManagerCore
         ConfigManagerCore.recipesRequireGCAdvancedMetals = (modeFlag & 16) != 0;
         ConfigManagerCore.challengeRecipes = (modeFlag & 32) != 0;
         ConfigManagerCore.allowLiquidGratings = (modeFlag & 64) != 0;
+        ConfigManagerCore.canUseVanillaCopper = (modeFlag & 128) != 0;
         ConfigManagerCore.dungeonBossHealthMod = (Double) configs.get(dataCount++);
         ConfigManagerCore.suffocationDamage = (Integer) configs.get(dataCount++);
         ConfigManagerCore.suffocationCooldown = (Integer) configs.get(dataCount++);
