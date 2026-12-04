@@ -90,6 +90,11 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
             }
             transform = this.inventoryTransform(animated);
         }
+        else if (context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
+        {
+            // Mirror the grip around the hand origin, keeping the mesh winding intact.
+            transform.scaleLocal(-1F, 1F, 1F).scale(-1F, 1F, 1F).translateLocal(1F, 0F, 0F);
+        }
         state.appendModelIdentityElement(this);
         var layer = state.newLayer();
         layer.setUsesBlockLight(false);
@@ -138,7 +143,7 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
         if (cameraTransformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
         {
             Vector3f trans = new Vector3f(0.5F, -3.2F, -2.6F);
-            Matrix4f ret = new Matrix4f();
+            Matrix4f ret = new Matrix4f().translation(0F, 0.28F, 0F);
             ret.rotateXYZ(0.0F, (float) Math.toRadians(45), 0.0F);
             ret.scale(0.5F);
             ret.rotateX(Constants.halfPI);

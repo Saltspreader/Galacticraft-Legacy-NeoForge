@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -354,7 +355,7 @@ public class ConfigManagerCore
             "Default Map key on first Galacticraft run only. After first run, change keys by Minecraft in-game Controls menu.  Valid settings: KEY_ followed by 0-9 or A-Z.");
         keyOverrideMapI = parseKeyValue(keyOverrideMap);
 
-        keyOverrideFuelLevel = values.getString(Constants.CONFIG_CATEGORY_KEYS, "Open Rocket GUI", "KEY_G",
+        keyOverrideFuelLevel = values.getString(Constants.CONFIG_CATEGORY_KEYS, "Open Rocket GUI", "KEY_F",
             "Default Rocket/Fuel key on first Galacticraft run only. After first run, change keys by Minecraft in-game Controls menu.  Valid settings: KEY_ followed by 0-9 or A-Z.");
         keyOverrideFuelLevelI = parseKeyValue(keyOverrideFuelLevel);
 
@@ -603,10 +604,17 @@ public class ConfigManagerCore
         if (key.length() == 5 && key.startsWith("KEY_"))
         {
             char code = key.charAt(4);
-            if ((code >= 'A' && code <= 'Z') || (code >= '0' && code <= '9'))
+            if (code >= 'A' && code <= 'Z')
             {
-                // GLFW uses these ASCII values for letter and digit key codes.
-                return code;
+                return InputConstants.KEY_A + code - 'A';
+            }
+            if (code >= '1' && code <= '9')
+            {
+                return InputConstants.KEY_1 + code - '1';
+            }
+            if (code == '0')
+            {
+                return InputConstants.KEY_0;
             }
         }
 

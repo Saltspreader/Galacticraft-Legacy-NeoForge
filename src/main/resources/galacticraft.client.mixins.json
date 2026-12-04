@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8.7",
   "package": "micdoodle8.mods.galacticraft.core.client.mixin",
-  "client": ["CameraMixin"],
+  "client": ["CameraMixin", "PlayerModelMixin"],
   "injectors": {
     "defaultRequire": 1
   }

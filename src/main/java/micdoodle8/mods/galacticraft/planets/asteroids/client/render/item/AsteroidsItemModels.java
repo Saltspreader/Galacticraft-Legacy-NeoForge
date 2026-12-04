@@ -305,9 +305,10 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
             float xTran = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? -0.275F : 0.5F;
             float yTran = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? 0.925F : 0.05F;
             float zTran = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? 0.2F : -0.2F;
-            int xRot = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? -180 : 0;
-            int yRot = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? 75 : 45;
-            Matrix4f ret = new Matrix4f();
+            boolean left = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
+            int xRot = left ? -180 : 0;
+            int yRot = left ? 75 : 45;
+            Matrix4f ret = new Matrix4f().translation(left ? -0.20F : 0.20F, 0F, 0F);
             ret.rotateXYZ((float) Math.toRadians(xRot), (float) Math.toRadians(yRot), 0.0F);
             ret.scale(1.6F);
             ret.translate(xTran, yTran, zTran);

@@ -42,6 +42,7 @@ public final class KeyHandlerClient
     public static void register()
     {
         GalacticraftCore.modEventBus().addListener(RegisterKeyMappingsEvent.class, KeyHandlerClient::registerMappings);
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Pre.class, event -> handleVehicleInventory());
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> tick());
     }
 
@@ -61,6 +62,33 @@ public final class KeyHandlerClient
         return configured == 0 ? fallback : configured;
     }
 
+    private static void handleVehicleInventory()
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        LocalPlayer player = minecraft.player;
+        if (player == null || minecraft.gui.screen() != null || minecraft.gui.overlay() != null
+            || openFuelGui == null || !openFuelGui.consumeClick())
+        {
+            return;
+        }
+
+        var vehicle = player.getVehicle();
+        if (vehicle instanceof EntitySpaceshipBase || vehicle instanceof EntityBuggy)
+        {
+            KeyMapping swap = minecraft.options.keySwapOffhand;
+            if (openFuelGui.same(swap))
+            {
+                // Both actions default to F. Give the vehicle inventory priority while mounted.
+                while (swap.consumeClick())
+                {
+                    // Discard queued hand swaps before vanilla processes them.
+                }
+            }
+            GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(EnumSimplePacket.S_OPEN_FUEL_GUI,
+                GCCoreUtil.getDimensionID(player.level()), new Object[] {PlayerUtil.getName(player)}));
+        }
+    }
+
     private static void tick()
     {
         Minecraft minecraft = Minecraft.getInstance();
@@ -76,11 +104,6 @@ public final class KeyHandlerClient
         {
             minecraft.gui.setScreen(new GuiCelestialSelection(true, null, true));
             return;
-        }
-        if (openFuelGui.consumeClick() && (vehicle instanceof EntitySpaceshipBase || vehicle instanceof EntityBuggy))
-        {
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(EnumSimplePacket.S_OPEN_FUEL_GUI,
-                    dimensionId, new Object[] {PlayerUtil.getName(player)}));
         }
         if (toggleAdvGoggles.consumeClick())
         {
