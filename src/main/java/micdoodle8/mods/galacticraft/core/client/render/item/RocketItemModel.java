@@ -90,10 +90,11 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
             }
             transform = this.inventoryTransform(animated);
         }
-        else if (context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
+        else if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
         {
-            // Mirror the grip around the hand origin, keeping the mesh winding intact.
-            transform.scaleLocal(-1F, 1F, 1F).scale(-1F, 1F, 1F).translateLocal(1F, 0F, 0F);
+            // Positive hand-space Z points down with the raised-arm carry pose.
+            transform.translateLocal(0F, 0F, 0.14F);
+            ItemModelTransforms.mirrorHandGrip(transform, context);
         }
         state.appendModelIdentityElement(this);
         var layer = state.newLayer();
@@ -143,13 +144,13 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
         if (cameraTransformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
         {
             Vector3f trans = new Vector3f(0.5F, -3.2F, -2.6F);
-            Matrix4f ret = new Matrix4f().translation(0F, 0.28F, 0F);
+            Matrix4f ret = new Matrix4f().translation(0.14F, 0.48F, -0.15F);
             ret.rotateXYZ(0.0F, (float) Math.toRadians(45), 0.0F);
             ret.scale(0.5F);
             ret.rotateX(Constants.halfPI);
             ret.rotateZ(-0.65F);
             ret.translate(trans);
-            return ret;
+            return ItemModelTransforms.mirrorHandGrip(ret, cameraTransformType);
         }
 
         if (cameraTransformType == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || cameraTransformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)

@@ -302,18 +302,12 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
 
         if (cameraTransformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
         {
-            float xTran = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? -0.275F : 0.5F;
-            float yTran = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? 0.925F : 0.05F;
-            float zTran = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? 0.2F : -0.2F;
-            boolean left = cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
-            int xRot = left ? -180 : 0;
-            int yRot = left ? 75 : 45;
-            Matrix4f ret = new Matrix4f().translation(left ? -0.20F : 0.20F, 0F, 0F);
-            ret.rotateXYZ((float) Math.toRadians(xRot), (float) Math.toRadians(yRot), 0.0F);
-            ret.scale(1.6F);
-            ret.translate(xTran, yTran, zTran);
-            ret.rotateY((float) (-Math.PI / 1.2F));
-            return ret;
+            Matrix4f ret = new Matrix4f().translation(0.49F, 0F, 0F)
+                .rotateY((float) Math.toRadians(45))
+                .translate(0.8F, 0.08F, -0.32F)
+                .scale(1.08F)
+                .rotateY((float) Math.toRadians(-150));
+            return ItemModelTransforms.mirrorHandGrip(ret, cameraTransformType);
         }
 
         if (cameraTransformType == ItemDisplayContext.GROUND)
@@ -372,7 +366,7 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
             ret.translate(trans);
             ret.rotateX((float) -(Math.PI / 2.0F));
             ret.rotateZ((float) (Math.PI));
-            return ret;
+            return ItemModelTransforms.mirrorHandGrip(ret, cameraTransformType);
         }
 
         if (cameraTransformType == ItemDisplayContext.GROUND)

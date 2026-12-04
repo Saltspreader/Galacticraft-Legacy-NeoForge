@@ -1,6 +1,8 @@
 package micdoodle8.mods.galacticraft.core.client.mixin;
 
+import micdoodle8.mods.galacticraft.core.items.ItemBuggy;
 import micdoodle8.mods.galacticraft.core.items.ItemTier1Rocket;
+import micdoodle8.mods.galacticraft.planets.asteroids.items.ItemAstroMiner;
 import micdoodle8.mods.galacticraft.planets.asteroids.items.ItemTier3Rocket;
 import micdoodle8.mods.galacticraft.planets.mars.items.ItemTier2Rocket;
 import net.minecraft.client.model.player.PlayerModel;
@@ -17,11 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class PlayerModelMixin
 {
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("TAIL"), remap = false)
-    private void galacticraft$carryRocket(AvatarRenderState state, CallbackInfo callback)
+    private void galacticraft$carryVehicle(AvatarRenderState state, CallbackInfo callback)
     {
-        boolean holdingRocket = !state.rightHandItemState.isEmpty() && galacticraft$isRocket(state.rightHandItemStack.getItem())
-            || !state.leftHandItemState.isEmpty() && galacticraft$isRocket(state.leftHandItemStack.getItem());
-        if (!holdingRocket || state.isUsingItem || state.isFallFlying || state.swimAmount > 0F)
+        boolean holdingVehicle = !state.rightHandItemState.isEmpty() && galacticraft$usesVehicleCarryPose(state.rightHandItemStack.getItem())
+            || !state.leftHandItemState.isEmpty() && galacticraft$usesVehicleCarryPose(state.leftHandItemStack.getItem());
+        if (!holdingVehicle || state.isUsingItem || state.isFallFlying || state.swimAmount > 0F)
         {
             return;
         }
@@ -32,8 +34,9 @@ abstract class PlayerModelMixin
     }
 
     @Unique
-    private static boolean galacticraft$isRocket(Item item)
+    private static boolean galacticraft$usesVehicleCarryPose(Item item)
     {
-        return item instanceof ItemTier1Rocket || item instanceof ItemTier2Rocket || item instanceof ItemTier3Rocket;
+        return item instanceof ItemTier1Rocket || item instanceof ItemTier2Rocket || item instanceof ItemTier3Rocket
+            || item instanceof ItemBuggy || item instanceof ItemAstroMiner;
     }
 }

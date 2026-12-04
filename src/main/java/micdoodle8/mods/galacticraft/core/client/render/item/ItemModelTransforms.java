@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.client.render.item;
 
+import net.minecraft.world.item.ItemDisplayContext;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
@@ -16,6 +17,16 @@ public final class ItemModelTransforms
 {
     private ItemModelTransforms()
     {
+    }
+
+    public static Matrix4f mirrorHandGrip(Matrix4f transform, ItemDisplayContext context)
+    {
+        if (context.leftHand())
+        {
+            // The item layer subtracts half a block before applying the grip transform.
+            transform.scaleLocal(-1F, 1F, 1F).scale(-1F, 1F, 1F).translateLocal(1F, 0F, 0F);
+        }
+        return transform;
     }
 
     public static Matrix4f fitGui(Vector3fc[] extents, Matrix4fc rotation)
