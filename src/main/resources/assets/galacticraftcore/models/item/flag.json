@@ -4,7 +4,8 @@
   "flip_v": true,
   "automatic_culling": false,
   "textures": {
-    "particle": "galacticraftcore:model/flag0"
+    "diffuse": "galacticraftcore:model/flag0",
+    "particle": "#diffuse"
   },
   "display": {
     "gui": { "rotation": [29, -45, 0], "translation": [-0.9, -6.4, 0], "scale": [0.25, 0.25, 0.25] },

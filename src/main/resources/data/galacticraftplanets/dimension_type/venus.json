@@ -1,6 +1,7 @@
 {
-  "ambient_light": 0.0,
+  "ambient_light": 0.15,
   "attributes": {
+    "minecraft:visual/ambient_light_color": "#262626",
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",

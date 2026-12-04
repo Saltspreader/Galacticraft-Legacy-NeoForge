@@ -1,206 +1,152 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:component",
-    "predicate": "minecraft:custom_data",
-    "value": "{GalacticraftVariant:1}",
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "galacticraftcore:item/solar_module_1"
-    },
-    "on_false": {
-      "type": "minecraft:condition",
-      "property": "minecraft:component",
-      "predicate": "minecraft:custom_data",
-      "value": "{GalacticraftVariant:2}",
-      "on_true": {
-        "type": "minecraft:model",
-        "model": "galacticraftcore:item/raw_silicon"
+    "type": "minecraft:select",
+    "property": "galacticraftcore:legacy_variant",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/solar_module_1"
+        }
       },
-      "on_false": {
-        "type": "minecraft:condition",
-        "property": "minecraft:component",
-        "predicate": "minecraft:custom_data",
-        "value": "{GalacticraftVariant:3}",
-        "on_true": {
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/raw_silicon"
+        }
+      },
+      {
+        "when": 3,
+        "model": {
           "type": "minecraft:model",
           "model": "galacticraftcore:item/ingot_copper"
-        },
-        "on_false": {
-          "type": "minecraft:condition",
-          "property": "minecraft:component",
-          "predicate": "minecraft:custom_data",
-          "value": "{GalacticraftVariant:4}",
-          "on_true": {
-            "type": "minecraft:model",
-            "model": "galacticraftcore:item/ingot_tin"
-          },
-          "on_false": {
-            "type": "minecraft:condition",
-            "property": "minecraft:component",
-            "predicate": "minecraft:custom_data",
-            "value": "{GalacticraftVariant:5}",
-            "on_true": {
-              "type": "minecraft:model",
-              "model": "galacticraftcore:item/ingot_aluminum"
-            },
-            "on_false": {
-              "type": "minecraft:condition",
-              "property": "minecraft:component",
-              "predicate": "minecraft:custom_data",
-              "value": "{GalacticraftVariant:6}",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "galacticraftcore:item/compressed_copper"
-              },
-              "on_false": {
-                "type": "minecraft:condition",
-                "property": "minecraft:component",
-                "predicate": "minecraft:custom_data",
-                "value": "{GalacticraftVariant:7}",
-                "on_true": {
-                  "type": "minecraft:model",
-                  "model": "galacticraftcore:item/compressed_tin"
-                },
-                "on_false": {
-                  "type": "minecraft:condition",
-                  "property": "minecraft:component",
-                  "predicate": "minecraft:custom_data",
-                  "value": "{GalacticraftVariant:8}",
-                  "on_true": {
-                    "type": "minecraft:model",
-                    "model": "galacticraftcore:item/compressed_aluminum"
-                  },
-                  "on_false": {
-                    "type": "minecraft:condition",
-                    "property": "minecraft:component",
-                    "predicate": "minecraft:custom_data",
-                    "value": "{GalacticraftVariant:9}",
-                    "on_true": {
-                      "type": "minecraft:model",
-                      "model": "galacticraftcore:item/compressed_steel"
-                    },
-                    "on_false": {
-                      "type": "minecraft:condition",
-                      "property": "minecraft:component",
-                      "predicate": "minecraft:custom_data",
-                      "value": "{GalacticraftVariant:10}",
-                      "on_true": {
-                        "type": "minecraft:model",
-                        "model": "galacticraftcore:item/compressed_bronze"
-                      },
-                      "on_false": {
-                        "type": "minecraft:condition",
-                        "property": "minecraft:component",
-                        "predicate": "minecraft:custom_data",
-                        "value": "{GalacticraftVariant:11}",
-                        "on_true": {
-                          "type": "minecraft:model",
-                          "model": "galacticraftcore:item/compressed_iron"
-                        },
-                        "on_false": {
-                          "type": "minecraft:condition",
-                          "property": "minecraft:component",
-                          "predicate": "minecraft:custom_data",
-                          "value": "{GalacticraftVariant:12}",
-                          "on_true": {
-                            "type": "minecraft:model",
-                            "model": "galacticraftcore:item/wafer_solar"
-                          },
-                          "on_false": {
-                            "type": "minecraft:condition",
-                            "property": "minecraft:component",
-                            "predicate": "minecraft:custom_data",
-                            "value": "{GalacticraftVariant:13}",
-                            "on_true": {
-                              "type": "minecraft:model",
-                              "model": "galacticraftcore:item/wafer_basic"
-                            },
-                            "on_false": {
-                              "type": "minecraft:condition",
-                              "property": "minecraft:component",
-                              "predicate": "minecraft:custom_data",
-                              "value": "{GalacticraftVariant:14}",
-                              "on_true": {
-                                "type": "minecraft:model",
-                                "model": "galacticraftcore:item/wafer_advanced"
-                              },
-                              "on_false": {
-                                "type": "minecraft:condition",
-                                "property": "minecraft:component",
-                                "predicate": "minecraft:custom_data",
-                                "value": "{GalacticraftVariant:15}",
-                                "on_true": {
-                                  "type": "minecraft:model",
-                                  "model": "galacticraftcore:item/food"
-                                },
-                                "on_false": {
-                                  "type": "minecraft:condition",
-                                  "property": "minecraft:component",
-                                  "predicate": "minecraft:custom_data",
-                                  "value": "{GalacticraftVariant:16}",
-                                  "on_true": {
-                                    "type": "minecraft:model",
-                                    "model": "galacticraftcore:item/dehydrated_carrot"
-                                  },
-                                  "on_false": {
-                                    "type": "minecraft:condition",
-                                    "property": "minecraft:component",
-                                    "predicate": "minecraft:custom_data",
-                                    "value": "{GalacticraftVariant:17}",
-                                    "on_true": {
-                                      "type": "minecraft:model",
-                                      "model": "galacticraftcore:item/dehydrated_melon"
-                                    },
-                                    "on_false": {
-                                      "type": "minecraft:condition",
-                                      "property": "minecraft:component",
-                                      "predicate": "minecraft:custom_data",
-                                      "value": "{GalacticraftVariant:18}",
-                                      "on_true": {
-                                        "type": "minecraft:model",
-                                        "model": "galacticraftcore:item/dehydrated_potato"
-                                      },
-                                      "on_false": {
-                                        "type": "minecraft:condition",
-                                        "property": "minecraft:component",
-                                        "predicate": "minecraft:custom_data",
-                                        "value": "{GalacticraftVariant:19}",
-                                        "on_true": {
-                                          "type": "minecraft:model",
-                                          "model": "galacticraftcore:item/frequency_module"
-                                        },
-                                        "on_false": {
-                                          "type": "minecraft:condition",
-                                          "property": "minecraft:component",
-                                          "predicate": "minecraft:custom_data",
-                                          "value": "{GalacticraftVariant:20}",
-                                          "on_true": {
-                                            "type": "minecraft:model",
-                                            "model": "galacticraftcore:item/ambient_thermal_controller"
-                                          },
-                                          "on_false": {
-                                            "type": "minecraft:model",
-                                            "model": "galacticraftcore:item/basic_item"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
+        }
+      },
+      {
+        "when": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/ingot_tin"
+        }
+      },
+      {
+        "when": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/ingot_aluminum"
+        }
+      },
+      {
+        "when": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/compressed_copper"
+        }
+      },
+      {
+        "when": 7,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/compressed_tin"
+        }
+      },
+      {
+        "when": 8,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/compressed_aluminum"
+        }
+      },
+      {
+        "when": 9,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/compressed_steel"
+        }
+      },
+      {
+        "when": 10,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/compressed_bronze"
+        }
+      },
+      {
+        "when": 11,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/compressed_iron"
+        }
+      },
+      {
+        "when": 12,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/wafer_solar"
+        }
+      },
+      {
+        "when": 13,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/wafer_basic"
+        }
+      },
+      {
+        "when": 14,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/wafer_advanced"
+        }
+      },
+      {
+        "when": 15,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/food"
+        }
+      },
+      {
+        "when": 16,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/dehydrated_carrot"
+        }
+      },
+      {
+        "when": 17,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/dehydrated_melon"
+        }
+      },
+      {
+        "when": 18,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/dehydrated_potato"
+        }
+      },
+      {
+        "when": 19,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/frequency_module"
+        }
+      },
+      {
+        "when": 20,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/ambient_thermal_controller"
         }
       }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/basic_item"
     }
   }
 }

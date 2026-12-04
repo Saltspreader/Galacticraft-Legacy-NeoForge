@@ -37,6 +37,7 @@ import micdoodle8.mods.galacticraft.core.client.render.entities.layer.LayerOxyge
 import micdoodle8.mods.galacticraft.core.client.render.entities.layer.LayerFrequencyModule;
 import micdoodle8.mods.galacticraft.planets.asteroids.client.render.item.AsteroidsItemModels;
 import micdoodle8.mods.galacticraft.core.client.render.item.ItemModelBuggy;
+import micdoodle8.mods.galacticraft.core.client.render.item.LegacyVariantModelProperty;
 import net.minecraft.world.level.block.Blocks;
 import micdoodle8.mods.galacticraft.core.blocks.BlockUnlitTorch;
 import micdoodle8.mods.galacticraft.planets.mars.schematic.SchematicTier2Rocket;
@@ -416,6 +417,7 @@ public class GalacticraftCore
             RocketItemModel.register();
             micdoodle8.mods.galacticraft.core.client.render.item.DungeonFinderItemModel.register();
             ItemModelBuggy.register();
+            LegacyVariantModelProperty.register(modBus);
             LayerPlayerProtection.register();
             LayerOxygenEquipment.register();
             LayerFrequencyModule.register();

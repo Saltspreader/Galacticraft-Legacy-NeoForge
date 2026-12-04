@@ -15,6 +15,8 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.util.Mth;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 public final class ModelSpiderQueen extends EntityModel<RenderSpiderQueen.State>
 {
@@ -113,7 +115,10 @@ public final class ModelSpiderQueen extends EntityModel<RenderSpiderQueen.State>
             animated[0].yRot = LEG_YAW[pair] + Mth.cos(phase) * 0.2F;
             animated[0].zRot = HIP_ROLL + Math.min(0F, Mth.sin(phase)) * 0.5F;
             opposite[0].yRot = Mth.PI - animated[0].yRot;
-            opposite[0].zRot = animated[0].zRot;
+            for (int segment = 0; segment < animated.length; segment++)
+            {
+                opposite[segment].zRot = -animated[segment].zRot;
+            }
             positionSegments(animated);
             positionSegments(opposite);
         }
@@ -121,16 +126,17 @@ public final class ModelSpiderQueen extends EntityModel<RenderSpiderQueen.State>
 
     private static void positionSegments(ModelPart[] leg)
     {
+        Quaternionf rotation = new Quaternionf();
+        Vector3f endpoint = new Vector3f();
         for (int segment = 1; segment < leg.length; segment++)
         {
             leg[segment].xRot = leg[0].xRot;
             leg[segment].yRot = leg[0].yRot;
             ModelPart parent = leg[segment - 1];
             float length = segment == 1 ? 10F : 8F;
-            float horizontal = length * Mth.cos(parent.zRot);
-            leg[segment].setPos(parent.x + horizontal * Mth.cos(parent.yRot),
-                    parent.y + length * Mth.sin(parent.zRot),
-                    parent.z - horizontal * Mth.sin(parent.yRot));
+            // Follow the same rotation order as ModelPart when finding the rendered joint.
+            rotation.rotationZYX(parent.zRot, parent.yRot, parent.xRot).transform(endpoint.set(length, 0F, 0F));
+            leg[segment].setPos(parent.x + endpoint.x, parent.y + endpoint.y, parent.z + endpoint.z);
         }
     }
 }

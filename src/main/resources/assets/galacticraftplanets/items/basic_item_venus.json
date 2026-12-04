@@ -1,66 +1,54 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:component",
-    "predicate": "minecraft:custom_data",
-    "value": "{GalacticraftVariant:1}",
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "galacticraftplanets:item/ingot_lead"
-    },
-    "on_false": {
-      "type": "minecraft:condition",
-      "property": "minecraft:component",
-      "predicate": "minecraft:custom_data",
-      "value": "{GalacticraftVariant:2}",
-      "on_true": {
-        "type": "minecraft:model",
-        "model": "galacticraftplanets:item/radioisotope_core"
+    "type": "minecraft:select",
+    "property": "galacticraftcore:legacy_variant",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/ingot_lead"
+        }
       },
-      "on_false": {
-        "type": "minecraft:condition",
-        "property": "minecraft:component",
-        "predicate": "minecraft:custom_data",
-        "value": "{GalacticraftVariant:3}",
-        "on_true": {
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/radioisotope_core"
+        }
+      },
+      {
+        "when": 3,
+        "model": {
           "type": "minecraft:model",
           "model": "galacticraftplanets:item/thermal_fabric"
-        },
-        "on_false": {
-          "type": "minecraft:condition",
-          "property": "minecraft:component",
-          "predicate": "minecraft:custom_data",
-          "value": "{GalacticraftVariant:4}",
-          "on_true": {
-            "type": "minecraft:model",
-            "model": "galacticraftplanets:item/solar_dust"
-          },
-          "on_false": {
-            "type": "minecraft:condition",
-            "property": "minecraft:component",
-            "predicate": "minecraft:custom_data",
-            "value": "{GalacticraftVariant:5}",
-            "on_true": {
-              "type": "minecraft:model",
-              "model": "galacticraftplanets:item/solar_module_2"
-            },
-            "on_false": {
-              "type": "minecraft:condition",
-              "property": "minecraft:component",
-              "predicate": "minecraft:custom_data",
-              "value": "{GalacticraftVariant:6}",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "galacticraftplanets:item/thin_solar_wafer"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "galacticraftplanets:item/shield_controller"
-              }
-            }
-          }
+        }
+      },
+      {
+        "when": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/solar_dust"
+        }
+      },
+      {
+        "when": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/solar_module_2"
+        }
+      },
+      {
+        "when": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/thin_solar_wafer"
         }
       }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/shield_controller"
     }
   }
 }

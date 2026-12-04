@@ -53,7 +53,7 @@ public class BlockBossSpawner extends Block implements EntityBlock
     protected BlockBossSpawner(String namespace, String assetName)
     {
         super(BlockUtil.properties(namespace, assetName)
-            .mapColor(MapColor.STONE).strength(1000000.0F, 1000000.0F).sound(SoundType.STONE).noOcclusion());
+            .mapColor(MapColor.STONE).strength(1000000.0F, 1000000.0F).sound(SoundType.STONE).noCollision());
     }
 
     @Override
@@ -90,7 +90,7 @@ public class BlockBossSpawner extends Block implements EntityBlock
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState blockState, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getShape(BlockState blockState, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         return Shapes.empty();
     }
