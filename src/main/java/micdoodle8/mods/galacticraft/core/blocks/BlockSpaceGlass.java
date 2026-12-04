@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.blocks;
 
+import com.mojang.math.OctahedralGroup;
+import com.mojang.math.Quadrant;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.material.MapColor;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
@@ -690,7 +692,53 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         return getModel(state, 2, rot, plateD, false, false, plateU, 0);
     }
 
-    private BlockState getModel(BlockState state, int model, GlassRotation rot, boolean plateD, boolean plateL, boolean plateR, boolean plateU, int cornerPiece)
+    private BlockState getModel(BlockState state, int model, GlassRotation rot, boolean plateD, boolean plateL,
+        boolean plateR, boolean plateU, int cornerPiece)
+    {
+        BlockState selected = this.selectModel(state, model, rot, plateD, plateL, plateR, plateU, cornerPiece);
+        if (model != 1)
+        {
+            return selected;
+        }
+
+        boolean eastWest = rot == GlassRotation.E || rot == GlassRotation.W;
+        Direction.Axis normal = eastWest ? Direction.Axis.Z : Direction.Axis.X;
+        int required = frameBit(Direction.DOWN, plateD) | frameBit(Direction.UP, plateU)
+            | frameBit(eastWest ? Direction.WEST : Direction.SOUTH, plateL)
+            | frameBit(eastWest ? Direction.EAST : Direction.NORTH, plateR);
+        GlassRotation preferred = selected.getValue(ROTATION);
+        int frames = switch (selected.getValue(MODEL))
+        {
+            case STANDARD_S1, STANDARD_S1B, STANDARD_S1BB -> frameBit(Direction.DOWN, true);
+            case STANDARD_S2, STANDARD_S2B -> frameBit(Direction.DOWN, true) | frameBit(Direction.NORTH, true);
+            case STANDARD_S2A -> frameBit(Direction.DOWN, true) | frameBit(Direction.UP, true);
+            case STANDARD_S3 -> frameBit(Direction.DOWN, true) | frameBit(Direction.UP, true) | frameBit(Direction.NORTH, true);
+            case STANDARD_S4 -> frameBit(Direction.DOWN, true) | frameBit(Direction.UP, true)
+                | frameBit(Direction.NORTH, true) | frameBit(Direction.SOUTH, true);
+            default -> 0;
+        };
+
+        // The model files are authored in the YZ plane. Match the rotated frame edges to the world-space openings.
+        if (preferred.matchesFrame(normal, frames, required))
+        {
+            return selected;
+        }
+        for (GlassRotation candidate : GlassRotation.values())
+        {
+            if (candidate.matchesFrame(normal, frames, required))
+            {
+                return selected.setValue(ROTATION, candidate);
+            }
+        }
+        return selected;
+    }
+
+    private static int frameBit(Direction side, boolean present)
+    {
+        return present ? 1 << side.ordinal() : 0;
+    }
+
+    private BlockState selectModel(BlockState state, int model, GlassRotation rot, boolean plateD, boolean plateL, boolean plateR, boolean plateU, int cornerPiece)
     {
         int x = 0;
         int y = rot.ordinal();
@@ -895,9 +943,32 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
 
         private final String name;
 
+        private final OctahedralGroup transformation;
+
         private GlassRotation(String name)
         {
             this.name = name;
+            int prefix = name.startsWith("uu") ? 2 : name.startsWith("u") || name.startsWith("d") ? 1 : 0;
+            Quadrant pitch = name.startsWith("d") ? Quadrant.R270 : Quadrant.values()[prefix];
+            int yaw = name.equals("0") ? 0 : name.length() - prefix;
+            this.transformation = Quadrant.fromXYZAngles(pitch, Quadrant.values()[yaw], Quadrant.R0);
+        }
+
+        private boolean matchesFrame(Direction.Axis normal, int frames, int required)
+        {
+            if (this.transformation.rotate(Direction.EAST).getAxis() != normal)
+            {
+                return false;
+            }
+            int rotated = 0;
+            for (Direction side : Direction.values())
+            {
+                if ((frames & frameBit(side, true)) != 0)
+                {
+                    rotated |= frameBit(this.transformation.rotate(side), true);
+                }
+            }
+            return rotated == required;
         }
 
         @Override
