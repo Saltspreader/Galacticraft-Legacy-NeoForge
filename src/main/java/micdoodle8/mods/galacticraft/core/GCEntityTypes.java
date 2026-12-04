@@ -79,7 +79,7 @@ public final class GCEntityTypes
             DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_PLANETS);
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityBuggy>> BUGGY =
-            vehicle(TYPES, Constants.MOD_ID_CORE, "buggy", EntityBuggy::new, 1.4F, 0.6F, 5, true);
+            vehicle(TYPES, Constants.MOD_ID_CORE, "buggy", EntityBuggy::new, 1.4F, 0.6F, 1, true);
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityParachest>> PARACHEST =
             vehicle(TYPES, Constants.MOD_ID_CORE, "para_chest", EntityParachest::new, 1F, 1F, 5, false);

@@ -1,26 +1,26 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:component",
-    "predicate": "minecraft:custom_data",
-    "value": "{GalacticraftVariant:1}",
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "galacticraftcore:item/compressed_meteoric_iron"
-    },
-    "on_false": {
-      "type": "minecraft:condition",
-      "property": "minecraft:component",
-      "predicate": "minecraft:custom_data",
-      "value": "{GalacticraftVariant:2}",
-      "on_true": {
-        "type": "minecraft:model",
-        "model": "galacticraftcore:item/lunar_sapphire"
+    "type": "minecraft:select",
+    "property": "galacticraftcore:legacy_variant",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/compressed_meteoric_iron"
+        }
       },
-      "on_false": {
-        "type": "minecraft:model",
-        "model": "galacticraftcore:item/item_basic_moon"
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/lunar_sapphire"
+        }
       }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/item_basic_moon"
     }
   }
 }

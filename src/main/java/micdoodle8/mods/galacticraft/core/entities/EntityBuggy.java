@@ -14,13 +14,11 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import net.minecraft.network.chat.Component;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import micdoodle8.mods.galacticraft.core.GCEntityTypes;
 import net.minecraft.world.InteractionResult;
@@ -28,6 +26,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Player;
@@ -46,11 +46,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.templates.FluidTank;
 import micdoodle8.mods.galacticraft.core.network.GalacticraftChannelHandler.TargetPoint;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import micdoodle8.mods.galacticraft.api.entity.IDockable;
 import micdoodle8.mods.galacticraft.api.tile.IFuelDock;
@@ -61,9 +61,6 @@ import micdoodle8.mods.galacticraft.core.TransformerHooks;
 import micdoodle8.mods.galacticraft.core.network.IPacketReceiver;
 import micdoodle8.mods.galacticraft.core.network.NetworkUtil;
 import micdoodle8.mods.galacticraft.core.network.PacketDynamic;
-import micdoodle8.mods.galacticraft.core.network.PacketEntityUpdate;
-import micdoodle8.mods.galacticraft.core.network.PacketEntityUpdate.IEntityFullSync;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple;
 import micdoodle8.mods.galacticraft.core.tick.KeyHandlerClient;
 import micdoodle8.mods.galacticraft.core.tile.TileEntityBuggyFueler;
 import micdoodle8.mods.galacticraft.core.util.FluidUtil;
@@ -71,7 +68,7 @@ import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 
 import io.netty.buffer.ByteBuf;
 
-public class EntityBuggy extends Entity implements Container, IPacketReceiver, IDockable, IControllableEntity, IEntityFullSync
+public class EntityBuggy extends Entity implements Container, IPacketReceiver, IDockable
 {
 
     private static final EntityDataAccessor<Integer> CURRENT_DAMAGE = SynchedEntityData.defineId(EntityBuggy.class, EntityDataSerializers.INT);
@@ -93,15 +90,8 @@ public class EntityBuggy extends Entity implements Container, IPacketReceiver, I
     float turnFactor = 3.0F;
     public String texture;
     private NonNullList<ItemStack> stacks = NonNullList.withSize(60, ItemStack.EMPTY);
-    public double boatX;
-    public double boatY;
-    public double boatZ;
-    public double boatYaw;
-    public double boatPitch;
-    public int boatPosRotationIncrements;
     private IFuelDock landingPad;
     private int timeClimbing;
-    private boolean shouldClimb;
 
     public EntityBuggy(EntityType<? extends EntityBuggy> type, Level level)
     {
@@ -182,27 +172,9 @@ public class EntityBuggy extends Entity implements Container, IPacketReceiver, I
     }
 
     @Override
-    public void setPositionRotationAndMotion(double x, double y, double z, float yaw, float pitch, double motX, double motY, double motZ, boolean onGround)
+    protected InterpolationHandler createInterpolationHandler()
     {
-        if (this.level().isClientSide())
-        {
-            this.boatX = x;
-            this.boatY = y;
-            this.boatZ = z;
-            this.boatYaw = yaw;
-            this.boatPitch = pitch;
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.X, motX));
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, motY));
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Z, motZ));
-            this.boatPosRotationIncrements = 5;
-        } else
-        {
-            this.setPos(x, y, z);
-            this.setRot(yaw, pitch);
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.X, motX));
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, motY));
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Z, motZ));
-        }
+        return LinearInterpolationHandler.create(this, 2);
     }
 
     @Override
@@ -302,134 +274,80 @@ public class EntityBuggy extends Entity implements Container, IPacketReceiver, I
     @Override
     public void tick()
     {
-        this.ticks++;
-
         super.tick();
 
         if (this.level().isClientSide())
         {
-            this.wheelRotationX += Math.sqrt(this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z) * 150.0F * (this.speed < 0 ? 1 : -1);
-            this.wheelRotationX %= 360;
-            this.wheelRotationZ = Math.max(-30.0F, Math.min(30.0F, this.wheelRotationZ * 0.9F));
-        }
-
-        if (this.level().isClientSide() && GalacticraftCore.proxy.getLocalPlayer() != this.level().getNearestPlayer(this, -1))
-        {
-            double x;
-            double y;
-            double var12;
-            double z;
-            if (this.boatPosRotationIncrements > 0)
-            {
-                x = this.getX() + (this.boatX - this.getX()) / this.boatPosRotationIncrements;
-                y = this.getY() + (this.boatY - this.getY()) / this.boatPosRotationIncrements;
-                z = this.getZ() + (this.boatZ - this.getZ()) / this.boatPosRotationIncrements;
-                var12 = Mth.wrapDegrees(this.boatYaw - this.getYRot());
-                this.setYRot((float) (this.getYRot() + var12 / this.boatPosRotationIncrements));
-                this.setXRot((float) (this.getXRot() + (this.boatPitch - this.getXRot()) / this.boatPosRotationIncrements));
-                --this.boatPosRotationIncrements;
-                this.setPos(x, y, z);
-                this.setRot(this.getYRot(), this.getXRot());
-            } else
-            {
-                x = this.getX() + this.getDeltaMovement().x;
-                y = this.getY() + this.getDeltaMovement().y;
-                z = this.getZ() + this.getDeltaMovement().z;
-                if (!this.getPassengers().isEmpty())
-                {
-                    this.setPos(x, y, z);
-                }
-
-                if (this.onGround())
-                {
-                    this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.X, this.getDeltaMovement().x * (0.5D)));
-                    this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, this.getDeltaMovement().y * (0.5D)));
-                    this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Z, this.getDeltaMovement().z * (0.5D)));
-                }
-
-                this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.X, this.getDeltaMovement().x * (0.9900000095367432D)));
-                this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, this.getDeltaMovement().y * (0.949999988079071D)));
-                this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Z, this.getDeltaMovement().z * (0.9900000095367432D)));
-            }
+            Vec3 movement = this.position().subtract(this.xo, this.yo, this.zo);
+            double yaw = this.getYRot() / Constants.RADIANS_TO_DEGREES_D;
+            double forward = movement.z * Math.cos(yaw) - movement.x * Math.sin(yaw);
+            this.wheelRotationX = (this.wheelRotationX - (float) forward * 150F) % 360F;
+            float turn = Mth.wrapDegrees(this.getYRot() - this.yRotO);
+            this.wheelRotationZ = Mth.clamp(this.wheelRotationZ * 0.9F - turn / this.turnFactor, -30F, 30F);
             return;
         }
 
+        this.ticks++;
         if (this.getEntityData().get(TIME_SINCE_HIT) > 0)
         {
             this.getEntityData().set(TIME_SINCE_HIT, this.getEntityData().get(TIME_SINCE_HIT) - 1);
         }
-
         if (this.getEntityData().get(CURRENT_DAMAGE) > 0)
         {
             this.getEntityData().set(CURRENT_DAMAGE, this.getEntityData().get(CURRENT_DAMAGE) - 1);
         }
 
-        if (!this.onGround())
+        boolean fueled = !this.buggyFuelTank.isEmpty();
+        boolean applyingThrottle = false;
+        if (this.getFirstPassenger() instanceof ServerPlayer driver)
         {
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, this.getDeltaMovement().y - (TransformerHooks.getGravityForEntity(this) * 0.5D)));
-        }
-
-        if (this.isInWater() && this.speed > 0.2D)
-        {
-            this.level().playSound(null, (float) this.getX(), (float) this.getY(), (float) this.getZ(), SoundEvents.GENERIC_BURN, SoundSource.NEUTRAL, 0.5F,
-                2.6F + (this.level().getRandom().nextFloat() - this.level().getRandom().nextFloat()) * 0.8F);
-        }
-
-        this.speed *= 0.98D;
-
-        if (this.speed > this.maxSpeed)
-        {
-            this.speed = this.maxSpeed;
-        }
-
-        if (this.horizontalCollision && this.shouldClimb)
-        {
-            this.speed *= 0.9;
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, 0.15D * ((-Math.pow((this.timeClimbing) - 1, 2)) / 250.0F) + 0.15F));
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, Math.max(-0.15, this.getDeltaMovement().y)));
-            this.shouldClimb = false;
-        }
-
-        if ((this.getDeltaMovement().x == 0 || this.getDeltaMovement().z == 0) && !this.onGround())
-        {
-            this.timeClimbing++;
-        } else
-        {
-            this.timeClimbing = 0;
-        }
-
-        if (this.level().isClientSide() && !this.buggyFuelTank.isEmpty() && this.buggyFuelTank.getFluid().getAmount() > 0)
-        {
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.X, -(this.speed * Math.cos((this.getYRot() - 90F) / Constants.RADIANS_TO_DEGREES_D))));
-            this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Z, -(this.speed * Math.sin((this.getYRot() - 90F) / Constants.RADIANS_TO_DEGREES_D))));
-        }
-
-        if (this.level().isClientSide())
-        {
-            this.move(MoverType.SELF, this.getDeltaMovement());
-        }
-
-        if (!this.level().isClientSide() && Math.abs(this.getDeltaMovement().x * this.getDeltaMovement().z) > 0.000001)
-        {
-            double d = this.getDeltaMovement().x * this.getDeltaMovement().x + this.getDeltaMovement().z * this.getDeltaMovement().z;
-
-            if (d != 0 && this.ticks % (Mth.floor(2 / d) + 1) == 0)
+            var input = driver.getLastClientInput();
+            int throttle = (input.forward() ? 1 : 0) - (input.backward() ? 1 : 0);
+            int steering = (input.right() ? 1 : 0) - (input.left() ? 1 : 0);
+            this.setYRot(this.getYRot() + steering * 0.5F * this.turnFactor);
+            if (fueled && throttle != 0)
             {
-                this.removeFuel(1);
+                this.speed += throttle * this.accel / 20D;
+                applyingThrottle = true;
             }
         }
 
-        this.xo = this.getX();
-        this.yo = this.getY();
-        this.zo = this.getZ();
+        this.speed = fueled ? Mth.clamp(this.speed * 0.98D, -this.maxSpeed, this.maxSpeed) : 0D;
+        double vertical = this.getDeltaMovement().y;
+        if (!this.isNoGravity())
+        {
+            vertical -= TransformerHooks.getGravityForEntity(this) * 0.5D;
+        }
+        if (this.horizontalCollision && applyingThrottle)
+        {
+            this.speed *= 0.9D;
+            vertical = Math.max(-0.15D, 0.15D - 0.15D * Math.pow(this.timeClimbing - 1, 2) / 250D);
+        }
+        this.timeClimbing = this.horizontalCollision && !this.onGround() ? this.timeClimbing + 1 : 0;
 
-        if (this.level().isClientSide())
+        double yaw = this.getYRot() / Constants.RADIANS_TO_DEGREES_D;
+        this.setDeltaMovement(-this.speed * Math.sin(yaw), vertical, this.speed * Math.cos(yaw));
+        Vec3 previousPosition = this.position();
+        this.move(MoverType.SELF, this.getDeltaMovement());
+        if (this.verticalCollision)
         {
-            GalacticraftCore.packetPipeline.sendToServer(new PacketEntityUpdate(this));
-        } else if (this.ticks % 5 == 0)
+            this.setDeltaMovement(this.getDeltaMovement().multiply(1, 0, 1));
+        }
+
+        double traveled = this.position().subtract(previousPosition).horizontalDistanceSqr();
+        if (fueled && traveled > 0.000001D && this.ticks % (Mth.floor(2D / traveled) + 1) == 0)
         {
-            GalacticraftCore.packetPipeline.sendToAllAround(new PacketEntityUpdate(this), new TargetPoint(GCCoreUtil.getDimensionID(this.level()), this.getX(), this.getY(), this.getZ(), 50.0D));
-            GalacticraftCore.packetPipeline.sendToAllAround(new PacketDynamic(this), new TargetPoint(GCCoreUtil.getDimensionID(this.level()), this.getX(), this.getY(), this.getZ(), 50.0D));
+            this.removeFuel(1);
+        }
+        if (this.isInWater() && this.speed > 0.2D)
+        {
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_BURN, SoundSource.NEUTRAL, 0.5F,
+                2.6F + (this.level().getRandom().nextFloat() - this.level().getRandom().nextFloat()) * 0.8F);
+        }
+        if (this.ticks % 5 == 0)
+        {
+            GalacticraftCore.packetPipeline.sendToAllAround(new PacketDynamic(this),
+                new TargetPoint(GCCoreUtil.getDimensionID(this.level()), this.getX(), this.getY(), this.getZ(), 50.0D));
         }
     }
 
@@ -619,39 +537,6 @@ public class EntityBuggy extends Entity implements Container, IPacketReceiver, I
     }
 
     @Override
-    public boolean pressKey(int key)
-    {
-        if (this.level().isClientSide() && (key == 6 || key == 8 || key == 9))
-        {
-            GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(PacketSimple.EnumSimplePacket.S_CONTROL_ENTITY, GCCoreUtil.getDimensionID(this.level()), new Object[]
-            {key}));
-            return true;
-        }
-
-        switch (key)
-        {
-            case 0: // Accelerate
-                this.speed += this.accel / 20D;
-                this.shouldClimb = true;
-                return true;
-            case 1: // Deccelerate
-                this.speed -= this.accel / 20D;
-                this.shouldClimb = true;
-                return true;
-            case 2: // Left
-                this.setYRot(this.getYRot() - 0.5F * this.turnFactor);
-                this.wheelRotationZ = Math.max(-30.0F, Math.min(30.0F, this.wheelRotationZ + 0.5F));
-                return true;
-            case 3: // Right
-                this.setYRot(this.getYRot() + 0.5F * this.turnFactor);
-                this.wheelRotationZ = Math.max(-30.0F, Math.min(30.0F, this.wheelRotationZ - 0.5F));
-                return true;
-        }
-
-        return false;
-    }
-
-    @Override
     public boolean canPlaceItem(int i, ItemStack itemstack)
     {
         return false;
@@ -790,17 +675,6 @@ public class EntityBuggy extends Entity implements Container, IPacketReceiver, I
     public boolean isDockValid(IFuelDock dock)
     {
         return dock instanceof TileEntityBuggyFueler;
-    }
-
-    @Override
-    public UUID getOwnerUUID()
-    {
-        if (!this.getPassengers().isEmpty() && !(this.getPassengers().get(0) instanceof Player))
-        {
-            return null;
-        }
-
-        return !this.getPassengers().isEmpty() ? this.getPassengers().get(0).getUUID() : null;
     }
 
     @Override
