@@ -3,7 +3,8 @@
   "attributes": {
     "minecraft:gameplay/respawn_anchor_works": false,
     "minecraft:visual/fog_color": "#000000",
-    "minecraft:visual/sky_color": "#000000"
+    "minecraft:visual/sky_color": "#000000",
+    "neoforge:custom_skybox": "galacticraftcore:orbit"
   },
   "coordinate_scale": 1.0,
   "default_clock": "galacticraftcore:orbit",

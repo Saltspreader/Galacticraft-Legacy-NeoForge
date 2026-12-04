@@ -7,24 +7,29 @@
 
 package micdoodle8.mods.galacticraft.core.client;
 
-import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.dimension.SpinManager;
 import net.minecraft.client.Minecraft;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
+import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.material.FogType;
-import org.joml.Matrix4f;
+import net.minecraft.util.context.ContextKey;
+import net.neoforged.neoforge.client.CustomSkyboxRenderer;
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
+import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import org.joml.Matrix4fc;
 
-public final class SkyProviderOrbit
+public final class SkyProviderOrbit implements CustomSkyboxRenderer
 {
+    private static final Identifier SKYBOX = Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "orbit");
+    private static final ContextKey<Float> SKY_YAW = new ContextKey<>(SKYBOX);
     private static final Identifier EARTH = Identifier.fromNamespaceAndPath(
         Constants.MOD_ID_CORE, "textures/gui/celestialbodies/earth.png");
-    private boolean renderCelestialTexture;
     private ClientLevel previousLevel;
     private double previousTime;
     private float spinAngle;
@@ -37,29 +42,32 @@ public final class SkyProviderOrbit
     {
         CelestialTextureRenderer.register();
         SkyProviderOrbit sky = new SkyProviderOrbit();
-        NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class,
-                event -> sky.extract(event.getRenderState()));
-        NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.AfterSky.class,
-                event -> sky.render(event.getLevelRenderState(), Minecraft.getInstance().gameRenderer.mainRenderTarget()));
+        GalacticraftCore.modEventBus().addListener(RegisterCustomEnvironmentEffectRendererEvent.class,
+                event -> event.registerSkyboxRenderer(SKYBOX, sky));
+        NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class, sky::extract);
     }
 
-    private void extract(LevelRenderState state)
+    private void extract(ExtractLevelRenderStateEvent event)
     {
-        this.renderCelestialTexture = false;
-        ClientLevel level = Minecraft.getInstance().level;
-        SpinManager spin = SpinManager.get(level);
+        LevelRenderState state = event.getRenderState();
+        ClientLevel level = event.getLevel();
+        double time = state.gameTime + (double) state.worldPartialTicks;
         if (level != this.previousLevel)
         {
             this.previousLevel = level;
             this.spinAngle = 0;
-            this.previousTime = state.gameTime + (double) state.worldPartialTicks;
+            this.previousTime = time;
         }
+        if (state.customSkyboxRenderer != this)
+        {
+            return;
+        }
+        SpinManager spin = SpinManager.get(level);
         if (spin == null)
         {
             return;
         }
 
-        double time = state.gameTime + (double) state.worldPartialTicks;
         double elapsed = time - this.previousTime;
         this.previousTime = time;
         if (elapsed > 0 && elapsed < 20)
@@ -67,27 +75,35 @@ public final class SkyProviderOrbit
             this.spinAngle = (this.spinAngle - spin.getSpinRate() * (float) elapsed) % 360F;
         }
 
-        if (state.cameraRenderState.fogType == FogType.LAVA || state.cameraRenderState.fogType == FogType.POWDER_SNOW
-            || state.cameraRenderState.entityRenderState.doesMobEffectBlockSky)
-        {
-            return;
-        }
-
         state.skyRenderState.starBrightness = 1F;
-        state.skyRenderState.starAngle += (float) Math.toRadians(this.spinAngle);
         state.skyRenderState.shouldRenderDarkDisc = false;
-        this.renderCelestialTexture = true;
+        state.setRenderData(SKY_YAW, (float) Math.toRadians(this.spinAngle));
     }
 
-    private void render(LevelRenderState state, RenderTarget target)
+    @Override
+    public boolean renderSky(LevelRenderState state, SkyRenderState skyState, Matrix4fc view, GpuBufferSlice skyFog)
     {
-        if (!this.renderCelestialTexture)
+        Float yaw = state.getRenderData(SKY_YAW);
+        Minecraft minecraft = Minecraft.getInstance();
+        var renderer = minecraft.levelRenderer.skyRenderer();
+        if (yaw == null || renderer == null)
         {
-            return;
+            return false;
         }
 
-        Matrix4f transform = new Matrix4f(state.cameraRenderState.viewRotationMatrix)
-            .rotateY((float) Math.toRadians(this.spinAngle));
-        CelestialTextureRenderer.draw(target, transform, EARTH, 28F, -100F);
+        // Apply world-space yaw before the vanilla sky renderer applies its celestial angles.
+        var modelView = RenderSystem.getModelViewStack();
+        modelView.pushMatrix();
+        try
+        {
+            modelView.rotateY(yaw);
+            renderer.render(skyFog, skyState);
+            CelestialTextureRenderer.draw(minecraft.gameRenderer.mainRenderTarget(), modelView, EARTH, 28F, -100F);
+        }
+        finally
+        {
+            modelView.popMatrix();
+        }
+        return true;
     }
 }
