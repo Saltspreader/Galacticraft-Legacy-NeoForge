@@ -28,6 +28,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.state.level.WeatherRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
@@ -45,6 +46,7 @@ public final class WeatherRendererVenus implements CustomWeatherEffectRenderer
     private static final Identifier RAIN = PASS.withPath("textures/misc/rain_venus.png");
     private static final ContextKey<List<RainColumn>> COLUMNS = new ContextKey<>(PASS);
     private GpuBuffer vertices;
+    private AbstractTexture rainTexture;
     private int indexCount;
 
     public static void register()
@@ -141,6 +143,8 @@ public final class WeatherRendererVenus implements CustomWeatherEffectRenderer
             return;
         }
 
+        // First use can upload the texture; resolve it before either weather pass opens.
+        this.rainTexture = Minecraft.getInstance().getTextureManager().getTexture(RAIN);
         int byteCount = columns.size() * 4 * DefaultVertexFormat.PARTICLE.getVertexSize();
         try (var storage = ByteBufferBuilder.exactlySized(byteCount))
         {
@@ -190,14 +194,13 @@ public final class WeatherRendererVenus implements CustomWeatherEffectRenderer
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        var texture = minecraft.getTextureManager().getTexture(RAIN);
         var indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
         var transform = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrixCopy());
 
         pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
         RenderSystem.bindDefaultUniforms(pass);
         pass.setUniform("DynamicTransforms", transform);
-        pass.setUniform("Sampler0", texture.getTextureView(), RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
+        pass.setUniform("Sampler0", this.rainTexture.getTextureView(), RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
         pass.setUniform("Sampler2", minecraft.gameRenderer.lightmap(),
             RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
         pass.setVertexBuffer(0, this.vertices.slice());
