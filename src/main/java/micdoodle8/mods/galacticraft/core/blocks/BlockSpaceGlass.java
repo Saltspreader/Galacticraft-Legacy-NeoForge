@@ -38,6 +38,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.util.RandomSource;
@@ -157,8 +158,6 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
-        BlockState above = worldIn.getBlockState(pos.above());
-        BlockState below = worldIn.getBlockState(pos.below());
         BlockState north = worldIn.getBlockState(pos.north());
         BlockState south = worldIn.getBlockState(pos.south());
         BlockState west = worldIn.getBlockState(pos.west());
@@ -169,8 +168,8 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         boolean connectW = this.canPaneConnectToBlock(west, state);
         boolean connectE = this.canPaneConnectToBlock(east, state);
 
-        boolean plateD = this.buildSolidSide(below, state);
-        boolean plateU = this.buildSolidSide(above, state);
+        boolean plateD = this.buildSolidSideUD(pos, Direction.DOWN, worldIn, state);
+        boolean plateU = this.buildSolidSideUD(pos, Direction.UP, worldIn, state);
         boolean plateN = this.buildSolidSide(north, state);
         boolean plateS = this.buildSolidSide(south, state);
         boolean plateW = this.buildSolidSide(west, state);
@@ -189,17 +188,7 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         // Singleton
         if (!connectE && !connectW && !connectN && !connectS)
         {
-            boolean prefEW = false;
-            if (below.getBlock() == this)
-            {
-                prefEW = (isConnectedEW(below, worldIn, pos.below()) || isPreferenceEW(below, worldIn, pos.below()));
-            } else if (above.getBlock() == this)
-            {
-                prefEW = (isConnectedEW(above, worldIn, pos.above()) || isPreferenceEW(above, worldIn, pos.above()));
-            }
-
-            if (this.isPreferenceEW(state, worldIn, pos))
-                prefEW = true;
+            boolean prefEW = this.prefersEastWest(worldIn, pos);
 
             if (prefEW)
             {
@@ -261,8 +250,6 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
     public VoxelShape getShape(BlockState bs, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         BlockState state = worldIn.getBlockState(pos);
-        BlockState above = worldIn.getBlockState(pos.above());
-        BlockState below = worldIn.getBlockState(pos.below());
         BlockState north = worldIn.getBlockState(pos.north());
         BlockState south = worldIn.getBlockState(pos.south());
         BlockState west = worldIn.getBlockState(pos.west());
@@ -273,8 +260,8 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         boolean connectedW = this.canPaneConnectToBlock(west, state);
         boolean connectedE = this.canPaneConnectToBlock(east, state);
 
-        boolean plateD = this.buildSolidSide(below, state);
-        boolean plateU = this.buildSolidSide(above, state);
+        boolean plateD = this.buildSolidSideUD(pos, Direction.DOWN, worldIn, state);
+        boolean plateU = this.buildSolidSideUD(pos, Direction.UP, worldIn, state);
         boolean plateN = this.buildSolidSide(north, state);
         boolean plateS = this.buildSolidSide(south, state);
         boolean plateW = this.buildSolidSide(west, state);
@@ -293,17 +280,7 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         // Singleton
         if (!connectedE && !connectedW && !connectedN && !connectedS)
         {
-            boolean prefEW = false;
-            if (below.getBlock() == this)
-            {
-                prefEW = (isConnectedEW(below, worldIn, pos.below()) || isPreferenceEW(below, worldIn, pos.below()));
-            } else if (above.getBlock() == this)
-            {
-                prefEW = (isConnectedEW(above, worldIn, pos.above()) || isPreferenceEW(above, worldIn, pos.above()));
-            }
-
-            if (this.isPreferenceEW(state, worldIn, pos))
-                prefEW = true;
+            boolean prefEW = this.prefersEastWest(worldIn, pos);
 
             if (prefEW)
             {
@@ -407,49 +384,11 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         return this.canPaneConnectToBlock(west, state) || this.canPaneConnectToBlock(east, state);
     }
 
-    protected boolean isConnectedEWRecursive(BlockState state, BlockGetter worldIn, BlockPos pos, Direction dir)
-    {
-        boolean connectN = this.canPaneConnectToBlock(worldIn.getBlockState(pos.north()), state);
-        boolean connectS = this.canPaneConnectToBlock(worldIn.getBlockState(pos.south()), state);
-        boolean connectW = this.canPaneConnectToBlock(worldIn.getBlockState(pos.west()), state);
-        boolean connectE = this.canPaneConnectToBlock(worldIn.getBlockState(pos.east()), state);
-        if (connectN || connectS || connectW || connectE)
-        {
-            return (connectW || connectE) && !connectN && !connectS;
-        }
-        BlockPos next = pos.relative(dir);
-        BlockState nextState = worldIn.getBlockState(next);
-        if (nextState.getBlock() == this)
-        {
-            return this.isConnectedEWRecursive(nextState, worldIn, next, dir);
-        }
-        return dir == Direction.DOWN && this.isPreferenceEW(state, worldIn, pos);
-    }
-
     protected boolean isConnectedNS(BlockState state, BlockGetter worldIn, BlockPos pos)
     {
         BlockState north = worldIn.getBlockState(pos.north());
         BlockState south = worldIn.getBlockState(pos.south());
         return this.canPaneConnectToBlock(north, state) || this.canPaneConnectToBlock(south, state);
-    }
-
-    protected boolean isConnectedNSRecursive(BlockState state, BlockGetter worldIn, BlockPos pos, Direction dir)
-    {
-        boolean connectN = this.canPaneConnectToBlock(worldIn.getBlockState(pos.north()), state);
-        boolean connectS = this.canPaneConnectToBlock(worldIn.getBlockState(pos.south()), state);
-        boolean connectW = this.canPaneConnectToBlock(worldIn.getBlockState(pos.west()), state);
-        boolean connectE = this.canPaneConnectToBlock(worldIn.getBlockState(pos.east()), state);
-        if (connectN || connectS || connectW || connectE)
-        {
-            return (connectN || connectS) && !connectW && !connectE;
-        }
-        BlockPos next = pos.relative(dir);
-        BlockState nextState = worldIn.getBlockState(next);
-        if (nextState.getBlock() == this)
-        {
-            return this.isConnectedNSRecursive(nextState, worldIn, next, dir);
-        }
-        return dir == Direction.DOWN && !this.isPreferenceEW(state, worldIn, pos);
     }
 
     protected boolean isPreferenceEW(BlockState state, BlockGetter worldIn, BlockPos pos)
@@ -481,28 +420,12 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         BlockState off = worldIn.getBlockState(offPos);
         if (off.getBlock() != this)
             return true;
-        int connThis = (isConnectedEW(blockState, worldIn, pos) ? 2 : 0) + (isConnectedNS(blockState, worldIn, pos) ? 1 : 0);
-        int connOther = (isConnectedEW(off, worldIn, offPos) ? 2 : 0) + (isConnectedNS(off, worldIn, offPos) ? 1 : 0);
-        if (connThis == 0 && connOther == 0)
-            return false;
-        int trueThis = identifyHorizConnections(worldIn, pos, blockState);
-        int trueOther = identifyHorizConnections(worldIn, offPos, off);
-
-        // Singles (no horizontal connections) -> does it match the plane of the
-        // one above or below?
-        if (connThis == 0 && (((trueOther & 3) == 0) && trueThis != 3 || ((trueOther & 12) == 0) && trueThis == 3))
+        int trueThis = this.identifyHorizConnections(worldIn, pos, blockState);
+        int trueOther = this.identifyHorizConnections(worldIn, offPos, off);
+        if (this.connectionAxes(trueThis) != this.connectionAxes(trueOther))
         {
-            return false;
-        }
-        if (connOther == 0 && (((trueThis & 3) == 0) && trueOther != 3 || ((trueThis & 12) == 0) && trueOther == 3))
-        {
-            return false;
-        }
-
-        // Non-matching planes of connection, including all singles not already
-        // dealt with -> solid side
-        if (connThis != connOther)
             return true;
+        }
 
         // One side of connection only - and matches plane of the one
         // above/below -> no solid side
@@ -539,59 +462,106 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
         return false;
     }
 
-    private int identifyHorizConnections(BlockGetter worldIn, BlockPos pos, BlockState state)
+    private int identifyHorizConnections(BlockGetter world, BlockPos pos, BlockState state)
     {
-        BlockState north = worldIn.getBlockState(pos.north());
-        BlockState south = worldIn.getBlockState(pos.south());
-        BlockState west = worldIn.getBlockState(pos.west());
-        BlockState east = worldIn.getBlockState(pos.east());
+        int connections = this.horizontalConnections(world, pos, state);
+        return connections != 0 ? connections : this.prefersEastWest(world, pos) ? 3 : 12;
+    }
 
-        boolean connectN = this.canPaneConnectToBlock(north, state);
-        boolean connectS = this.canPaneConnectToBlock(south, state);
-        boolean connectW = this.canPaneConnectToBlock(west, state);
-        boolean connectE = this.canPaneConnectToBlock(east, state);
+    private int horizontalConnections(BlockGetter world, BlockPos pos, BlockState state)
+    {
+        return (this.canPaneConnectToBlock(world.getBlockState(pos.north()), state) ? 8 : 0)
+            | (this.canPaneConnectToBlock(world.getBlockState(pos.south()), state) ? 4 : 0)
+            | (this.canPaneConnectToBlock(world.getBlockState(pos.west()), state) ? 2 : 0)
+            | (this.canPaneConnectToBlock(world.getBlockState(pos.east()), state) ? 1 : 0);
+    }
 
-        int connections = (connectN ? 1 : 0) + (connectS ? 1 : 0) + (connectW ? 1 : 0) + (connectE ? 1 : 0);
+    private int connectionAxes(int connections)
+    {
+        return ((connections & 3) != 0 ? 2 : 0) | ((connections & 12) != 0 ? 1 : 0);
+    }
 
-        if (!connectN && !connectS && !connectW && !connectE)
+    private boolean prefersEastWest(BlockGetter world, BlockPos pos)
+    {
+        BlockPos bottom = pos;
+        for (BlockPos next = pos.below(); world.getBlockState(next).is(this); next = next.below())
         {
-            BlockState above = worldIn.getBlockState(pos.above());
-            BlockState below = worldIn.getBlockState(pos.below());
-
-            if (below.getBlock() == this && this.isConnectedEWRecursive(below, worldIn, pos.below(), Direction.DOWN))
+            int connections = this.horizontalConnections(world, next, world.getBlockState(next));
+            if (connections != 0)
             {
-                return 3;
-            } else if (above.getBlock() == this && this.isConnectedEWRecursive(above, worldIn, pos.above(), Direction.UP))
-            {
-                return 3;
+                return this.connectionAxes(connections) == 2;
             }
-            if (below.getBlock() == this && this.isConnectedNSRecursive(below, worldIn, pos.below(), Direction.DOWN))
-            {
-                return 12;
-            } else if (above.getBlock() == this && this.isConnectedNSRecursive(above, worldIn, pos.above(), Direction.UP))
-            {
-                return 12;
-            }
-            if (this.isPreferenceEW(state, worldIn, pos))
-            {
-                return 3;
-            }
+            bottom = next;
         }
 
-        return (connectN ? 8 : 0) + (connectS ? 4 : 0) + (connectW ? 2 : 0) + (connectE ? 1 : 0);
+        for (BlockPos next = pos.above(); world.getBlockState(next).is(this); next = next.above())
+        {
+            int connections = this.horizontalConnections(world, next, world.getBlockState(next));
+            if (connections != 0)
+            {
+                return this.connectionAxes(connections) == 2;
+            }
+        }
+        return this.isPreferenceEW(world.getBlockState(bottom), world, bottom);
     }
 
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
         Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random)
     {
+        ticks.scheduleTick(pos, this, 1);
         return this.connectedState(state, level, pos);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston)
+    {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!oldState.is(this) && level instanceof ServerLevel server)
+        {
+            server.scheduleTick(pos, this, 1);
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
+    {
+        BlockPos bottom = pos;
+        while (level.getBlockState(bottom.below()).is(this))
+        {
+            bottom = bottom.below();
+        }
+
+        // A change to the orientation of a column also affects the frame corners next to it.
+        for (BlockPos row = bottom; level.getBlockState(row).is(this); row = row.above())
+        {
+            refreshConnection(level, row);
+            for (Direction direction : Direction.Plane.HORIZONTAL)
+            {
+                refreshConnection(level, row.relative(direction));
+            }
+        }
+    }
+
+    private static void refreshConnection(ServerLevel level, BlockPos pos)
+    {
+        if (!level.hasChunkAt(pos))
+        {
+            return;
+        }
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof BlockSpaceGlass glass)
+        {
+            BlockState connected = glass.connectedState(state, level, pos);
+            if (connected != state)
+            {
+                level.setBlock(pos, connected, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
     }
 
     private BlockState connectedState(BlockState state, BlockGetter worldIn, BlockPos pos)
     {
-        BlockState above = worldIn.getBlockState(pos.above());
-        BlockState below = worldIn.getBlockState(pos.below());
         BlockState north = worldIn.getBlockState(pos.north());
         BlockState south = worldIn.getBlockState(pos.south());
         BlockState west = worldIn.getBlockState(pos.west());
@@ -630,34 +600,9 @@ public class BlockSpaceGlass extends Block implements IPartialSealableBlock, ISh
 
         if (connections == 0)
         {
-            if (below.getBlock() == this && this.isConnectedEWRecursive(below, worldIn, pos.below(), Direction.DOWN))
-            {
-                rot = GlassRotation.E;
-            } else if (above.getBlock() == this && this.isConnectedEWRecursive(above, worldIn, pos.above(), Direction.UP))
-            {
-                rot = GlassRotation.E;
-            }
-            if (below.getBlock() == this && this.isConnectedNSRecursive(below, worldIn, pos.below(), Direction.DOWN))
-            {
-            } else if (above.getBlock() == this && this.isConnectedNSRecursive(above, worldIn, pos.above(), Direction.UP))
-            {
-            } else if (this.isPreferenceEW(state, worldIn, pos))
-            {
-                rot = GlassRotation.E;
-            }
-
+            rot = this.prefersEastWest(worldIn, pos) ? GlassRotation.E : GlassRotation.N;
             return getModel(state, 1, rot, plateD, plateS, plateN, plateU, 0);
         }
-
-//        EnumFacing testUD = EnumFacing.UP;
-//        if (plateU && !plateD)           
-//        {
-//            testUD = EnumFacing.DOWN;
-//        }
-//        if (plateD && !plateU)           
-//        {
-//            testUD = EnumFacing.UP;
-//        }
 
         // Two glass connections in a flat plane - this also covers connected
         // flat on one side only
