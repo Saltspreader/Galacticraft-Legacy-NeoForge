@@ -21,6 +21,24 @@
     "minecraft:wake_up_from_sleep": 0
   },
   "tracks": {
+    "minecraft:visual/sky_color": {
+      "keyframes": [
+        { "ticks": 4000, "value": "#ffffff" },
+        { "ticks": 356000, "value": "#ffffff" },
+        { "ticks": 410102, "value": "#181218" },
+        { "ticks": 669898, "value": "#181218" }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/fog_color": {
+      "keyframes": [
+        { "ticks": 4000, "value": "#ffffff" },
+        { "ticks": 356000, "value": "#ffffff" },
+        { "ticks": 410102, "value": "#19151b" },
+        { "ticks": 669898, "value": "#19151b" }
+      ],
+      "modifier": "multiply"
+    },
     "minecraft:visual/sky_light_factor": {
       "keyframes": [
         {
