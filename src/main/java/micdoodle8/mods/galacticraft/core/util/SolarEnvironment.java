@@ -9,13 +9,24 @@ package micdoodle8.mods.galacticraft.core.util;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.dimension.GCOrbit;
+import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
 
 public final class SolarEnvironment
 {
     private SolarEnvironment()
     {
+    }
+
+    public static final float ASTEROID_SUN_ANGLE = 90F;
+
+    public static float sunAngleDegrees(Level level, BlockPos pos)
+    {
+        return level.dimension().equals(GCPlanetDimensions.ASTEROIDS) ? ASTEROID_SUN_ANGLE
+            : Mth.wrapDegrees(level.environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, pos));
     }
 
     public static float generationMultiplier(Level level, BlockPos position)

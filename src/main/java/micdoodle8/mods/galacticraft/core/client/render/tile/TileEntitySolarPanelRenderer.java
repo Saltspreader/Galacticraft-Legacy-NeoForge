@@ -57,8 +57,7 @@ public final class TileEntitySolarPanelRenderer
     {
         BlockEntityRenderer.super.extractRenderState(tile, state, partialTick, camera, breakProgress);
         state.texture = tile.tierGC == 2 ? ADVANCED : BASIC;
-        // The two legacy sky angles differed by this fixed fraction of a turn.
-        state.tilt = tile.currentAngle + 0.784690560F * 360F;
+        state.tilt = tile.getPanelTilt();
     }
 
     @Override

@@ -10,7 +10,6 @@ package micdoodle8.mods.galacticraft.core.tile;
 import micdoodle8.mods.galacticraft.core.util.SolarEnvironment;
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
-import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import micdoodle8.mods.galacticraft.api.prefab.core.LegacyBlockMetadata;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -61,6 +60,8 @@ public class TileEntitySolar extends TileBaseUniversalElectricalSource implement
 
     @NetworkedField(targetSide = LogicalSide.CLIENT)
     public int              solarStrength      = 0;
+    private static final float FLAT_ANGLE = 77.5F;
+    private static final float MAX_TRACKING_TILT = 62.5F;
     public float            targetAngle;
     public float            currentAngle;
     @NetworkedField(targetSide = LogicalSide.CLIENT)
@@ -118,6 +119,19 @@ public class TileEntitySolar extends TileBaseUniversalElectricalSource implement
 
         super.update();
 
+        float sunAngle = SolarEnvironment.sunAngleDegrees(this.getLevel(), this.getBlockPos());
+        boolean daylight = SolarEnvironment.isOrbitLevel(this.getLevel())
+            || this.getLevel().isBrightOutside() && Math.abs(sunAngle) <= 90F;
+        if (!daylight || this.getLevel().isRaining() || this.getLevel().isThundering())
+        {
+            this.targetAngle = FLAT_ANGLE + 180F;
+        }
+        else
+        {
+            this.targetAngle = FLAT_ANGLE + (this.tierGC == 2 ? Mth.clamp(sunAngle, -MAX_TRACKING_TILT, MAX_TRACKING_TILT) : 0F);
+        }
+        this.currentAngle += Mth.wrapDegrees(this.targetAngle - this.currentAngle) / 20F;
+
         if (!this.getLevel().isClientSide())
         {
             this.recharge(this.getInventory().get(0));
@@ -134,8 +148,9 @@ public class TileEntitySolar extends TileBaseUniversalElectricalSource implement
                 if (this.getLevel().isBrightOutside() && (SolarEnvironment.isGalacticraftDimension(this.getLevel()) || !this.getLevel().isRaining() && !this.getLevel().isThundering()))
                 {
                     double distance = 100.0D;
-                    double sinA = -Math.sin((this.currentAngle - 77.5D) / Constants.RADIANS_TO_DEGREES_D);
-                    double cosA = Math.abs(Math.cos((this.currentAngle - 77.5D) / Constants.RADIANS_TO_DEGREES_D));
+                    double radians = Math.toRadians(sunAngle);
+                    double sunX = -Math.sin(radians);
+                    double sunY = Math.max(0D, Math.cos(radians));
 
                     for (int x = -1; x <= 1; x++)
                     {
@@ -170,7 +185,7 @@ public class TileEntitySolar extends TileBaseUniversalElectricalSource implement
                                 BlockVec3 blockVec = new BlockVec3(this).translate(x, 3, z);
                                 for (double d = 0.0D; d < distance; d++)
                                 {
-                                    BlockVec3 blockAt = blockVec.clone().translate((int) (d * sinA), (int) (d * cosA), 0);
+                                    BlockVec3 blockAt = blockVec.clone().translate((int) (d * sunX), (int) (d * sunY), 0);
                                     BlockState state = blockAt.getBlockState(this.getLevel());
 
                                     if (state == null)
@@ -195,47 +210,6 @@ public class TileEntitySolar extends TileBaseUniversalElectricalSource implement
                 }
             }
         }
-
-        float sunAngle = WorldUtil.sunAngle(this.getLevel()) - 0.7845194F;
-        float celestialAngle = (sunAngle < 0.0F ? sunAngle + 1.0F : sunAngle) * 360.0F;
-        if (!(SolarEnvironment.isOrbitLevel(this.getLevel())))
-            celestialAngle += 12.5F;
-        if (SolarEnvironment.isVenus(this.getLevel()))
-            celestialAngle = 180F - celestialAngle;
-        celestialAngle %= 360;
-        boolean isDaytime = this.getLevel().isBrightOutside() && (celestialAngle < 180.5F || celestialAngle > 359.5F) || SolarEnvironment.isOrbitLevel(this.getLevel());
-
-        if (this.tierGC == 1)
-        {
-            if (!isDaytime || this.getLevel().isRaining() || this.getLevel().isThundering())
-            {
-                this.targetAngle = 77.5F + 180.0F;
-            } else
-            {
-                this.targetAngle = 77.5F;
-            }
-        } else
-        {
-            if (!isDaytime || this.getLevel().isRaining() || this.getLevel().isThundering())
-            {
-                this.targetAngle = 77.5F + 180F;
-            } else if (celestialAngle > 27.5F && celestialAngle < 152.5F)
-            {
-                float difference = this.targetAngle - celestialAngle + 12.5F;
-
-                this.targetAngle -= difference / 20.0F;
-            } else if (celestialAngle <= 27.5F || celestialAngle > 270F)
-            {
-                this.targetAngle = 15F;
-            } else if (celestialAngle >= 152.5F)
-            {
-                this.targetAngle = 140F;
-            }
-        }
-
-        float difference = this.targetAngle - this.currentAngle;
-
-        this.currentAngle += difference / 20.0F;
 
         if (!this.getLevel().isClientSide())
         {
@@ -283,18 +257,15 @@ public class TileEntitySolar extends TileBaseUniversalElectricalSource implement
             return 0;
         }
 
-        float sunAngle = WorldUtil.sunAngle(this.getLevel()) - 0.784690560F;
-        float celestialAngle = (sunAngle < 0.0F ? sunAngle + 1.0F : sunAngle) * 360.0F;
-        if (!(SolarEnvironment.isOrbitLevel(this.getLevel())))
-            celestialAngle += 12.5F;
-
-        if (SolarEnvironment.isVenus(this.getLevel()))
-            celestialAngle = 180F - celestialAngle;
-        celestialAngle %= 360F;
-
-        float difference = (180.0F - Math.abs((this.currentAngle + 12.5F) % 180F - celestialAngle)) / 180.0F;
+        float sunAngle = SolarEnvironment.sunAngleDegrees(this.getLevel(), this.getBlockPos());
+        float difference = 1F - Math.abs(Mth.wrapDegrees(this.getPanelTilt() - sunAngle)) / 180F;
 
         return Mth.floor(0.01F * difference * difference * (this.solarStrength * (Math.abs(difference) * 500.0F)) * this.getSolarBoost());
+    }
+
+    public float getPanelTilt()
+    {
+        return Mth.wrapDegrees(this.currentAngle - FLAT_ANGLE);
     }
 
     public float getSolarBoost()
