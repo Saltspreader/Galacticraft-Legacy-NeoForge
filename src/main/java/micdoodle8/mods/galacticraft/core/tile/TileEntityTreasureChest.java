@@ -39,7 +39,9 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -54,7 +56,7 @@ import micdoodle8.mods.miccore.Annotations;
 import micdoodle8.mods.galacticraft.api.item.IKeyable;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.network.PacketSimple;
+import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 
 public class TileEntityTreasureChest extends TileEntityAdvanced implements Container, IKeyable, WorldlyContainer
@@ -377,17 +379,16 @@ public class TileEntityTreasureChest extends TileEntityAdvanced implements Conta
     @Override
     public boolean onActivatedWithoutKey(Player player, Direction face)
     {
-        if (this.locked)
+        if (this.locked && player instanceof ServerPlayer serverPlayer)
         {
-            if (player.level().isClientSide())
+            var stats = GCPlayerStats.get(serverPlayer);
+            if (stats != null && stats.getChatCooldown() == 0)
             {
-                GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(PacketSimple.EnumSimplePacket.S_ON_FAILED_CHEST_UNLOCK, GCCoreUtil.getDimensionID(this.getLevel()), new Object[]
-                {this.getTierOfKeyRequired()}));
+                serverPlayer.sendSystemMessage(Component.translatable("gui.chest.warning.wrongkey", this.getTierOfKeyRequired()));
+                stats.setChatCooldown(100);
             }
-            return true;
         }
-
-        return false;
+        return this.locked;
     }
 
     @Override

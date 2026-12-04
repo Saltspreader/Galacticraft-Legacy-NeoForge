@@ -8,7 +8,6 @@
 package micdoodle8.mods.galacticraft.planets.mars.tile;
 
 import micdoodle8.mods.galacticraft.core.GCBlockEntities;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.Level;
 import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.world.level.material.Fluids;
@@ -205,16 +204,16 @@ public class TileEntityTerraformer extends TileBaseElectricBlockWithInventory im
                     }
                 }
 
-                BlockState replacement = makeWater ? Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 1) : Blocks.GRASS_BLOCK.defaultBlockState();
-                level.setBlockAndUpdate(vec, replacement);
+                BlockState replacement = makeWater ? Blocks.WATER.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
+                boolean placed = level.setBlockAndUpdate(vec, replacement);
 
-                if (!makeWater)
+                if (placed && !makeWater)
                 {
                     this.useCount[0]++;
                     this.waterTank.drain(1, FluidAction.EXECUTE);
                     this.checkUsage(1);
                 }
-                else
+                else if (placed)
                 {
                     this.checkUsage(2);
                 }

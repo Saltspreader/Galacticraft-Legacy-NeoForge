@@ -88,6 +88,7 @@ import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.client.gui.container.GuiPositionedContainer;
 import micdoodle8.mods.galacticraft.core.entities.EntityLanderBase;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
+import micdoodle8.mods.galacticraft.core.tile.TileEntityTreasureChest;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStatsClient;
 import micdoodle8.mods.galacticraft.core.network.PacketSimple;
 import micdoodle8.mods.galacticraft.core.network.PacketSimple.EnumSimplePacket;
@@ -214,7 +215,8 @@ public class EventHandlerGC
         }
 
         ItemStack stack = event.getItemStack();
-        if (level.getBlockEntity(pos) instanceof IKeyable lock)
+        if (level.getBlockEntity(pos) instanceof IKeyable lock
+            && !(lock instanceof TileEntityTreasureChest))
         {
             if (stack.getItem() instanceof IKeyItem key)
             {

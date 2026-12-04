@@ -969,11 +969,7 @@ public class PacketSimple extends PacketBase
                 }
                 break;
             case S_ON_FAILED_CHEST_UNLOCK:
-                if (stats.getChatCooldown() == 0)
-                {
-                    player.sendSystemMessage(Component.literal(GCCoreUtil.translateWithFormat("gui.chest.warning.wrongkey", this.data.get(0))));
-                    stats.setChatCooldown(100);
-                }
+                // Older clients sent this before the server validated their chest interaction.
                 break;
             case S_RENAME_SPACE_STATION:
                 final SpaceStationWorldData ssdata = SpaceStationWorldData.getStationData(playerBase.level(), (Integer) this.data.get(1), playerBase);

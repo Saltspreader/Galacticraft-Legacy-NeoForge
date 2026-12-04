@@ -405,17 +405,36 @@ public class BlockTier1TreasureChest extends Block implements EntityBlock, IShif
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, InteractionHand hand, BlockHitResult hit)
     {
-        if (level.getBlockEntity(pos) instanceof TileEntityTreasureChest chest && chest.locked
-            && stack.getItem() instanceof IKeyItem key)
+        if (!(level.getBlockEntity(pos) instanceof TileEntityTreasureChest chest))
         {
-            int tier = key.getTier(stack);
-            if (tier == -1 || tier == chest.getTierOfKeyRequired())
-            {
-                chest.onValidKeyActivated(player, stack, hit.getDirection());
-                return InteractionResult.SUCCESS;
-            }
+            return InteractionResult.PASS;
         }
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!chest.locked)
+        {
+            return this.useWithoutItem(state, level, pos, player, hit);
+        }
+        if (matchesKey(chest, stack))
+        {
+            chest.onValidKeyActivated(player, stack, hit.getDirection());
+            openChest(chest, player);
+            return InteractionResult.SUCCESS;
+        }
+        if (hand == InteractionHand.MAIN_HAND && matchesKey(chest, player.getOffhandItem()))
+        {
+            return InteractionResult.PASS;
+        }
+        chest.onActivatedWithoutKey(player, hit.getDirection());
+        return InteractionResult.SUCCESS;
+    }
+
+    private static boolean matchesKey(TileEntityTreasureChest chest, ItemStack stack)
+    {
+        if (stack.isEmpty() || !(stack.getItem() instanceof IKeyItem key))
+        {
+            return false;
+        }
+        int tier = key.getTier(stack);
+        return tier == -1 || tier == chest.getTierOfKeyRequired();
     }
 
     @Override
@@ -423,14 +442,26 @@ public class BlockTier1TreasureChest extends Block implements EntityBlock, IShif
     {
         if (level.getBlockEntity(pos) instanceof TileEntityTreasureChest chest)
         {
-            if (player instanceof ServerPlayer serverPlayer && !chest.locked)
+            if (chest.locked)
             {
-                serverPlayer.openMenu(new SimpleMenuProvider(chest::createContainer,
-                    Component.translatable("container.treasurechest.name")));
+                chest.onActivatedWithoutKey(player, hit.getDirection());
+            }
+            else
+            {
+                openChest(chest, player);
             }
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
+    }
+
+    private static void openChest(TileEntityTreasureChest chest, Player player)
+    {
+        if (player instanceof ServerPlayer serverPlayer)
+        {
+            serverPlayer.openMenu(new SimpleMenuProvider(chest::createContainer,
+                Component.translatable("container.treasurechest.name")));
+        }
     }
 
     @Override

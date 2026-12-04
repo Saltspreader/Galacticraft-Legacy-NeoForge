@@ -25,6 +25,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
@@ -59,6 +60,14 @@ public final class TileEntityBubbleProviderRenderer<E extends BlockEntity & IBub
         state.radius = tile.getBubbleVisible() ? tile.getBubbleSize() : 0F;
         var color = tile.getColor();
         state.color = ARGB.colorFromFloat(30F / 255F, (float) color.x, (float) color.y, (float) color.z);
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(E tile)
+    {
+        Vec3 center = Vec3.atBottomCenterOf(tile.getBlockPos()).add(0, 1, 0);
+        double radius = Math.max(0.5, tile.getBubbleSize());
+        return AABB.ofSize(center, radius * 2, radius * 2, radius * 2);
     }
 
     @Override
