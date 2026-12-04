@@ -27,6 +27,7 @@ import net.neoforged.api.distmarker.Dist;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -73,6 +74,7 @@ import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceStationWorldData;
 import micdoodle8.mods.galacticraft.core.entities.EntityCelestialFake;
+import micdoodle8.mods.galacticraft.core.entities.EntityLanderBase;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerHandler;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
 import micdoodle8.mods.galacticraft.core.items.ItemParaChute;
@@ -600,41 +602,44 @@ public class WorldUtil
                 && stats.getExtendedInventory().getItem(4).getItem() instanceof ItemParaChute;
             GCPlayerHandler.setUsingParachute(player, stats, parachute);
 
-            if (stats.getRocketStacks() != null && !stats.getRocketStacks().isEmpty())
+            if (transferInv && !ridingRocket && stats.getRocketStacks() != null && !stats.getRocketStacks().isEmpty())
             {
                 for (int stack = 0; stack < stats.getRocketStacks().size(); stack++)
                 {
-                    if (transferInv)
+                    if (stats.getRocketStacks().get(stack).isEmpty())
                     {
-                        if (stats.getRocketStacks().get(stack).isEmpty())
+                        if (stack == stats.getRocketStacks().size() - 1)
                         {
-                            if (stack == stats.getRocketStacks().size() - 1)
+                            if (stats.getRocketItem() != null)
                             {
-                                if (stats.getRocketItem() != null)
-                                {
-                                    stats.getRocketStacks().set(stack, GCItemData.variantStack(stats.getRocketItem(), 1, stats.getRocketType()));
-                                }
-                            } else if (stack == stats.getRocketStacks().size() - 2)
-                            {
-                                ItemStack launchpad = stats.getLaunchpadStack();
-                                stats.getRocketStacks().set(stack, launchpad == null ? ItemStack.EMPTY : launchpad);
-                                stats.setLaunchpadStack(null);
+                                ItemStack rocket = GCItemData.variantStack(stats.getRocketItem(), 1, stats.getRocketType());
+                                GCItemData.setInt(rocket, "RocketFuel", 0);
+                                stats.getRocketStacks().set(stack, rocket);
                             }
+                        } else if (stack == stats.getRocketStacks().size() - 2)
+                        {
+                            ItemStack launchpad = stats.getLaunchpadStack();
+                            stats.getRocketStacks().set(stack, launchpad == null ? ItemStack.EMPTY : launchpad);
+                            stats.setLaunchpadStack(null);
                         }
-                    } else
-                    {
-                        stats.getRocketStacks().set(stack, ItemStack.EMPTY);
                     }
                 }
+            } else if (!transferInv && stats.getRocketStacks() != null)
+            {
+                Collections.fill(stats.getRocketStacks(), ItemStack.EMPTY);
             }
 
-            if (transferInv && stats.getChestSpawnCooldown() == 0)
+            if (transferInv && !ridingRocket && stats.getChestSpawnCooldown() == 0)
             {
                 stats.setChestSpawnVector(type.getParaChestSpawnLocation(player.level(), player, new Random()));
                 stats.setChestSpawnCooldown(200);
             }
         }
         type.onSpaceDimensionChanged(destination, player, ridingRocket);
+        if (stats != null && !ridingRocket && player.getVehicle() instanceof EntityLanderBase)
+        {
+            stats.setFuelLevel(0);
+        }
     }
 
     private static void resetPlayerAfterTransfer(ServerPlayer player, ServerLevel destination)

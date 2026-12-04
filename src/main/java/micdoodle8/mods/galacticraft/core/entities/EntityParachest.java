@@ -16,7 +16,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.ContainerHelper;
 import net.neoforged.neoforge.fluids.FluidStack;
-import micdoodle8.mods.galacticraft.core.compat.transfer.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -214,9 +213,9 @@ public class EntityParachest extends Entity
             chest.setSizeInventory(Math.max(3, this.cargo.size() + 1));
             chest.color = this.getColor();
             Collections.copy(chest.getInventory(), this.cargo);
-            if (this.fuelLevel > 0 && GCFluids.FUEL.source.get() != null)
+            if (this.fuelLevel > 0)
             {
-                chest.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), this.fuelLevel), FluidAction.EXECUTE);
+                chest.fuelTank.setFluid(new FluidStack(GCFluids.FUEL.source.get(), this.fuelLevel));
             }
             chest.setChanged();
         }

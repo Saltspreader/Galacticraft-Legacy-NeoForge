@@ -153,12 +153,9 @@ public class ItemTier3Rocket extends ItemGC implements IHoldableItem, ISortableI
             tooltip.accept(Component.literal(EnumColor.RED + "\u00a7o" + GCCoreUtil.translate("gui.creative_only.desc")));
         }
 
-        var savedFuel = GCItemData.rocketFuel(par1ItemStack);
-        if (savedFuel.isPresent())
-        {
-            int capacity = EntityTier3Rocket.BASE_FUEL_CAPACITY;
-            tooltip.accept(Component.literal(GCCoreUtil.translate("gui.message.fuel.name") + ": " + savedFuel.get() + " / " + (capacity * ConfigManagerCore.rocketFuelFactor)));
-        }
+        int capacity = EntityTier3Rocket.BASE_FUEL_CAPACITY * ConfigManagerCore.rocketFuelFactor;
+        int fuel = GCItemData.rocketFuel(par1ItemStack).orElse(type.getPreFueled() ? capacity : 0);
+        tooltip.accept(Component.literal(GCCoreUtil.translate("gui.message.fuel.name") + ": " + fuel + " / " + capacity + " mB"));
     }
 
     @Override
@@ -210,13 +207,10 @@ public class ItemTier3Rocket extends ItemGC implements IHoldableItem, ISortableI
         rocket.setYRot(rocket.getYRot() + 45.0F);
         rocket.setPos(rocket.getX(), rocket.getY() + rocket.getOnPadYOffset(), rocket.getZ());
 
-        var storedFuel = GCItemData.rocketFuel(stack);
-        if (rocket.getRocketType().getPreFueled())
+        int fuel = GCItemData.rocketFuel(stack).orElseGet(() -> rocket.getRocketType().getPreFueled() ? rocket.getMaxFuel() : 0);
+        if (fuel > 0)
         {
-            rocket.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), rocket.getMaxFuel()), FluidAction.EXECUTE);
-        } else if (storedFuel.isPresent())
-        {
-            rocket.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), storedFuel.get()), FluidAction.EXECUTE);
+            rocket.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), fuel), FluidAction.EXECUTE);
         }
 
         return worldIn.addFreshEntity(rocket);

@@ -1367,16 +1367,17 @@ public class GCPlayerHandler
 
             if (stats.getChestSpawnCooldown() == 180)
             {
-                if (stats.getChestSpawnVector() != null)
+                if (!player.level().isClientSide() && stats.getChestSpawnVector() != null)
                 {
                     EntityParachest chest = new EntityParachest(player.level(), stats.getRocketStacks(), stats.getFuelLevel());
 
                     chest.setPos(stats.getChestSpawnVector().x, stats.getChestSpawnVector().y, stats.getChestSpawnVector().z);
                     chest.setColor(stats.getParachuteInSlot().isEmpty() ? DyeColor.WHITE : ItemParaChute.getDyeEnumFromParachuteDamage(GCItemData.variant(stats.getParachuteInSlot())));
 
-                    if (!player.level().isClientSide())
+                    if (player.level().addFreshEntity(chest))
                     {
-                        player.level().addFreshEntity(chest);
+                        stats.setFuelLevel(0);
+                        stats.setChestSpawnVector(null);
                     }
                 }
             }

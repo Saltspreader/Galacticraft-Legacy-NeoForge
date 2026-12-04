@@ -37,6 +37,9 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
     private final VehicleMesh mesh;
     private final RenderType renderType;
     private final Vector3fc[] extents;
+    private final Vector3fc[] guiPositions;
+    private float lastGuiSpin = Float.NaN;
+    private Matrix4f guiTransform;
 
     private RocketItemModel(ResourceManager resources, String namespace, String meshName, String texture, String... objects)
     {
@@ -45,6 +48,7 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
         var bounds = new ArrayList<Vector3fc>(8);
         this.mesh.collectBounds(bounds::add);
         this.extents = bounds.toArray(Vector3fc[]::new);
+        this.guiPositions = this.mesh.positions();
     }
 
     public static void register()
@@ -96,10 +100,16 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
 
     private Matrix4f inventoryTransform(boolean animated)
     {
-        float spin = animated ? ClientUtil.getClientTimeTotal() / 1000.0F : 0.0F;
-        Matrix4f rotation = new Matrix4f().rotateX((float) Math.toRadians(20))
-            .rotateY((float) Math.toRadians(30) + spin);
-        return ItemModelTransforms.fitGui(this.extents, rotation);
+        float spin = animated ? (float) (ClientUtil.getClientTimeTotal() / 1000.0 % (2 * Math.PI)) : 0.0F;
+        if (spin != this.lastGuiSpin)
+        {
+            // The legacy icon combines a three-quarter view with a fixed launch angle.
+            Matrix4f rotation = new Matrix4f().rotateX((float) Math.toRadians(30))
+                .rotateY((float) Math.toRadians(-45)).rotateX((float) Math.toRadians(45)).rotateY(spin);
+            this.guiTransform = ItemModelTransforms.fitGui(this.guiPositions, rotation, 0.94F);
+            this.lastGuiSpin = spin;
+        }
+        return this.guiTransform;
     }
 
     @Override

@@ -140,6 +140,11 @@ public final class VehicleMesh
         }
     }
 
+    public Vector3fc[] positions()
+    {
+        return this.vertices.stream().map(Vertex::position).distinct().toArray(Vector3fc[]::new);
+    }
+
     public void submit(PoseStack pose, SubmitNodeCollector collector, RenderType type, int light, int color)
     {
         this.submit(pose, collector, type, light, OverlayTexture.NO_OVERLAY, color);

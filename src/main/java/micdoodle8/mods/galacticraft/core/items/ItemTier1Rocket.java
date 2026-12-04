@@ -144,13 +144,10 @@ public class ItemTier1Rocket extends ItemGC implements IHoldableItem, ISortableI
 
         spaceship.setPos(spaceship.getX(), spaceship.getY() + spaceship.getOnPadYOffset(), spaceship.getZ());
 
-        var storedFuel = GCItemData.rocketFuel(stack);
-        if (spaceship.rocketType.getPreFueled())
+        int fuel = GCItemData.rocketFuel(stack).orElseGet(() -> spaceship.rocketType.getPreFueled() ? spaceship.getMaxFuel() : 0);
+        if (fuel > 0)
         {
-            spaceship.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), spaceship.getMaxFuel()), FluidAction.EXECUTE);
-        } else if (storedFuel.isPresent())
-        {
-            spaceship.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), storedFuel.get()), FluidAction.EXECUTE);
+            spaceship.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), fuel), FluidAction.EXECUTE);
         }
 
         return worldIn.addFreshEntity(spaceship);
@@ -180,12 +177,9 @@ public class ItemTier1Rocket extends ItemGC implements IHoldableItem, ISortableI
             tooltip.accept(Component.literal(EnumColor.RED + "\u00a7o" + GCCoreUtil.translate("gui.creative_only.desc")));
         }
 
-        var savedFuel = GCItemData.rocketFuel(par1ItemStack);
-        if (savedFuel.isPresent())
-        {
-            int capacity = EntityTier1Rocket.BASE_FUEL_CAPACITY;
-            tooltip.accept(Component.literal(GCCoreUtil.translate("gui.message.fuel.name") + ": " + savedFuel.get() + " / " + (capacity * ConfigManagerCore.rocketFuelFactor)));
-        }
+        int capacity = EntityTier1Rocket.BASE_FUEL_CAPACITY * ConfigManagerCore.rocketFuelFactor;
+        int fuel = GCItemData.rocketFuel(par1ItemStack).orElse(type.getPreFueled() ? capacity : 0);
+        tooltip.accept(Component.literal(GCCoreUtil.translate("gui.message.fuel.name") + ": " + fuel + " / " + capacity + " mB"));
     }
 
     @Override

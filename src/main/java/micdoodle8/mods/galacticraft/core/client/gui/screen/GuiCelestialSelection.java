@@ -43,13 +43,13 @@ import micdoodle8.mods.galacticraft.core.util.PlayerUtil;
 import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.CameraType;
-import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.Identifier;
@@ -77,6 +77,8 @@ public class GuiCelestialSelection extends Screen
     protected boolean doneZooming = false;
     protected float preSelectZoom = 0.0F;
     protected Vector2f preSelectPosition = new Vector2f();
+    private float zoomStart;
+    private final Vector2f zoomStartPosition = new Vector2f();
     protected static Identifier guiMain0 = Identifier.fromNamespaceAndPath(Constants.ASSET_PREFIX, "textures/gui/celestialselection.png");
     protected static Identifier guiMain1 = Identifier.fromNamespaceAndPath(Constants.ASSET_PREFIX, "textures/gui/celestialselection1.png");
     protected float ticksSinceSelectionF = 0;
@@ -115,7 +117,7 @@ public class GuiCelestialSelection extends Screen
     protected String selectedStationOwner = "";
     protected int spaceStationListOffset = 0;
     protected boolean renamingSpaceStation;
-    protected String renamingString = "";
+    private EditBox stationNameInput;
     protected Vector2f translation = new Vector2f(0.0F, 0.0F);
     protected boolean mouseDragging = false;
     public boolean canCreateStations = false;
@@ -147,6 +149,16 @@ public class GuiCelestialSelection extends Screen
     {
         GuiCelestialSelection.BORDER_SIZE = this.width / 65;
         GuiCelestialSelection.BORDER_EDGE_SIZE = GuiCelestialSelection.BORDER_SIZE / 4;
+
+        this.stationNameInput = this.addRenderableWidget(new EditBox(this.font, this.width / 2 - 79,
+            this.height / 2 - 19, 155, 13, this.stationNameInput, Component.translatable("gui.message.assign_name.name")));
+        this.stationNameInput.setBordered(false);
+        this.stationNameInput.setMaxLength(MAX_SPACE_STATION_NAME_LENGTH);
+        this.stationNameInput.setVisible(this.renamingSpaceStation);
+        if (this.renamingSpaceStation)
+        {
+            this.setFocused(this.stationNameInput);
+        }
 
         this.bodiesToRender.clear();
         for (SolarSystem solarSystem : GalaxyRegistry.getRegisteredSolarSystems().values())
@@ -320,6 +332,13 @@ public class GuiCelestialSelection extends Screen
         return new Vector2f(v0.x + t * (v1.x - v0.x), v0.y + t * (v1.y - v0.y));
     }
 
+    private void beginSelectionZoom()
+    {
+        this.zoomStart = this.zoom;
+        this.zoomStartPosition.set(this.position);
+        this.doneZooming = false;
+    }
+
     protected float getZoomAdvanced()
     {
         if (this.ticksTotalF < 30)
@@ -349,14 +368,9 @@ public class GuiCelestialSelection extends Screen
 
         if (!this.doneZooming)
         {
-            float f = this.lerp(this.preSelectZoom, 12, Math.max(0.0F, Math.min((this.ticksSinceSelectionF - 20) / 40.0F, 1.0F)));
-
-            if (f >= 11.95F)
-            {
-                this.doneZooming = true;
-            }
-
-            return f;
+            float progress = Math.clamp((this.ticksSinceSelectionF - 20) / 40.0F, 0.0F, 1.0F);
+            this.doneZooming = progress == 1.0F;
+            return this.lerp(this.zoomStart, 12 + this.planetZoom, progress);
         }
 
         return 12 + this.planetZoom;
@@ -390,51 +404,38 @@ public class GuiCelestialSelection extends Screen
             return new Vector2f(this.position.x + translation.x, this.position.y + translation.y);
         }
 
-        Vector2f pos = new Vector2f(this.preSelectPosition);
-
-        if (this.lastSelectedBody != null)
-        {
-            Vector3f pos3 = this.getCelestialBodyPosition(this.lastSelectedBody);
-            pos.x = pos3.x;
-            pos.y = pos3.y;
-        }
-
         Vector3f posVec = this.getCelestialBodyPosition(this.selectedBody);
-        return this.lerpVec2(pos, new Vector2f(posVec.x, posVec.y), Math.max(0.0F, Math.min((this.ticksSinceSelectionF - 18) / 7.5F, 1.0F)));
+        return this.lerpVec2(this.zoomStartPosition, new Vector2f(posVec.x, posVec.y), Math.max(0.0F, Math.min((this.ticksSinceSelectionF - 18) / 7.5F, 1.0F)));
     }
 
     @Override
     public boolean keyPressed(KeyEvent event)
     {
         int key = event.key();
+        if (this.renamingSpaceStation)
+        {
+            if (key == InputConstants.KEY_ESCAPE)
+            {
+                this.closeStationRename();
+            }
+            else if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER)
+            {
+                this.applyStationRename();
+            }
+            else
+            {
+                this.stationNameInput.keyPressed(event);
+            }
+            return true;
+        }
         if (key == InputConstants.KEY_ESCAPE)
         {
-            if (this.renamingSpaceStation)
-            {
-                this.renamingSpaceStation = false;
-                return true;
-            }
             if (this.selectedBody != null)
             {
                 this.unselectCelestialBody();
                 return true;
             }
             return this.mapMode && super.keyPressed(event);
-        }
-        if (this.renamingSpaceStation)
-        {
-            if (key == InputConstants.KEY_BACKSPACE && !this.renamingString.isEmpty())
-            {
-                int end = this.renamingString.offsetByCodePoints(this.renamingString.length(), -1);
-                this.renamingString = this.renamingString.substring(0, end);
-            }
-            else if (event.isPaste())
-            {
-                String pasted = this.minecraft.keyboardHandler.getClipboard();
-                pasted.codePoints().filter(codePoint -> new CharacterEvent(codePoint).isAllowedChatCharacter())
-                    .forEach(this::appendRenameCharacter);
-            }
-            return true;
         }
         if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER)
         {
@@ -444,25 +445,35 @@ public class GuiCelestialSelection extends Screen
         return super.keyPressed(event);
     }
 
-    @Override
-    public boolean charTyped(CharacterEvent event)
+    private void openStationRename(StationDataGUI station)
     {
-        if (!this.renamingSpaceStation)
-        {
-            return super.charTyped(event);
-        }
-        if (event.isAllowedChatCharacter())
-        {
-            this.appendRenameCharacter(event.codepoint());
-        }
-        return true;
+        this.renamingSpaceStation = true;
+        this.stationNameInput.setValue(station.getStationName() == null ? "" : station.getStationName());
+        this.stationNameInput.setVisible(true);
+        this.setFocused(this.stationNameInput);
+        this.stationNameInput.setHighlightPos(0);
     }
 
-    private void appendRenameCharacter(int codePoint)
+    private void closeStationRename()
     {
-        if (this.renamingString.length() + Character.charCount(codePoint) <= MAX_SPACE_STATION_NAME_LENGTH)
+        this.renamingSpaceStation = false;
+        this.stationNameInput.setVisible(false);
+        this.setFocused(null);
+    }
+
+    private void applyStationRename()
+    {
+        if (this.selectedBody instanceof Satellite satellite)
         {
-            this.renamingString += Character.toString(codePoint);
+            StationDataGUI station = this.findStation(satellite, this.selectedStationOwner);
+            String name = this.stationNameInput.getValue().strip();
+            if (this.minecraft.level != null && station != null && station.getStationDimensionID() != null && !name.isEmpty())
+            {
+                station.setStationName(name);
+                GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(EnumSimplePacket.S_RENAME_SPACE_STATION,
+                    GCCoreUtil.getDimensionID(this.minecraft.level), new Object[]{name, station.getStationDimensionID()}));
+                this.closeStationRename();
+            }
         }
     }
 
@@ -673,9 +684,39 @@ public class GuiCelestialSelection extends Screen
         }
         if (event.button() != InputConstants.MOUSE_BUTTON_LEFT)
         {
-            return false;
+            return this.renamingSpaceStation;
         }
+
+        if (this.renamingSpaceStation)
+        {
+            double x = event.x() - this.width / 2;
+            double y = event.y() - this.height / 2;
+            if (y >= 21 && y < 33)
+            {
+                if (x >= -73 && x < -1)
+                {
+                    this.applyStationRename();
+                }
+                else if (x >= 0 && x < 72)
+                {
+                    this.closeStationRename();
+                }
+            }
+            return true;
+        }
+
+        CelestialBody previousBody = this.selectedBody;
+        EnumSelection previousSelection = this.selectionState;
         this.clickMap((int) event.x(), (int) event.y());
+        if (this.isZoomed() && (this.selectedBody != previousBody || previousSelection != EnumSelection.ZOOMED))
+        {
+            this.beginSelectionZoom();
+        }
+        if (this.selectedBody != previousBody && this.selectedBody instanceof Satellite satellite
+            && this.stationsFor(satellite).size() == 1)
+        {
+            this.selectedStationOwner = this.stationsFor(satellite).keySet().iterator().next();
+        }
         return true;
     }
 
@@ -710,10 +751,7 @@ public class GuiCelestialSelection extends Screen
                             if (!this.isZoomed())
                             {
                                 this.selectionState = EnumSelection.ZOOMED;
-                                this.preSelectZoom = this.zoom;
-                                this.preSelectPosition = new Vector2f(this.position);
                                 this.ticksSinceSelectionF = 0;
-                                this.doneZooming = false;
                             }
                             return;
                         }
@@ -748,105 +786,78 @@ public class GuiCelestialSelection extends Screen
 
         if (this.selectedBody instanceof Satellite)
         {
-            if (this.renamingSpaceStation)
+            if (x >= width / 2 - 47 && x <= width / 2 - 47 + 94 && y >= TOP && y <= TOP + 11)
             {
-                if (x >= width / 2 - 90 && x <= width / 2 + 90 && y >= this.height / 2 - 38 && y <= this.height / 2 + 38)
+                if (this.selectedStationOwner.length() != 0 && this.selectedStationOwner.equalsIgnoreCase(PlayerUtil.getName(this.minecraft.player)))
                 {
-                    // Apply
-                    if (x >= width / 2 - 90 + 17 && x <= width / 2 - 90 + 17 + 72 && y >= this.height / 2 - 38 + 59 && y <= this.height / 2 - 38 + 59 + 12)
+                    StationDataGUI station = this.findStation((Satellite) this.selectedBody, this.selectedStationOwner);
+                    if (station != null)
                     {
-                        StationDataGUI station = this.findStation((Satellite) this.selectedBody, this.selectedStationOwner);
-                        if (this.minecraft.level != null && station != null && station.getStationDimensionID() != null)
-                        {
-                            station.setStationName(this.renamingString);
-                            GalacticraftCore.packetPipeline.sendToServer(new PacketSimple(EnumSimplePacket.S_RENAME_SPACE_STATION,
-                                GCCoreUtil.getDimensionID(this.minecraft.level), new Object[]{this.renamingString, station.getStationDimensionID()}));
-                        }
-                        this.renamingSpaceStation = false;
+                        this.openStationRename(station);
+                        return;
                     }
-                    // Cancel
-                    if (x >= width / 2 && x <= width / 2 + 72 && y >= this.height / 2 - 38 + 59 && y <= this.height / 2 - 38 + 59 + 12)
-                    {
-                        this.renamingSpaceStation = false;
-                    }
-                    clickHandled = true;
                 }
-            } else
+            }
+
+            Satellite selectedSatellite = (Satellite) this.selectedBody;
+            int stationListSize = this.stationsFor(selectedSatellite).size();
+            int max = Math.min((this.height / 2) / 14, stationListSize);
+
+            int xPos;
+            int yPos;
+
+            // Up button
+            xPos = RHS - 85;
+            yPos = TOP + 45;
+
+            if (x >= xPos && x <= xPos + 61 && y >= yPos && y <= yPos + 4)
             {
-                if (x >= width / 2 - 47 && x <= width / 2 - 47 + 94 && y >= TOP && y <= TOP + 11)
+                if (this.spaceStationListOffset > 0)
                 {
-                    if (this.selectedStationOwner.length() != 0 && this.selectedStationOwner.equalsIgnoreCase(PlayerUtil.getName(this.minecraft.player)))
-                    {
-                        StationDataGUI station = this.findStation((Satellite) this.selectedBody, this.selectedStationOwner);
-                        if (station != null)
-                        {
-                            this.renamingString = station.getStationName() == null ? "" : station.getStationName();
-                            this.renamingSpaceStation = true;
-                            clickHandled = true;
-                        }
-                    }
+                    this.spaceStationListOffset--;
                 }
+                clickHandled = true;
+            }
 
-                Satellite selectedSatellite = (Satellite) this.selectedBody;
-                int stationListSize = this.stationsFor(selectedSatellite).size();
-                int max = Math.min((this.height / 2) / 14, stationListSize);
+            // Down button
+            xPos = RHS - 85;
+            yPos = TOP + 49 + max * 14;
 
-                int xPos;
-                int yPos;
-
-                // Up button
-                xPos = RHS - 85;
-                yPos = TOP + 45;
-
-                if (x >= xPos && x <= xPos + 61 && y >= yPos && y <= yPos + 4)
+            if (x >= xPos && x <= xPos + 61 && y >= yPos && y <= yPos + 4)
+            {
+                if (max + spaceStationListOffset < stationListSize)
                 {
-                    if (this.spaceStationListOffset > 0)
-                    {
-                        this.spaceStationListOffset--;
-                    }
-                    clickHandled = true;
+                    this.spaceStationListOffset++;
                 }
+                clickHandled = true;
+            }
 
-                // Down button
-                xPos = RHS - 85;
-                yPos = TOP + 49 + max * 14;
-
-                if (x >= xPos && x <= xPos + 61 && y >= yPos && y <= yPos + 4)
+            Iterator<Map.Entry<String, StationDataGUI>> it = this.stationsFor(selectedSatellite).entrySet().iterator();
+            int i = 0;
+            int j = 0;
+            while (it.hasNext() && i < max)
+            {
+                Map.Entry<String, StationDataGUI> e = it.next();
+                if (j >= this.spaceStationListOffset)
                 {
-                    if (max + spaceStationListOffset < stationListSize)
+                    int xOffset = 0;
+
+                    if (e.getKey().equalsIgnoreCase(this.selectedStationOwner))
                     {
-                        this.spaceStationListOffset++;
+                        xOffset -= 5;
                     }
-                    clickHandled = true;
-                }
 
-                Iterator<Map.Entry<String, StationDataGUI>> it = this.stationsFor(selectedSatellite).entrySet().iterator();
-                int i = 0;
-                int j = 0;
-                while (it.hasNext() && i < max)
-                {
-                    Map.Entry<String, StationDataGUI> e = it.next();
-                    if (j >= this.spaceStationListOffset)
+                    xPos = RHS - 95 + xOffset;
+                    yPos = TOP + 50 + i * 14;
+
+                    if (x >= xPos && x <= xPos + 93 && y >= yPos && y <= yPos + 12)
                     {
-                        int xOffset = 0;
-
-                        if (e.getKey().equalsIgnoreCase(this.selectedStationOwner))
-                        {
-                            xOffset -= 5;
-                        }
-
-                        xPos = RHS - 95 + xOffset;
-                        yPos = TOP + 50 + i * 14;
-
-                        if (x >= xPos && x <= xPos + 93 && y >= yPos && y <= yPos + 12)
-                        {
-                            this.selectedStationOwner = e.getKey();
-                            clickHandled = true;
-                        }
-                        i++;
+                        this.selectedStationOwner = e.getKey();
+                        clickHandled = true;
                     }
-                    j++;
+                    i++;
                 }
+                j++;
             }
         }
 
@@ -967,6 +978,11 @@ public class GuiCelestialSelection extends Screen
                 {
                     if (this.selectedBody != bodyClicked || !this.isZoomed())
                     {
+                        if (this.selectedBody == null)
+                        {
+                            this.preSelectZoom = this.zoom;
+                            this.preSelectPosition.set(this.position);
+                        }
                         if (this.isSelected() && this.selectedBody != bodyClicked)
                         {
 
@@ -1007,14 +1023,6 @@ public class GuiCelestialSelection extends Screen
                         if (this.isZoomed())
                         {
                             this.ticksSinceMenuOpenF = 0;
-                        }
-
-                        // Auto select if it's a spacestation and there is only
-                        // a single entry
-                        if (this.selectedBody instanceof Satellite && this.stationsFor((Satellite) this.selectedBody).size() == 1)
-                        {
-                            Iterator<Map.Entry<String, StationDataGUI>> it = this.stationsFor((Satellite) this.selectedBody).entrySet().iterator();
-                            this.selectedStationOwner = it.next().getKey();
                         }
 
                         clickHandled = true;
@@ -1074,8 +1082,10 @@ public class GuiCelestialSelection extends Screen
                     this.selectionState = EnumSelection.SELECTED;
                 }
 
-                this.doneZooming = false;
-                this.planetZoom = 0.0F;
+                if (selectionCountOld != EnumSelection.ZOOMED)
+                {
+                    this.planetZoom = 0.0F;
+                }
 
                 if (body != this.selectedBody)
                 {
@@ -1090,8 +1100,10 @@ public class GuiCelestialSelection extends Screen
 
                 this.selectedBody = body;
                 this.ticksSinceSelectionF = 0;
-                if (grandchild)
+                if (grandchild || body instanceof IChildBody)
+                {
                     this.selectionState = EnumSelection.ZOOMED;
+                }
                 if (this.isZoomed())
                 {
                     this.ticksSinceMenuOpenF = 0;
@@ -1112,6 +1124,10 @@ public class GuiCelestialSelection extends Screen
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontal, double vertical)
     {
+        if (this.renamingSpaceStation)
+        {
+            return true;
+        }
         if (vertical == 0)
         {
             return super.mouseScrolled(mouseX, mouseY, horizontal, vertical);
@@ -1778,6 +1794,7 @@ public class GuiCelestialSelection extends Screen
 
                 if (this.selectedBody instanceof Satellite && renamingSpaceStation)
                 {
+                    panel.graphics.nextStratum();
                     panel.graphics.fill(0, 0, this.width, this.height, 0x88000000);
                     panel.tint(0.0F, 0.6F, 1.0F, 1);
                     panel.texture = GuiCelestialSelection.guiMain1;
@@ -1792,16 +1809,6 @@ public class GuiCelestialSelection extends Screen
                     panel.text(str, width / 2 - this.font.width(str) / 2 - 36, this.height / 2 + 23, WHITE);
                     str = GCCoreUtil.translate("gui.message.cancel.name");
                     panel.text(str, width / 2 + 36 - this.font.width(str) / 2, this.height / 2 + 23, WHITE);
-
-                    str = this.renamingString;
-                    String str0 = this.renamingString;
-
-                    if ((this.ticksSinceMenuOpenF / 10) % 2 == 0)
-                    {
-                        str0 += "_";
-                    }
-
-                    panel.text(str0, width / 2 - this.font.width(str) / 2, this.height / 2 - 17, WHITE);
                 }
             }
         }

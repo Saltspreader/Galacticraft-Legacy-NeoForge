@@ -70,7 +70,7 @@ public class CommandPlanetTeleport extends GalacticraftCommand
                     stats.setRocketStacks(NonNullList.withSize(2, ItemStack.EMPTY));
                     stats.setRocketType(IRocketType.EnumRocketType.DEFAULT.ordinal());
                     stats.setRocketItem(GCItems.rocketTier1);
-                    stats.setFuelLevel(1000);
+                    stats.setFuelLevel(0);
                     stats.setCoordsTeleportedFromX(spawnPoint.getX());
                     stats.setCoordsTeleportedFromZ(spawnPoint.getZ());
 

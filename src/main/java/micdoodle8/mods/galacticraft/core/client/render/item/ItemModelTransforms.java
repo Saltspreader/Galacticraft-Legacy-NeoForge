@@ -20,18 +20,23 @@ public final class ItemModelTransforms
 
     public static Matrix4f fitGui(Vector3fc[] extents, Matrix4fc rotation)
     {
+        return fitGui(extents, rotation, 0.84F);
+    }
+
+    static Matrix4f fitGui(Vector3fc[] points, Matrix4fc rotation, float size)
+    {
         Vector3f minimum = new Vector3f(Float.POSITIVE_INFINITY);
         Vector3f maximum = new Vector3f(Float.NEGATIVE_INFINITY);
         Vector3f point = new Vector3f();
-        for (Vector3fc corner : extents)
+        for (Vector3fc vertex : points)
         {
-            rotation.transformPosition(corner, point);
+            rotation.transformPosition(vertex, point);
             minimum.min(point);
             maximum.max(point);
         }
 
         // The item layer subtracts half a block on each axis before applying this transform.
-        float scale = 0.84F / Math.max(maximum.x - minimum.x, maximum.y - minimum.y);
+        float scale = size / Math.max(maximum.x - minimum.x, maximum.y - minimum.y);
         Vector3f offset = minimum.add(maximum).mul(-0.5F * scale).add(0.5F, 0.5F, 0.5F);
         return new Matrix4f().translation(offset).scale(scale).mul(rotation);
     }

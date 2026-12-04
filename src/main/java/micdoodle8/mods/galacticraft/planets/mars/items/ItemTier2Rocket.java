@@ -21,7 +21,6 @@ import micdoodle8.mods.galacticraft.api.entity.IRocketType.EnumRocketType;
 import micdoodle8.mods.galacticraft.api.item.GCRarity;
 import micdoodle8.mods.galacticraft.api.item.IHoldableItem;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntityAutoRocket;
-import micdoodle8.mods.galacticraft.api.prefab.entity.EntityTieredRocket;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.items.ISortableItem;
@@ -151,19 +150,10 @@ public class ItemTier2Rocket extends ItemGC implements IHoldableItem, ISortableI
 
         rocket.setPos(rocket.getX(), rocket.getY() + rocket.getOnPadYOffset(), rocket.getZ());
 
-        var storedFuel = GCItemData.rocketFuel(stack);
-        if (((IRocketType) rocket).getRocketType().getPreFueled())
+        int fuel = GCItemData.rocketFuel(stack).orElseGet(() -> ((IRocketType) rocket).getRocketType().getPreFueled() ? rocket.getMaxFuel() : 0);
+        if (fuel > 0)
         {
-            if (rocket instanceof EntityTieredRocket)
-            {
-                ((EntityTieredRocket) rocket).fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), rocket.getMaxFuel()), FluidAction.EXECUTE);
-            } else
-            {
-                ((EntityCargoRocket) rocket).fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), rocket.getMaxFuel()), FluidAction.EXECUTE);
-            }
-        } else if (storedFuel.isPresent())
-        {
-            rocket.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), storedFuel.get()), FluidAction.EXECUTE);
+            rocket.fuelTank.fill(new FluidStack(GCFluids.FUEL.source.get(), fuel), FluidAction.EXECUTE);
         }
 
         return world.addFreshEntity(rocket);
@@ -206,14 +196,11 @@ public class ItemTier2Rocket extends ItemGC implements IHoldableItem, ISortableI
             tooltip.accept(Component.literal(EnumColor.RED + "\u00a7o" + GCCoreUtil.translate("gui.creative_only.desc")));
         }
 
-        var savedFuel = GCItemData.rocketFuel(par1ItemStack);
-        if (savedFuel.isPresent())
-        {
-            int capacity = GCItemData.variant(par1ItemStack) < 10
-                ? EntityTier2Rocket.BASE_FUEL_CAPACITY : EntityCargoRocket.BASE_FUEL_CAPACITY;
-
-            tooltip.accept(Component.literal(GCCoreUtil.translate("gui.message.fuel.name") + ": " + savedFuel.get() + " / " + (capacity * ConfigManagerCore.rocketFuelFactor)));
-        }
+        int baseCapacity = GCItemData.variant(par1ItemStack) < 10
+            ? EntityTier2Rocket.BASE_FUEL_CAPACITY : EntityCargoRocket.BASE_FUEL_CAPACITY;
+        int capacity = baseCapacity * ConfigManagerCore.rocketFuelFactor;
+        int fuel = GCItemData.rocketFuel(par1ItemStack).orElse(type.getPreFueled() ? capacity : 0);
+        tooltip.accept(Component.literal(GCCoreUtil.translate("gui.message.fuel.name") + ": " + fuel + " / " + capacity + " mB"));
 
         if (GCItemData.variant(par1ItemStack) >= 10)
         {

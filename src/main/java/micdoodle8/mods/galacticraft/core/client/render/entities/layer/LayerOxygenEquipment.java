@@ -149,7 +149,7 @@ public final class LayerOxygenEquipment extends RenderLayer<AvatarRenderState, P
 
     private static void submitPart(ModelPart part, PoseStack pose, SubmitNodeCollector collector, RenderType texture, int light, int outline)
     {
-        collector.submitModelPart(part, pose, texture, light, OverlayTexture.NO_OVERLAY, null, outline);
+        collector.submitModelPart(part, pose, texture, light, OverlayTexture.NO_OVERLAY, null, -1, outline);
     }
 
     private static RenderType texture(String file)

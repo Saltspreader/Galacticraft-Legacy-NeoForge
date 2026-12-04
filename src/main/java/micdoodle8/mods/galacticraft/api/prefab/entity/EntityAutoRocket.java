@@ -241,12 +241,8 @@ public abstract class EntityAutoRocket extends EntitySpaceshipBase implements IL
     @Override
     public int getScaledFuelLevel(int scale)
     {
-        if (this.getFuelTankCapacity() <= 0)
-        {
-            return 0;
-        }
-
-        return this.fuelTank.getFluidAmount() * scale / this.getFuelTankCapacity() / ConfigManagerCore.rocketFuelFactor;
+        int capacity = this.fuelTank.getCapacity();
+        return capacity > 0 ? (int) ((long) this.fuelTank.getFluidAmount() * scale / capacity) : 0;
     }
 
     @Override
