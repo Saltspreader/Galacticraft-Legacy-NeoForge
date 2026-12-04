@@ -355,7 +355,9 @@ public class WorldUtil
         WorldUtil.registeredSpaceStations = Maps.newHashMap();
         Path root = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT);
         Set<Integer> stationIds = new java.util.TreeSet<>();
-        for (Path directory : List.of(root.resolve("data").resolve(Constants.MOD_ID_CORE), legacyFolder.toPath(), root.resolve("data")))
+        Path dimensionData = server.storageSource.getDimensionPath(Level.OVERWORLD).resolve("data");
+        for (Path directory : List.of(dimensionData.resolve(Constants.MOD_ID_CORE),
+            root.resolve("data").resolve(Constants.MOD_ID_CORE), legacyFolder.toPath(), root.resolve("data")))
         {
             if (!Files.isDirectory(directory))
             {

@@ -349,7 +349,7 @@ public class GuiCelestialSelection extends Screen
 
         if (!this.doneZooming)
         {
-            float f = this.lerp(this.zoom, 12, Math.max(0.0F, Math.min((this.ticksSinceSelectionF - 20) / 40.0F, 1.0F)));
+            float f = this.lerp(this.preSelectZoom, 12, Math.max(0.0F, Math.min((this.ticksSinceSelectionF - 20) / 40.0F, 1.0F)));
 
             if (f >= 11.95F)
             {
@@ -390,7 +390,7 @@ public class GuiCelestialSelection extends Screen
             return new Vector2f(this.position.x + translation.x, this.position.y + translation.y);
         }
 
-        Vector2f pos = this.position;
+        Vector2f pos = new Vector2f(this.preSelectPosition);
 
         if (this.lastSelectedBody != null)
         {
@@ -711,7 +711,7 @@ public class GuiCelestialSelection extends Screen
                             {
                                 this.selectionState = EnumSelection.ZOOMED;
                                 this.preSelectZoom = this.zoom;
-                                this.preSelectPosition = this.position;
+                                this.preSelectPosition = new Vector2f(this.position);
                                 this.ticksSinceSelectionF = 0;
                                 this.doneZooming = false;
                             }
@@ -861,7 +861,7 @@ public class GuiCelestialSelection extends Screen
             if (this.selectedBody == null)
             {
                 this.preSelectZoom = this.zoom;
-                this.preSelectPosition = this.position;
+                this.preSelectPosition = new Vector2f(this.position);
             }
 
             EnumSelection selectionCountOld = this.selectionState;
@@ -897,7 +897,7 @@ public class GuiCelestialSelection extends Screen
                 if (this.selectedBody == null)
                 {
                     this.preSelectZoom = this.zoom;
-                    this.preSelectPosition = this.position;
+                    this.preSelectPosition = new Vector2f(this.position);
                 }
 
                 EnumSelection selectionCountOld = this.selectionState;
@@ -1064,7 +1064,7 @@ public class GuiCelestialSelection extends Screen
                 if (this.selectedBody == null)
                 {
                     this.preSelectZoom = this.zoom;
-                    this.preSelectPosition = this.position;
+                    this.preSelectPosition = new Vector2f(this.position);
                 }
 
                 EnumSelection selectionCountOld = this.selectionState;
@@ -1170,7 +1170,8 @@ public class GuiCelestialSelection extends Screen
         int radius = Math.max(6, Math.round(selected.z * ((zoomed ? 2F : 1.6F) + (1F - progress))));
         int color = zoomed ? rgba(0.4F, 0.8F, 1F, pulse) : rgba(1F, 1F, 0F, pulse);
         graphics.nextStratum();
-        graphics.outline(Math.round(selected.x) - radius, Math.round(selected.y) - radius, radius * 2, radius * 2, color);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, guiMain0, Math.round(selected.x) - radius,
+            Math.round(selected.y) - radius, 266F, 29F, radius * 2, radius * 2, 100, 100, 512, 512, color);
     }
 
     protected Vector3f getCelestialBodyPosition(CelestialBody cBody)
@@ -1734,8 +1735,9 @@ public class GuiCelestialSelection extends Screen
                     boolean available = this.selectedBody.isReachable()
                         && (this.possibleBodies == null || this.possibleBodies.contains(this.selectedBody))
                         && (!(this.selectedBody instanceof Satellite) || !this.selectedStationOwner.isEmpty());
-                    panel.graphics.fill(RHS - 74, TOP, RHS, TOP + 11, available ? 0xFF176627 : 0xFF7C2424);
-                    panel.graphics.outline(RHS - 74, TOP, 74, 11, available ? 0xFF65CB76 : 0xFFC55A5A);
+                    panel.tint(available ? 0F : 1F, available ? 1F : 0F, 0F, 1F);
+                    panel.texture = guiMain0;
+                    panel.sprite(RHS - 74, TOP, 74, 11, 0, 392, 148, 22, true, false);
                     str = GCCoreUtil.translate("gui.message.launch.name").toUpperCase();
                     panel.tint(1.0F, 1.0F, 1.0F, 1.0F);
                     panel.text(str, RHS - 40 - this.font.width(str) / 2, TOP + 2, WHITE);
@@ -1924,19 +1926,10 @@ public class GuiCelestialSelection extends Screen
             {
                 return;
             }
-            var pose = this.graphics.pose();
-            pose.pushMatrix();
-            try
-            {
-                pose.translate(flipX ? x + width : x, flipY ? y + height : y);
-                pose.scale(flipX ? -1F : 1F, flipY ? -1F : 1F);
-                this.graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, 0, 0, (float) u, (float) v,
-                    width, height, regionWidth, regionHeight, 512, 512, this.tint);
-            }
-            finally
-            {
-                pose.popMatrix();
-            }
+            // Flip the sampled atlas region while keeping the quad's winding intact.
+            this.graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y,
+                flipX ? u + regionWidth : u, flipY ? v + regionHeight : v, width, height,
+                flipX ? -regionWidth : regionWidth, flipY ? -regionHeight : regionHeight, 512, 512, this.tint);
         }
 
         private void text(String text, int x, int y, int color)

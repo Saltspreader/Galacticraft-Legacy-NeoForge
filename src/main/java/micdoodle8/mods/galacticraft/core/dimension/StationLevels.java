@@ -9,6 +9,9 @@ package micdoodle8.mods.galacticraft.core.dimension;
 
 import java.nio.file.Files;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
@@ -33,6 +36,27 @@ import net.neoforged.neoforge.common.NeoForge;
 
 public final class StationLevels
 {
+    private static final Map<MinecraftServer, List<Runnable>> PENDING_CREATIONS = new IdentityHashMap<>();
+
+    public static void queueCreation(MinecraftServer server, Runnable creation)
+    {
+        PENDING_CREATIONS.computeIfAbsent(server, ignored -> new ArrayList<>()).add(creation);
+    }
+
+    public static void finishTick(MinecraftServer server)
+    {
+        List<Runnable> pending = PENDING_CREATIONS.remove(server);
+        if (pending != null)
+        {
+            pending.forEach(Runnable::run);
+        }
+    }
+
+    public static void clearPendingCreations(MinecraftServer server)
+    {
+        PENDING_CREATIONS.remove(server);
+    }
+
     private StationLevels()
     {
     }

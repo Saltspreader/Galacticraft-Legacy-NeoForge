@@ -81,6 +81,7 @@ import micdoodle8.mods.galacticraft.core.command.CommandGCEnergyUnits;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceRace;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceRaceManager;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceStationWorldData;
+import micdoodle8.mods.galacticraft.core.dimension.StationLevels;
 import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseConductor;
 import micdoodle8.mods.galacticraft.core.entities.EntityBuggy;
 import micdoodle8.mods.galacticraft.core.entities.IBubbleProvider;
@@ -910,23 +911,8 @@ public class PacketSimple extends PacketBase
                 break;
             case S_BIND_SPACE_STATION_ID:
                 int homeID = (Integer) this.data.get(0);
-                if (stats == null || ConfigManagerCore.disableSpaceStationCreation || !GCPermissions.canCreateStation(playerBase))
-                {
-                    break;
-                }
-                SpaceStationWorldData.checkAllStations(playerBase, stats);
-                int existingStation = stats.getSpaceStationDimensionData().getOrDefault(homeID, 0);
-                var stationRecipe = WorldUtil.getSpaceStationRecipe(homeID);
-                if ((existingStation == -1 || existingStation == 0) && stationRecipe != null
-                    && (playerBase.isCreative() || stationRecipe.matches(playerBase, false)) &&
-                    WorldUtil.bindSpaceStationToNewDimension(playerBase.level(), playerBase, homeID) != null)
-                {
-                    if (!playerBase.isCreative())
-                    {
-                        stationRecipe.matches(playerBase, true);
-                    }
-                    GCTriggers.CREATE_SPACE_STATION.get().trigger(playerBase);
-                }
+                // Chunk generation can pump incoming packets while the server is iterating its levels.
+                StationLevels.queueCreation(playerBase.level().getServer(), () -> createStation(playerBase, homeID));
                 break;
             case S_UNLOCK_NEW_SCHEMATIC:
                 final AbstractContainerMenu container = player.containerMenu;
@@ -1276,4 +1262,28 @@ public class PacketSimple extends PacketBase
                 break;
         }
     }
+
+    private static void createStation(ServerPlayer playerBase, int homeID)
+    {
+        GCPlayerStats stats = GCPlayerStats.get(playerBase);
+        if (playerBase.isRemoved() || playerBase.hasDisconnected() || stats == null
+            || ConfigManagerCore.disableSpaceStationCreation || !GCPermissions.canCreateStation(playerBase))
+        {
+            return;
+        }
+        SpaceStationWorldData.checkAllStations(playerBase, stats);
+        int existingStation = stats.getSpaceStationDimensionData().getOrDefault(homeID, 0);
+        var stationRecipe = WorldUtil.getSpaceStationRecipe(homeID);
+        if ((existingStation == -1 || existingStation == 0) && stationRecipe != null
+            && (playerBase.isCreative() || stationRecipe.matches(playerBase, false)) &&
+            WorldUtil.bindSpaceStationToNewDimension(playerBase.level(), playerBase, homeID) != null)
+        {
+            if (!playerBase.isCreative())
+            {
+                stationRecipe.matches(playerBase, true);
+            }
+            GCTriggers.CREATE_SPACE_STATION.get().trigger(playerBase);
+        }
+    }
+
 }

@@ -7,6 +7,9 @@
 
 package micdoodle8.mods.galacticraft.core.tick;
 
+import micdoodle8.mods.galacticraft.core.dimension.StationLevels;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
 import net.neoforged.neoforge.common.NeoForge;
 
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -109,7 +112,11 @@ public class TickHandlerServer
             }
         });
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Pre.class, event -> handler.onServerTickStart(event.getServer()));
-        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> handler.onServerTickEnd());
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> {
+            handler.onServerTickEnd();
+            StationLevels.finishTick(event.getServer());
+        });
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> StationLevels.clearPendingCreations(event.getServer()));
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Pre.class, event -> {
             if (event.getLevel() instanceof ServerLevel level)
             {
