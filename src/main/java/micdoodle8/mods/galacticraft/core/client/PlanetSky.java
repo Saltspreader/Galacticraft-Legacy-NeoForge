@@ -13,6 +13,7 @@ import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.network.PacketSimple;
 import micdoodle8.mods.galacticraft.core.proxy.ClientProxyCore;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
+import micdoodle8.mods.galacticraft.core.util.SolarEnvironment;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
 import net.minecraft.client.Minecraft;
@@ -78,7 +79,7 @@ public final class PlanetSky
         }
 
         var sky = state.skyRenderState;
-        this.sunAngle = this.profile == Profile.ASTEROIDS ? Mth.HALF_PI : sky.sunAngle;
+        this.sunAngle = this.profile == Profile.ASTEROIDS ? SolarEnvironment.ASTEROID_SUN_ANGLE * Mth.DEG_TO_RAD : sky.sunAngle;
         this.earthAngle = this.profile == Profile.MOON
             ? (float) (level.getRespawnData().pos().getZ() - state.cameraRenderState.pos.z()) * 0.01F : 0F;
         sky.starBrightness = this.profile == Profile.ASTEROIDS ? 0.7F : starBrightness(this.sunAngle, this.profile != Profile.MOON);
