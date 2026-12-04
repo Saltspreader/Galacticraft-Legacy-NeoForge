@@ -20,18 +20,12 @@ import micdoodle8.mods.galacticraft.core.fluid.FluidNetwork;
 import micdoodle8.mods.galacticraft.core.tile.TileEntityFluidPipe;
 import micdoodle8.mods.galacticraft.core.tile.TileEntityFluidTank;
 import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
-import net.minecraft.client.model.Model;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
@@ -57,15 +51,10 @@ public final class TileEntityFluidPipeRenderer
     private static final float RADIUS = 0.09F;
     private static final Identifier CONNECTOR = Identifier.fromNamespaceAndPath(Constants.MOD_ID_CORE, "textures/blocks/pipe_pull.png");
     private final SpriteGetter sprites;
-    private final Model<Void> connector;
 
     private TileEntityFluidPipeRenderer(SpriteGetter sprites)
     {
         this.sprites = sprites;
-        MeshDefinition mesh = new MeshDefinition();
-        mesh.getRoot().addOrReplaceChild("connector",
-            CubeListBuilder.create().texOffs(0, 0).addBox(6, 6, 0.01F, 4, 4, 3.99F), PartPose.ZERO);
-        this.connector = new Model<>(LayerDefinition.create(mesh, 16, 16).bakeRoot(), RenderTypes::entityCutout) {};
     }
 
     public static void register()
@@ -163,7 +152,9 @@ public final class TileEntityFluidPipeRenderer
                 default -> { }
             }
             pose.translate(-0.5, -0.5, -0.5);
-            collector.submitModel(this.connector, null, pose, CONNECTOR, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            int light = state.lightCoords;
+            collector.submitCustomGeometry(pose, RenderTypes.entityCutout(CONNECTOR),
+                (transform, out) -> drawConnector(transform, out, light));
             pose.popPose();
         }
 
@@ -199,6 +190,26 @@ public final class TileEntityFluidPipeRenderer
                 }
             }
         });
+    }
+
+    private static void drawConnector(PoseStack.Pose pose, VertexConsumer out, int light)
+    {
+        float low = 6F / 16F, high = 10F / 16F;
+        float front = 0.01F / 16F, back = 4F / 16F;
+        float quarter = 0.25F;
+        // The connector texture stores four faces in its top strip.
+        TileEntityFluidTankRenderer.quad(pose, out, -1, light, 0.75F, 1F, 0F, quarter,
+            0, 0, -1, low, high, front, high, high, front, high, low, front, low, low, front);
+        TileEntityFluidTankRenderer.quad(pose, out, -1, light, 0F, quarter, 0F, quarter,
+            0, 0, 1, high, high, back, low, high, back, low, low, back, high, low, back);
+        TileEntityFluidTankRenderer.quad(pose, out, -1, light, 0.5F, 0.75F, 0F, quarter,
+            -1, 0, 0, low, high, back, low, high, front, low, low, front, low, low, back);
+        TileEntityFluidTankRenderer.quad(pose, out, -1, light, quarter, 0.5F, 0F, quarter,
+            1, 0, 0, high, high, front, high, high, back, high, low, back, high, low, front);
+        TileEntityFluidTankRenderer.quad(pose, out, -1, light, quarter, 0.5F, 0F, quarter,
+            0, 1, 0, low, high, back, high, high, back, high, high, front, low, high, front);
+        TileEntityFluidTankRenderer.quad(pose, out, -1, light, 0.5F, 0.75F, 0F, quarter,
+            0, -1, 0, low, low, front, high, low, front, high, low, back, low, low, back);
     }
 
     private static void box(PoseStack.Pose pose, VertexConsumer out, TextureAtlasSprite sprite, int color,

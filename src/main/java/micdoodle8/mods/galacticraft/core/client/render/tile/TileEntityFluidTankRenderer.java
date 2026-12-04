@@ -141,17 +141,25 @@ public final class TileEntityFluidTankRenderer
         float nx, float ny, float nz, float ax, float ay, float az, float bx, float by, float bz,
         float cx, float cy, float cz, float dx, float dy, float dz)
     {
-        vertex(pose, out, color, u0, v0, nx, ny, nz, ax, ay, az);
-        vertex(pose, out, color, u1, v0, nx, ny, nz, bx, by, bz);
-        vertex(pose, out, color, u1, v1, nx, ny, nz, cx, cy, cz);
-        vertex(pose, out, color, u0, v1, nx, ny, nz, dx, dy, dz);
+        quad(pose, out, color, LightCoordsUtil.FULL_BRIGHT, u0, u1, v0, v1, nx, ny, nz,
+            ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz);
     }
 
-    private static void vertex(PoseStack.Pose pose, VertexConsumer out, int color, float u, float v,
+    static void quad(PoseStack.Pose pose, VertexConsumer out, int color, int light, float u0, float u1, float v0, float v1,
+        float nx, float ny, float nz, float ax, float ay, float az, float bx, float by, float bz,
+        float cx, float cy, float cz, float dx, float dy, float dz)
+    {
+        vertex(pose, out, color, light, u0, v0, nx, ny, nz, ax, ay, az);
+        vertex(pose, out, color, light, u1, v0, nx, ny, nz, bx, by, bz);
+        vertex(pose, out, color, light, u1, v1, nx, ny, nz, cx, cy, cz);
+        vertex(pose, out, color, light, u0, v1, nx, ny, nz, dx, dy, dz);
+    }
+
+    private static void vertex(PoseStack.Pose pose, VertexConsumer out, int color, int light, float u, float v,
         float nx, float ny, float nz, float x, float y, float z)
     {
         out.addVertex(pose, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
-            .setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(pose, nx, ny, nz);
+            .setLight(light).setNormal(pose, nx, ny, nz);
     }
 
     public static final class RenderState extends BlockEntityRenderState

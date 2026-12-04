@@ -19,7 +19,6 @@ import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.api.recipe.ISchematicPage;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
-import micdoodle8.mods.galacticraft.core.client.sounds.GCSounds;
 import micdoodle8.mods.galacticraft.core.entities.EntityAIArrowAttack;
 import micdoodle8.mods.galacticraft.core.entities.EntityBossBase;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
@@ -48,6 +47,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.level.Level;
 import micdoodle8.mods.galacticraft.core.network.GalacticraftChannelHandler.TargetPoint;
@@ -134,8 +134,7 @@ public class EntityCreeperBoss extends EntityBossBase implements IEntityBreathab
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn)
     {
-        this.playSound(GCSounds.bossOuch, this.getSoundVolume(), this.getVoicePitch() - 0.15F);
-        return null;
+        return SoundEvents.CREEPER_HURT;
     }
 
     @Override
@@ -144,18 +143,11 @@ public class EntityCreeperBoss extends EntityBossBase implements IEntityBreathab
         return null;
     }
 
-    // @Override
-//    protected String getHurtSound()
-//    {
-//        this.playSound(Constants.TEXTURE_PREFIX + "entity.ouch", this.getSoundVolume(), this.getVoicePitch() - 0.15F);
-//        return null;
-//    }
-//
-//    @Override
-//    protected String getDeathSound()
-//    {
-//        return null;
-//    }
+    @Override
+    public Vec3 getLightProbePosition(float partialTick)
+    {
+        return this.getPosition(partialTick).add(0, this.getBbHeight() * 0.5, 0);
+    }
 
     @Override
     protected void tickDeath()

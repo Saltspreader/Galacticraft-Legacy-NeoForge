@@ -671,14 +671,23 @@ public class GCPlayerHandler
         }
     }
 
+    public static boolean hasShieldController(GCPlayerStats stats)
+    {
+        if (stats == null)
+        {
+            return false;
+        }
+        ItemStack shield = stats.getExtendedInventory().getItem(10);
+        return !shield.isEmpty() && GalacticraftRegistry.findMatchingGearID(shield, EnumExtendedInventorySlot.SHIELD_CONTROLLER) != -1;
+    }
+
     protected void checkShield(ServerPlayer player, GCPlayerStats stats)
     {
         if (player.tickCount % 20 != 0 || !GCWorldProperties.corrodesArmor(player.level()))
         {
             return;
         }
-        ItemStack shield = stats.getExtendedInventory().getItem(10);
-        if (!shield.isEmpty() && GalacticraftRegistry.findMatchingGearID(shield, EnumExtendedInventorySlot.SHIELD_CONTROLLER) != -1)
+        if (hasShieldController(stats))
         {
             return;
         }

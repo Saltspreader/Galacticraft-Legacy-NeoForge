@@ -43,16 +43,9 @@ public final class LayerHeldItemEvolvedSkeletonBoss extends RenderLayer<RenderEv
         try
         {
             this.getParentModel().translateToArm(arm, pose);
-            if (arm == HumanoidArm.RIGHT)
-            {
-                pose.rotateDegrees(Axis.XP, -90F);
-                pose.rotateDegrees(Axis.YP, 180F);
-                pose.translate(0.05F, 0.125F, -1.525F);
-            }
-            else
-            {
-                pose.translate(0.025F, 1.525F, -0.125F);
-            }
+            pose.translate(arm == HumanoidArm.RIGHT ? -0.05F : 0.025F, 1.525F, -0.125F);
+            pose.rotateDegrees(Axis.XP, -90F);
+            pose.rotateDegrees(Axis.YP, 180F);
             bow.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
         }
         finally

@@ -278,8 +278,9 @@ public class TileEntityFluidPipe extends TileEntityFluidTransmitter implements I
         }
 
         BlockPos pos = this.getBlockPos();
-        Block target = pipe.getMode() == BlockFluidPipe.EnumPipeMode.NORMAL ? GCBlocks.oxygenPipePull : GCBlocks.oxygenPipe;
+        BlockFluidPipe target = (BlockFluidPipe) (pipe.getMode() == BlockFluidPipe.EnumPipeMode.NORMAL ? GCBlocks.oxygenPipePull : GCBlocks.oxygenPipe);
         BlockState replacement = target.defaultBlockState().setValue(BlockFluidPipe.COLOR, this.getBlockState().getValue(BlockFluidPipe.COLOR));
+        replacement = target.connectedState(replacement, level, pos);
         FluidStack contents = this.buffer.getFluid().copy();
         this.switchingMode = true;
         try
