@@ -467,9 +467,18 @@ public class WorldUtil
             return null;
         }
 
-        ServerLevel orbit = StationLevels.open(source.getServer(), dimID);
-        if (orbit == null)
+        try
         {
+            ServerLevel orbit = StationLevels.open(source.getServer(), dimID);
+            if (orbit == null)
+            {
+                return null;
+            }
+            StationLevels.placeStarterStation(orbit);
+        }
+        catch (RuntimeException error)
+        {
+            GalacticraftCore.logger.error(error, "Could not generate space station " + dimID);
             return null;
         }
 
@@ -479,7 +488,6 @@ public class WorldUtil
             return null;
         }
 
-        StationLevels.placeStarterStation(orbit);
         if (ConfigManagerCore.keepLoadedNewSpaceStations)
         {
             ConfigManagerCore.setLoaded(dimID);

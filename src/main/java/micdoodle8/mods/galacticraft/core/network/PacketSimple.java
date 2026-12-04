@@ -914,6 +914,7 @@ public class PacketSimple extends PacketBase
                 {
                     break;
                 }
+                SpaceStationWorldData.checkAllStations(playerBase, stats);
                 int existingStation = stats.getSpaceStationDimensionData().getOrDefault(homeID, 0);
                 var stationRecipe = WorldUtil.getSpaceStationRecipe(homeID);
                 if ((existingStation == -1 || existingStation == 0) && stationRecipe != null

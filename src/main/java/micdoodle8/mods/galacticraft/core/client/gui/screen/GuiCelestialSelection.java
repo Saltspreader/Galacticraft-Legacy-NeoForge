@@ -1131,15 +1131,16 @@ public class GuiCelestialSelection extends Screen
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        this.ticksSinceMenuOpenF += partialTick;
-        this.ticksTotalF += partialTick;
+        float elapsed = this.minecraft.getDeltaTracker().getRealtimeDeltaTicks();
+        this.ticksSinceMenuOpenF += elapsed;
+        this.ticksTotalF += elapsed;
         if (this.selectedBody != null)
         {
-            this.ticksSinceSelectionF += partialTick;
+            this.ticksSinceSelectionF += elapsed;
         }
         else if (this.ticksSinceUnselectionF >= 0)
         {
-            this.ticksSinceUnselectionF += partialTick;
+            this.ticksSinceUnselectionF += elapsed;
         }
 
         graphics.fill(0, 0, this.width, this.height, 0xFF000000);
@@ -1164,13 +1165,12 @@ public class GuiCelestialSelection extends Screen
         }
 
         boolean zoomed = this.selectionState == EnumSelection.ZOOMED;
-        float phase = this.ticksSinceSelectionF / (zoomed ? 1F : 2F);
-        float alpha = this.getZoomAdvanced() < 4.9F ? (float) (Math.sin(phase) * 0.5 + 0.5) : 1F;
-        int radius = Math.max(3, Math.round(selected.z * (zoomed ? 2F : 1.6F)));
-        int color = zoomed ? rgba(0.4F, 0.8F, 1F, alpha) : rgba(1F, 1F, 0F, alpha);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, guiMain0,
-            Math.round(selected.x) - radius, Math.round(selected.y) - radius, 266F, 29F,
-            radius * 2, radius * 2, 100, 100, 512, 512, color);
+        float progress = Math.clamp(this.ticksSinceSelectionF / 14F, 0F, 1F);
+        float pulse = 0.7F + 0.3F * (float) Math.cos(this.ticksSinceSelectionF / 4F);
+        int radius = Math.max(6, Math.round(selected.z * ((zoomed ? 2F : 1.6F) + (1F - progress))));
+        int color = zoomed ? rgba(0.4F, 0.8F, 1F, pulse) : rgba(1F, 1F, 0F, pulse);
+        graphics.nextStratum();
+        graphics.outline(Math.round(selected.x) - radius, Math.round(selected.y) - radius, radius * 2, radius * 2, color);
     }
 
     protected Vector3f getCelestialBodyPosition(CelestialBody cBody)
@@ -1731,16 +1731,11 @@ public class GuiCelestialSelection extends Screen
 
                 if (!this.mapMode)
                 {
-                    if (!this.selectedBody.isReachable() || (this.possibleBodies != null && !this.possibleBodies.contains(this.selectedBody)) || (this.selectedBody instanceof Satellite && this.selectedStationOwner.equals("")))
-                    {
-                        panel.tint(1.0F, 0.0F, 0.0F, 1);
-                    } else
-                    {
-                        panel.tint(0.0F, 1.0F, 0.0F, 1);
-                    }
-
-                    panel.texture = GuiCelestialSelection.guiMain0;
-                    panel.sprite(RHS - 74, TOP, 74, 11, 0, 392, 148, 22, true, false);
+                    boolean available = this.selectedBody.isReachable()
+                        && (this.possibleBodies == null || this.possibleBodies.contains(this.selectedBody))
+                        && (!(this.selectedBody instanceof Satellite) || !this.selectedStationOwner.isEmpty());
+                    panel.graphics.fill(RHS - 74, TOP, RHS, TOP + 11, available ? 0xFF176627 : 0xFF7C2424);
+                    panel.graphics.outline(RHS - 74, TOP, 74, 11, available ? 0xFF65CB76 : 0xFFC55A5A);
                     str = GCCoreUtil.translate("gui.message.launch.name").toUpperCase();
                     panel.tint(1.0F, 1.0F, 1.0F, 1.0F);
                     panel.text(str, RHS - 40 - this.font.width(str) / 2, TOP + 2, WHITE);

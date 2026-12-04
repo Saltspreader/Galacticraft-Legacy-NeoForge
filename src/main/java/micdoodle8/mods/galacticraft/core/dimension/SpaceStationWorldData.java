@@ -393,6 +393,14 @@ public class SpaceStationWorldData extends SavedData
         {
             return;
         }
+        if (stats == null)
+        {
+            return;
+        }
+        stats.getSpaceStationDimensionData().entrySet().removeIf(entry -> {
+            SpaceStationWorldData station = getStationData(thePlayer.level(), entry.getValue(), null);
+            return station == null || station.getHomePlanet() != entry.getKey() || !station.getOwner().equalsIgnoreCase(name);
+        });
         for (int id : WorldUtil.registeredSpaceStations.keySet())
         {
             SpaceStationWorldData.updateSSOwnership(thePlayer, name, stats, id, null);
