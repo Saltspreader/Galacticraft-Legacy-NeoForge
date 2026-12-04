@@ -16,6 +16,8 @@ import micdoodle8.mods.galacticraft.api.transmission.tile.ITransmitter;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
 public class NetworkFinderSolar
@@ -71,7 +73,7 @@ public class NetworkFinderSolar
             {
                 iterated.add(obj);
 
-                BlockEntity tileEntity = worldObj.getBlockEntity(new BlockPos(obj.x, obj.y, obj.z));
+                BlockEntity tileEntity = getLoadedBlockEntity(worldObj, obj.toBlockPos());
 
                 if (tileEntity instanceof ITransmitter && ((ITransmitter) tileEntity).getNetworkType() == NetworkType.SOLAR_MODULE)
                 {
@@ -82,9 +84,22 @@ public class NetworkFinderSolar
         }
     }
 
+    static BlockEntity getLoadedBlockEntity(Level level, BlockPos pos)
+    {
+        if (level instanceof ServerLevel server)
+        {
+            // Inspect only installed block entities. Loading a chunk here can deadlock its unload.
+            var chunk = server.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(pos.getX()),
+                SectionPos.blockToSectionCoord(pos.getZ()));
+            var tile = chunk == null ? null : chunk.getBlockEntities().get(pos);
+            return tile != null && !tile.isRemoved() ? tile : null;
+        }
+        return level != null && level.hasChunkAt(pos) ? level.getBlockEntity(pos) : null;
+    }
+
     public List<ITransmitter> exploreNetwork()
     {
-        BlockEntity tile = start.getTileEntity(worldObj);
+        BlockEntity tile = getLoadedBlockEntity(worldObj, start.toBlockPos());
         if (tile instanceof ITransmitter && ((ITransmitter) tile).getNetworkType() == NetworkType.SOLAR_MODULE)
         {
             iterated.add(start);

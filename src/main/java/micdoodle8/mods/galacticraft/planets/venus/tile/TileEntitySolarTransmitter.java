@@ -43,16 +43,17 @@ public abstract class TileEntitySolarTransmitter extends TileEntityAdvanced impl
     @Override
     public void setRemoved()
     {
-        {
-            this.getNetwork().split(this);
-        }
         super.setRemoved();
+        if (this.network != null)
+        {
+            this.network.split(this);
+        }
     }
 
     @Override
     public void onChunkUnloaded()
     {
-        super.setRemoved();
+        this.setRemoved();
         super.onChunkUnloaded();
     }
 

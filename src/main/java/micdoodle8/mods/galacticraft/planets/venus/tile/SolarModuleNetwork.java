@@ -19,6 +19,8 @@ import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
 import micdoodle8.mods.galacticraft.planets.GalacticraftPlanets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 
 /**
  * A universal network that works with multiple energy systems.
@@ -77,7 +79,7 @@ public class SolarModuleNetwork implements IGridNetwork<SolarModuleNetwork, ITra
                 continue;
             }
 
-            if (transmitter != world.getBlockEntity(tile.getBlockPos()))
+            if (transmitter != NetworkFinderSolar.getLoadedBlockEntity(world, tile.getBlockPos()))
             {
                 it.remove();
                 continue;
@@ -143,17 +145,24 @@ public class SolarModuleNetwork implements IGridNetwork<SolarModuleNetwork, ITra
     @Override
     public void split(ITransmitter splitPoint)
     {
-        if (splitPoint instanceof BlockEntity)
+        if (splitPoint instanceof BlockEntity tile)
         {
             this.getTransmitters().remove(splitPoint);
             splitPoint.setNetwork(null);
 
-            // If the size of the residual network is 1, it should simply be
-            // preserved
+            Level world = tile.getLevel();
+            if (world instanceof ServerLevel server && !server.getServer().isRunning())
+            {
+                if (this.transmitters.isEmpty())
+                {
+                    this.unregister();
+                }
+                return;
+            }
+
+            // A single surviving transmitter can keep its network.
             if (this.getTransmitters().size() > 1)
             {
-                Level world = ((BlockEntity) splitPoint).getLevel();
-
                 if (this.getTransmitters().size() > 0)
                 {
                     ITransmitter[] nextToSplit = new ITransmitter[6];
@@ -163,36 +172,12 @@ public class SolarModuleNetwork implements IGridNetwork<SolarModuleNetwork, ITra
 
                     for (int j = 0; j < 6; j++)
                     {
-                        switch (j)
-                        {
-                            case 0:
-                                tileEntity = world.getBlockEntity(((BlockEntity) splitPoint).getBlockPos().below());
-                                break;
-                            case 1:
-                                tileEntity = world.getBlockEntity(((BlockEntity) splitPoint).getBlockPos().above());
-                                break;
-                            case 2:
-                                tileEntity = world.getBlockEntity(((BlockEntity) splitPoint).getBlockPos().north());
-                                break;
-                            case 3:
-                                tileEntity = world.getBlockEntity(((BlockEntity) splitPoint).getBlockPos().south());
-                                break;
-                            case 4:
-                                tileEntity = world.getBlockEntity(((BlockEntity) splitPoint).getBlockPos().west());
-                                break;
-                            case 5:
-                                tileEntity = world.getBlockEntity(((BlockEntity) splitPoint).getBlockPos().east());
-                                break;
-                            default:
-                                // Not reachable, only to prevent uninitiated
-                                // compile errors
-                                tileEntity = null;
-                                break;
-                        }
+                        var adjacent = tile.getBlockPos().relative(Direction.from3DDataValue(j));
+                        tileEntity = NetworkFinderSolar.getLoadedBlockEntity(world, adjacent);
 
-                        if (tileEntity instanceof ITransmitter)
+                        if (tileEntity instanceof ITransmitter transmitter && this.transmitters.contains(transmitter))
                         {
-                            nextToSplit[j] = (ITransmitter) tileEntity;
+                            nextToSplit[j] = transmitter;
                         } else
                         {
                             toDo[j] = false;
