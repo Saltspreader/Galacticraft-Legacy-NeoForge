@@ -2,7 +2,6 @@
   "ambient_light": 0.0,
   "attributes": {
     "minecraft:visual/ambient_light_color": "#0a0a0a",
-    "neoforge:custom_weather_effects": "galacticraftplanets:venus_rain",
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "when_dark",

@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import micdoodle8.mods.galacticraft.core.Constants;
-import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import micdoodle8.mods.galacticraft.planets.GCPlanetDimensions;
 import net.minecraft.client.Minecraft;
@@ -36,7 +35,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
 import net.neoforged.neoforge.client.CustomWeatherEffectRenderer;
-import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
@@ -52,16 +50,19 @@ public final class WeatherRendererVenus implements CustomWeatherEffectRenderer
     public static void register()
     {
         WeatherRendererVenus renderer = new WeatherRendererVenus();
-        GalacticraftCore.modEventBus().addListener(RegisterCustomEnvironmentEffectRendererEvent.class,
-            event -> event.registerWeatherEffectRenderer(PASS, renderer));
-        NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class,
-            event -> renderer.extract(event.getLevel(), event.getRenderState()));
+        NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class, event -> {
+            if (event.getLevel().dimension().equals(GCPlanetDimensions.VENUS))
+            {
+                LevelRenderState state = event.getRenderState();
+                state.customWeatherEffectRenderer = renderer;
+                renderer.extract(event.getLevel(), state);
+            }
+        });
     }
 
     private void extract(ClientLevel level, LevelRenderState state)
     {
-        if (!level.dimension().equals(GCPlanetDimensions.VENUS)
-            || state.cameraRenderState.fogType == FogType.LAVA
+        if (state.cameraRenderState.fogType == FogType.LAVA
             || state.cameraRenderState.fogType == FogType.POWDER_SNOW)
         {
             return;
