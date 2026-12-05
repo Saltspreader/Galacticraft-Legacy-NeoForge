@@ -50,6 +50,14 @@ public final class ChunkTerrain
         }
     }
 
+    public void markPosForPostProcessing(int x, int y, int z)
+    {
+        if (this.contains(x, y, z))
+        {
+            this.chunk.markPosForPostProcessing(this.position.set(this.minX + x, y, this.minZ + z));
+        }
+    }
+
     public LevelChunk finish(Level level)
     {
         if (!(level instanceof ServerLevel serverLevel) || !(this.chunk instanceof ProtoChunk protoChunk))

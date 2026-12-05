@@ -231,7 +231,7 @@ public class MapGenCavernMars extends MapGenBaseMeta
                                                 } else if (blockBelow == MarsBlocks.marsBlock && this.rand.nextInt(200) == 0)
                                                 {
                                                     primer.setBlockState(var42, var50, var45, MarsSludge.BLOCK.get().defaultBlockState());
-//                                                    arrayOfMeta[coords] = 0;
+                                                    primer.markPosForPostProcessing(var42, var50, var45);
                                                 }
                                             }
                                         }
