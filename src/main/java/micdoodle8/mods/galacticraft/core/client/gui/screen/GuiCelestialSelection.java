@@ -71,6 +71,10 @@ public class GuiCelestialSelection extends Screen
     }
 
     protected static final int MAX_SPACE_STATION_NAME_LENGTH = 32;
+    private static final float ZOOM_DELAY_TICKS = 20F;
+    private static final float ZOOM_DURATION_TICKS = 40F;
+    private static final float PAN_DELAY_TICKS = 18F;
+    private static final float PAN_DURATION_TICKS = 7.5F;
 
     protected float zoom = 0.0F;
     protected float planetZoom = 0.0F;
@@ -79,6 +83,7 @@ public class GuiCelestialSelection extends Screen
     protected Vector2f preSelectPosition = new Vector2f();
     private float zoomStart;
     private final Vector2f zoomStartPosition = new Vector2f();
+    private CelestialBody zoomStartBody;
     protected static Identifier guiMain0 = Identifier.fromNamespaceAndPath(Constants.ASSET_PREFIX, "textures/gui/celestialselection.png");
     protected static Identifier guiMain1 = Identifier.fromNamespaceAndPath(Constants.ASSET_PREFIX, "textures/gui/celestialselection1.png");
     protected float ticksSinceSelectionF = 0;
@@ -332,11 +337,36 @@ public class GuiCelestialSelection extends Screen
         return new Vector2f(v0.x + t * (v1.x - v0.x), v0.y + t * (v1.y - v0.y));
     }
 
-    private void beginSelectionZoom()
+    private void beginSelectionZoom(CelestialBody previousFocus)
     {
         this.zoomStart = this.zoom;
         this.zoomStartPosition.set(this.position);
+        this.zoomStartBody = previousFocus;
         this.doneZooming = false;
+    }
+
+    private static float legacyApproachProgress(float ticks, float duration)
+    {
+        if (ticks >= duration)
+        {
+            return 1F;
+        }
+        if (ticks <= 0F)
+        {
+            return 0F;
+        }
+
+        // Legacy advanced from the current value each update. Sample that curve at whole ticks
+        // and interpolate between samples so render frame rate does not change the animation.
+        int wholeTicks = (int) ticks;
+        float remaining = 1F;
+        for (int tick = 1; tick <= wholeTicks; ++tick)
+        {
+            remaining *= 1F - tick / duration;
+        }
+        float nextTick = Math.min(wholeTicks + 1F, duration);
+        float partial = (ticks - wholeTicks) / (nextTick - wholeTicks);
+        return 1F - remaining * (1F - partial * nextTick / duration);
     }
 
     protected float getZoomAdvanced()
@@ -368,9 +398,11 @@ public class GuiCelestialSelection extends Screen
 
         if (!this.doneZooming)
         {
-            float progress = Math.clamp((this.ticksSinceSelectionF - 20) / 40.0F, 0.0F, 1.0F);
-            this.doneZooming = progress == 1.0F;
-            return this.lerp(this.zoomStart, 12 + this.planetZoom, progress);
+            float target = 12F + this.planetZoom;
+            float progress = legacyApproachProgress(this.ticksSinceSelectionF - ZOOM_DELAY_TICKS, ZOOM_DURATION_TICKS);
+            float scale = this.lerp(this.zoomStart, target, progress);
+            this.doneZooming = Math.abs(target - scale) <= 0.05F;
+            return this.doneZooming ? target : scale;
         }
 
         return 12 + this.planetZoom;
@@ -405,7 +437,18 @@ public class GuiCelestialSelection extends Screen
         }
 
         Vector3f posVec = this.getCelestialBodyPosition(this.selectedBody);
-        return this.lerpVec2(this.zoomStartPosition, new Vector2f(posVec.x, posVec.y), Math.max(0.0F, Math.min((this.ticksSinceSelectionF - 18) / 7.5F, 1.0F)));
+        Vector2f destination = new Vector2f(posVec.x, posVec.y);
+        float panTicks = this.ticksSinceSelectionF - PAN_DELAY_TICKS;
+        if (panTicks >= PAN_DURATION_TICKS)
+        {
+            return destination;
+        }
+        if (this.zoomStartBody != null)
+        {
+            Vector3f previous = this.getCelestialBodyPosition(this.zoomStartBody);
+            return this.lerpVec2(new Vector2f(previous.x, previous.y), destination, Math.clamp(panTicks / PAN_DURATION_TICKS, 0F, 1F));
+        }
+        return this.lerpVec2(this.zoomStartPosition, destination, legacyApproachProgress(panTicks, PAN_DURATION_TICKS));
     }
 
     @Override
@@ -707,10 +750,11 @@ public class GuiCelestialSelection extends Screen
 
         CelestialBody previousBody = this.selectedBody;
         EnumSelection previousSelection = this.selectionState;
+        boolean centeredOnPrevious = this.isZoomed() && this.ticksSinceSelectionF >= PAN_DELAY_TICKS + PAN_DURATION_TICKS;
         this.clickMap((int) event.x(), (int) event.y());
         if (this.isZoomed() && (this.selectedBody != previousBody || previousSelection != EnumSelection.ZOOMED))
         {
-            this.beginSelectionZoom();
+            this.beginSelectionZoom(centeredOnPrevious ? previousBody : null);
         }
         if (this.selectedBody != previousBody && this.selectedBody instanceof Satellite satellite
             && this.stationsFor(satellite).size() == 1)
@@ -1181,10 +1225,23 @@ public class GuiCelestialSelection extends Screen
         }
 
         boolean zoomed = this.selectionState == EnumSelection.ZOOMED;
-        float progress = Math.clamp(this.ticksSinceSelectionF / 14F, 0F, 1F);
-        float pulse = 0.7F + 0.3F * (float) Math.cos(this.ticksSinceSelectionF / 4F);
-        int radius = Math.max(6, Math.round(selected.z * ((zoomed ? 2F : 1.6F) + (1F - progress))));
-        int color = zoomed ? rgba(0.4F, 0.8F, 1F, pulse) : rgba(1F, 1F, 0F, pulse);
+        float ticks = this.ticksSinceSelectionF;
+        float opacity = this.zoom < 4.9F ? 0.5F + 0.5F * (float) Math.sin(ticks / (zoomed ? 1F : 2F)) : 1F;
+        int width = this.getWidthForCelestialBody(this.selectedBody);
+        float radiusInMap;
+        if (zoomed)
+        {
+            float baseZoom = Math.max(0.1F, this.zoom + 1F - this.planetZoom);
+            float cursorScale = Math.max(0.3F, 7.5F / Math.max(ticks, 1F)) * 2F / baseZoom;
+            radiusInMap = width * 13F * cursorScale;
+        }
+        else
+        {
+            float margin = this.selectedBody instanceof IChildBody ? 9F : 30F;
+            radiusInMap = (int) (width * 0.5F * margin) / 15F;
+        }
+        int radius = Math.max(1, Math.round(radiusInMap * (this.zoom + 1.1F)));
+        int color = zoomed ? rgba(0.4F, 0.8F, 1F, opacity) : rgba(1F, 1F, 0F, opacity);
         graphics.nextStratum();
         graphics.blit(RenderPipelines.GUI_TEXTURED, guiMain0, Math.round(selected.x) - radius,
             Math.round(selected.y) - radius, 266F, 29F, radius * 2, radius * 2, 100, 100, 512, 512, color);
