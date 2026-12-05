@@ -143,6 +143,7 @@ public final class ItemModelBuggy implements SpecialModelRenderer<Integer>
             ret.rotateZ(0.5F);
             ret.rotateZ(-0.65F);
             ret.translate(trans);
+            ret.translateLocal(0.07F, 0.16F, 0.28F);
             return ItemModelTransforms.mirrorHandGrip(ret, cameraTransformType);
         }
 

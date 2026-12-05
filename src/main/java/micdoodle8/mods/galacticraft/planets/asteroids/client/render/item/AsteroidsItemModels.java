@@ -299,7 +299,7 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
         if (cameraTransformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
         {
             Matrix4f grip = new Matrix4f().translation(0.80F, 0.34F, 0.50F)
-                .rotateY((float) Math.toRadians(-76))
+                .rotateY((float) Math.toRadians(-87))
                 .rotateZ((float) Math.toRadians(-16))
                 .scale(0.95F)
                 .translate(-GRAPPLE_GRIP_X, 0F, 0F);
@@ -367,6 +367,7 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
             ret.translate(trans);
             ret.rotateX((float) -(Math.PI / 2.0F));
             ret.rotateZ((float) (Math.PI));
+            ret.translateLocal(0.07F, 0.16F, 0.28F);
             return ItemModelTransforms.mirrorHandGrip(ret, cameraTransformType);
         }
 

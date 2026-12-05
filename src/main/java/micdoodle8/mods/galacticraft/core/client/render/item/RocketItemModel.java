@@ -92,8 +92,8 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
         }
         else if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
         {
-            // Rest the hull closer to the raised hands and slightly forward of the helmet.
-            transform.translateLocal(0F, -0.22F, 0.42F);
+            // Lower the hull onto the raised hands and pull it back toward the player.
+            transform.translateLocal(0.07F, -0.06F, 0.70F);
             ItemModelTransforms.mirrorHandGrip(transform, context);
         }
         state.appendModelIdentityElement(this);
