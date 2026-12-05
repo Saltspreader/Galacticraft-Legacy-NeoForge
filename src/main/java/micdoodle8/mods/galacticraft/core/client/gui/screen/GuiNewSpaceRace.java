@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.client.gui.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -393,7 +394,7 @@ public class GuiNewSpaceRace extends Screen
         {
             return true;
         }
-        if (event.button() != 0 || !this.initialized || !this.canEdit)
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || !this.initialized || !this.canEdit)
         {
             return false;
         }
@@ -444,7 +445,7 @@ public class GuiNewSpaceRace extends Screen
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
-        if (event.button() == 0 && this.canvasPressed)
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.canvasPressed)
         {
             this.canvasPressed = false;
             this.selectionStartX = this.selectionStartY = -1;

@@ -29,9 +29,7 @@ import java.util.Set;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -58,6 +56,7 @@ import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.client.FootprintRenderer;
+import micdoodle8.mods.galacticraft.core.client.gui.element.GuiElementSpaceRaceButton;
 import micdoodle8.mods.galacticraft.core.client.gui.screen.GuiCelestialSelection;
 import micdoodle8.mods.galacticraft.core.client.gui.screen.GuiNewSpaceRace;
 import micdoodle8.mods.galacticraft.core.client.gui.screen.GuiTeleporting;
@@ -227,10 +226,8 @@ public class TickHandlerClient
         Minecraft minecraft = Minecraft.getInstance();
         if (event.getScreen() instanceof PauseScreen screen && minecraft.player != null)
         {
-            Component label = Component.translatable("gui.space_race.create.title.name.0").append(" ")
-                    .append(Component.translatable("gui.space_race.create.title.name.1"));
-            event.addListener(Button.builder(label, button -> minecraft.gui.setScreen(new GuiNewSpaceRace(minecraft.player)))
-                    .bounds(Math.max(0, screen.width - 135), Math.max(0, screen.height - 25), 130, 20).build());
+            event.addListener(new GuiElementSpaceRaceButton(screen.width, screen.height,
+                    () -> minecraft.gui.setScreen(new GuiNewSpaceRace(minecraft.player))));
         }
     }
 
