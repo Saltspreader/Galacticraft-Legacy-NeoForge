@@ -35,6 +35,7 @@ import org.joml.Vector3fc;
 public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
 {
     private static final String NAMESPACE = Constants.MOD_ID_PLANETS;
+    private static final float GRAPPLE_GRIP_X = 0.25F;
     private final Part[] parts;
     private final Vector3fc[] extents;
 
@@ -288,26 +289,26 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
 
         if (cameraTransformType == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || cameraTransformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
         {
-            float xTran = cameraTransformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? 0.3F : 0.3F;
-            float yTran = cameraTransformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? 0.2F : -0.2F;
-            float zTran = cameraTransformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? 0.2F : 0.8F;
-            int xRot = cameraTransformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? 180 : 0;
-            Matrix4f ret = new Matrix4f();
-            ret.rotateXYZ((float) Math.toRadians(xRot), 0.0F, 0.0F);
-            ret.scale(0.35F);
-            ret.translate(xTran, yTran, zTran);
-            ret.rotateZ(-Constants.halfPI);
-            return ret;
+            // Seat the handle in the palm with the hook facing forward.
+            return new Matrix4f().translation(0.5F, 0.5F, 0.47F)
+                .rotateZ(-Constants.halfPI)
+                .scale(0.35F)
+                .translate(-GRAPPLE_GRIP_X, 0F, 0F);
         }
 
         if (cameraTransformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || cameraTransformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
         {
-            Matrix4f ret = new Matrix4f().translation(0.49F, 0F, 0F)
-                .rotateY((float) Math.toRadians(45))
-                .translate(0.8F, 0.08F, -0.32F)
-                .scale(1.08F)
-                .rotateY((float) Math.toRadians(-150));
-            return ItemModelTransforms.mirrorHandGrip(ret, cameraTransformType);
+            Matrix4f grip = new Matrix4f().translation(0.80F, 0.34F, 0.50F)
+                .rotateY((float) Math.toRadians(-76))
+                .rotateZ((float) Math.toRadians(-16))
+                .scale(0.95F)
+                .translate(-GRAPPLE_GRIP_X, 0F, 0F);
+            if (cameraTransformType.leftHand())
+            {
+                // Reflect around the hand origin and the mesh's Y symmetry plane.
+                grip.scaleLocal(-1F, 1F, 1F).scale(1F, -1F, 1F).translateLocal(1F, 0F, 0F);
+            }
+            return grip;
         }
 
         if (cameraTransformType == ItemDisplayContext.GROUND)

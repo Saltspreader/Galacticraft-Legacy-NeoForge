@@ -92,8 +92,8 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
         }
         else if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
         {
-            // Positive hand-space Z points down with the raised-arm carry pose.
-            transform.translateLocal(0F, 0F, 0.14F);
+            // Rest the hull closer to the raised hands and slightly forward of the helmet.
+            transform.translateLocal(0F, -0.22F, 0.42F);
             ItemModelTransforms.mirrorHandGrip(transform, context);
         }
         state.appendModelIdentityElement(this);
