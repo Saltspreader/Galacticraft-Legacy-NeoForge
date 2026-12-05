@@ -37,6 +37,7 @@ import micdoodle8.mods.galacticraft.core.client.render.entities.layer.LayerOxyge
 import micdoodle8.mods.galacticraft.core.client.render.entities.layer.LayerFrequencyModule;
 import micdoodle8.mods.galacticraft.planets.asteroids.client.render.item.AsteroidsItemModels;
 import micdoodle8.mods.galacticraft.core.client.render.item.ItemModelBuggy;
+import micdoodle8.mods.galacticraft.core.client.render.item.FlagHandAnimation;
 import micdoodle8.mods.galacticraft.core.client.render.item.LegacyVariantModelProperty;
 import net.minecraft.world.level.block.Blocks;
 import micdoodle8.mods.galacticraft.core.blocks.BlockUnlitTorch;
@@ -400,6 +401,7 @@ public class GalacticraftCore
             RenderLander.register();
             RenderMeteor.register();
             RenderFlag.register();
+            FlagHandAnimation.register(modBus);
             RenderSchematic.register();
             micdoodle8.mods.galacticraft.core.client.render.entities.RenderPlayerGC.register();
             ClientProxyCore.registerBlockColors();

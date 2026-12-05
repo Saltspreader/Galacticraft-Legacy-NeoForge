@@ -37,6 +37,7 @@ import micdoodle8.mods.galacticraft.core.util.PlayerUtil;
 
 public class ItemFlag extends Item implements IHoldableItemCustom, ISortableItem, GCRarity
 {
+    public static final int PLACEMENT_WINDUP_TICKS = 20;
 
     public int placeProgress;
 
@@ -49,7 +50,7 @@ public class ItemFlag extends Item implements IHoldableItemCustom, ISortableItem
     @Override
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft)
     {
-        if (!(entity instanceof Player player) || level.isClientSide() || this.getUseDuration(stack, entity) - timeLeft < 20)
+        if (!(entity instanceof Player player) || level.isClientSide() || this.getUseDuration(stack, entity) - timeLeft < PLACEMENT_WINDUP_TICKS)
         {
             return false;
         }
