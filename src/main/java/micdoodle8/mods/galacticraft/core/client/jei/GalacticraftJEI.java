@@ -20,6 +20,7 @@ import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -27,6 +28,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import micdoodle8.mods.galacticraft.api.recipe.CircuitFabricatorRecipes;
@@ -42,6 +44,7 @@ import micdoodle8.mods.galacticraft.core.GCMachineMenus;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.inventory.ContainerCrafting;
 import micdoodle8.mods.galacticraft.core.items.ItemOxygenTank;
+import micdoodle8.mods.galacticraft.core.recipe.EmergencyKitRecipe;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.blocks.MarsBlocks;
@@ -51,6 +54,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 
 @JeiPlugin
 public final class GalacticraftJEI implements IModPlugin
@@ -108,6 +113,31 @@ public final class GalacticraftJEI implements IModPlugin
                     gui.createDrawableItemStack(category.stations().get().getFirst()),
                     gui.createDrawable(layout.texture(), layout.u(), layout.v(), layout.width(), layout.height())));
         }
+    }
+
+    @Override
+    public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration)
+    {
+        registration.getCraftingCategory().addExtension(EmergencyKitRecipe.class, new ICraftingCategoryExtension<EmergencyKitRecipe>()
+        {
+            @Override
+            public List<SlotDisplay> getIngredients(RecipeHolder<EmergencyKitRecipe> recipe)
+            {
+                return recipe.value().craftingDisplay().ingredients();
+            }
+
+            @Override
+            public int getWidth(RecipeHolder<EmergencyKitRecipe> recipe)
+            {
+                return EmergencyKitRecipe.SIZE;
+            }
+
+            @Override
+            public int getHeight(RecipeHolder<EmergencyKitRecipe> recipe)
+            {
+                return EmergencyKitRecipe.SIZE;
+            }
+        });
     }
 
     @Override

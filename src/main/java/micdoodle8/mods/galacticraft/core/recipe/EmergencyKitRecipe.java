@@ -30,7 +30,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class EmergencyKitRecipe extends CustomRecipe
 {
-    private static final int SIZE = 3;
+    public static final int SIZE = 3;
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
         DeferredRegister.create(Registries.RECIPE_SERIALIZER, Constants.MOD_ID_CORE);
     private static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<EmergencyKitRecipe>> SERIALIZER =
@@ -102,12 +102,17 @@ public final class EmergencyKitRecipe extends CustomRecipe
     @Override
     public List<RecipeDisplay> display()
     {
+        return List.of(this.craftingDisplay());
+    }
+
+    public ShapedCraftingRecipeDisplay craftingDisplay()
+    {
         List<SlotDisplay> slots = ingredients().stream()
             .map(ItemStackTemplate::fromNonEmptyStack)
             .<SlotDisplay>map(SlotDisplay.ItemStackSlotDisplay::new)
             .toList();
-        return List.of(new ShapedCraftingRecipeDisplay(SIZE, SIZE, slots,
+        return new ShapedCraftingRecipeDisplay(SIZE, SIZE, slots,
             new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromNonEmptyStack(output())),
-            new SlotDisplay.ItemSlotDisplay(Blocks.CRAFTING_TABLE.asItem())));
+            new SlotDisplay.ItemSlotDisplay(Blocks.CRAFTING_TABLE.asItem()));
     }
 }
