@@ -212,6 +212,7 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
             ret.rotateZ((float) (-Math.PI / 2.0F));
             ret.rotateX(0.3F);
             ret.translate(trans);
+            ret.translateLocal(0.034F, 0.046F, 0.12F);
             return ret;
         }
 
@@ -259,6 +260,7 @@ public final class RocketItemModel implements SpecialModelRenderer<Void>
             ret.rotateZ((float) (-Math.PI / 2.0F));
             ret.rotateX(0.3F);
             ret.translate(trans);
+            ret.translateLocal(0.025F, -0.023F, 0.08F);
             return ret;
         }
 

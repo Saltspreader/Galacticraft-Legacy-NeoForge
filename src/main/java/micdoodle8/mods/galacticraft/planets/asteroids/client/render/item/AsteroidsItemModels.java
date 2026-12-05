@@ -367,7 +367,7 @@ public final class AsteroidsItemModels implements SpecialModelRenderer<Void>
             ret.translate(trans);
             ret.rotateX((float) -(Math.PI / 2.0F));
             ret.rotateZ((float) (Math.PI));
-            ret.translateLocal(0.07F, 0.16F, 0.28F);
+            ret.translateLocal(0.125F, 0.205F, 0.47F);
             return ItemModelTransforms.mirrorHandGrip(ret, cameraTransformType);
         }
 
