@@ -1,5 +1,5 @@
 {
-  "loader": "forge:obj",
+  "loader": "neoforge:obj",
   "model": "galacticraftplanets:models/tier3rocket.obj",
   "flip_v": true,
   "automatic_culling": false,

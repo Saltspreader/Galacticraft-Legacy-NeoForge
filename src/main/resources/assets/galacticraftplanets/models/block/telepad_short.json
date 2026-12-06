@@ -1,5 +1,5 @@
 {
-  "loader": "forge:obj",
+  "loader": "neoforge:obj",
   "model": "galacticraftplanets:models/block/telepad_short.obj",
   "flip_v": true,
   "automatic_culling": false,
