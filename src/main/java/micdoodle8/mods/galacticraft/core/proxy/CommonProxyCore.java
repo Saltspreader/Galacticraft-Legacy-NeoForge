@@ -68,6 +68,10 @@ public class CommonProxyCore
     {
     }
 
+    public void onConfigurableRecipesUpdated()
+    {
+    }
+
     public void unregisterNetwork(FluidNetwork fluidNetwork)
     {
         if (GCCoreUtil.getEffectiveSide().isServer())

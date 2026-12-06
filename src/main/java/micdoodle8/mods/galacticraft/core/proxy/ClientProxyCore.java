@@ -205,6 +205,15 @@ public class ClientProxyCore extends CommonProxyCore
     }
 
     @Override
+    public void onConfigurableRecipesUpdated()
+    {
+        if (GCCoreUtil.getEffectiveSide() == LogicalSide.CLIENT && CompatibilityManager.modJEILoaded)
+        {
+            TickHandlerClient.updateJEIhiding = true;
+        }
+    }
+
+    @Override
     public void unregisterNetwork(FluidNetwork fluidNetwork)
     {
         super.unregisterNetwork(fluidNetwork);

@@ -9,7 +9,6 @@ package micdoodle8.mods.galacticraft.core.recipe;
 
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.fluid.FluidRegistryLookup;
-import net.neoforged.fml.LogicalSide;
 import micdoodle8.mods.galacticraft.core.util.GCItemData;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -34,10 +33,8 @@ import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.items.ItemBasic;
-import micdoodle8.mods.galacticraft.core.tick.TickHandlerClient;
 import micdoodle8.mods.galacticraft.core.util.CompatibilityManager;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
-import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.util.RecipeUtil;
 import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
@@ -152,8 +149,7 @@ public class RecipeManagerGC
 
     public static void setConfigurableRecipes()
     {
-        if (GCCoreUtil.getEffectiveSide() == LogicalSide.CLIENT && CompatibilityManager.modJEILoaded)
-            TickHandlerClient.updateJEIhiding = true;
+        GalacticraftCore.proxy.onConfigurableRecipesUpdated();
 
         ItemStack meteoricIronIngot = new ItemStack(GCItems.itemBasicMoon, 1);
         boolean doMetalsToOreDict = configSaved_RequireGCmetals && !ConfigManagerCore.recipesRequireGCAdvancedMetals;
