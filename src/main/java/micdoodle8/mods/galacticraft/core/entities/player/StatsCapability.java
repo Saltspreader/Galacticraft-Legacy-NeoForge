@@ -1204,15 +1204,16 @@ public class StatsCapability extends GCPlayerStats
 
             this.unlockedSchematics = new ArrayList<>();
 
-            if (p != null)
+            // The player attachment is still being deserialized. Restore its pages directly
+            // because the unlock event looks up the attachment on the player.
+            ListTag schematicTags = nbt.getListOrEmpty("Schematics");
+            for (int i = 0; i < schematicTags.size(); ++i)
             {
-                for (int i = 0; i < nbt.getListOrEmpty("Schematics").size(); ++i)
+                ISchematicPage page = schematicTags.getCompoundOrEmpty(i).getInt("UnlockedPage")
+                    .map(SchematicRegistry::getMatchingRecipeForID).orElse(null);
+                if (page != null && !this.unlockedSchematics.contains(page))
                 {
-                    final CompoundTag nbttagcompound = nbt.getListOrEmpty("Schematics").getCompoundOrEmpty(i);
-
-                    final int j = nbttagcompound.getIntOr("UnlockedPage", 0);
-
-                    SchematicRegistry.addUnlockedPage(p, SchematicRegistry.getMatchingRecipeForID(j));
+                    this.unlockedSchematics.add(page);
                 }
             }
 
