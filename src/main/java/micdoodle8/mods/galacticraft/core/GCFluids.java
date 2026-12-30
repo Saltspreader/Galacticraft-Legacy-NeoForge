@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.core;
 
 import micdoodle8.mods.galacticraft.core.blocks.BlockFluidGC;
+import micdoodle8.mods.galacticraft.core.fluid.WaterLikeFluidType;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
@@ -129,7 +130,8 @@ public class GCFluids
 
         private Petroleum(String name, String blockName, int density, int viscosity, int tickRate, boolean fuel)
         {
-            this.type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create().density(density).viscosity(viscosity)));
+            this.type = TYPES.register(name, () -> new WaterLikeFluidType(
+                FluidType.Properties.create().density(density).viscosity(viscosity)));
             this.source = FLUIDS.register(name, () -> new BaseFlowingFluid.Source(this.fluidProperties(tickRate)));
             this.flowing = FLUIDS.register("flowing_" + name, () -> new BaseFlowingFluid.Flowing(this.fluidProperties(tickRate)));
             this.block = BLOCKS.register(blockName, () -> new BlockFluidGC(this.source.get(), fuel,

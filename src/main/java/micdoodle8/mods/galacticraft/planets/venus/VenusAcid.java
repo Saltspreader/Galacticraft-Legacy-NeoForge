@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.fluid.WaterLikeFluidType;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import micdoodle8.mods.galacticraft.core.util.DamageSourceGC;
 import micdoodle8.mods.galacticraft.planets.venus.blocks.BlockSulphuricAcid;
@@ -49,7 +50,8 @@ public final class VenusAcid
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, Constants.MOD_ID_PLANETS);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_PLANETS);
 
-    private static final DeferredHolder<FluidType, FluidType> TYPE = TYPES.register(NAME, () -> new FluidType(FluidType.Properties.create().density(6229).viscosity(1400)));
+    private static final DeferredHolder<FluidType, FluidType> TYPE = TYPES.register(NAME,
+        () -> new WaterLikeFluidType(FluidType.Properties.create().density(6229).viscosity(1400)));
     private static final DeferredHolder<Fluid, BaseFlowingFluid.Source> SOURCE = FLUIDS.register(NAME, () -> new BaseFlowingFluid.Source(fluidProperties()));
     private static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING = FLUIDS.register("flowing_" + NAME, () -> new BaseFlowingFluid.Flowing(fluidProperties()));
     public static final DeferredHolder<Block, BlockSulphuricAcid> BLOCK = BLOCKS.register(NAME, () -> new BlockSulphuricAcid(SOURCE.get(),

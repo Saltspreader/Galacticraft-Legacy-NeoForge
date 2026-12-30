@@ -8,13 +8,12 @@
 package micdoodle8.mods.galacticraft.planets.mars;
 
 import micdoodle8.mods.galacticraft.core.Constants;
-import micdoodle8.mods.galacticraft.core.mixin.LivingEntityFluidInvoker;
+import micdoodle8.mods.galacticraft.core.fluid.WaterLikeFluidType;
 import micdoodle8.mods.galacticraft.core.util.BlockUtil;
 import micdoodle8.mods.galacticraft.planets.mars.blocks.BlockSludge;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -22,7 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -42,16 +40,7 @@ public final class MarsSludge
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID_PLANETS);
 
     private static final DeferredHolder<FluidType, FluidType> TYPE = TYPES.register(NAME,
-        () -> new FluidType(FluidType.Properties.create().density(800).viscosity(1500))
-        {
-            @Override
-            public boolean move(LivingEntity entity, Vec3 input, double gravity)
-            {
-                ((LivingEntityFluidInvoker) entity).galacticraft$travelInWater(input, gravity,
-                    entity.getDeltaMovement().y <= 0D, entity.getY());
-                return true;
-            }
-        });
+        () -> new WaterLikeFluidType(FluidType.Properties.create().density(800).viscosity(1500)));
     private static final DeferredHolder<Fluid, BaseFlowingFluid.Source> SOURCE = FLUIDS.register(NAME, () -> new BaseFlowingFluid.Source(fluidProperties()));
     private static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING = FLUIDS.register("flowing_" + NAME, () -> new BaseFlowingFluid.Flowing(fluidProperties()));
     public static final DeferredHolder<Block, BlockSludge> BLOCK = BLOCKS.register(NAME, () -> new BlockSludge(SOURCE.get(),
