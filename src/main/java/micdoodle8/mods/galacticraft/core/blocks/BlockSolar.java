@@ -102,7 +102,7 @@ public class BlockSolar extends BlockTileGC implements net.minecraft.world.level
     public BlockSolar(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.METAL).strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
     }
 
     @Override

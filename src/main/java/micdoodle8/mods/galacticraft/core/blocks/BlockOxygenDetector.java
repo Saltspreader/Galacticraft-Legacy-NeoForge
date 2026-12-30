@@ -40,7 +40,7 @@ public class BlockOxygenDetector extends Block implements EntityBlock, IShiftDes
     public BlockOxygenDetector(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.METAL).strength(1F).sound(SoundType.METAL));
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1F).sound(SoundType.METAL));
         this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false));
     }
 

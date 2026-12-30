@@ -108,7 +108,7 @@ public class BlockPlatform extends Block implements EntityBlock, IPartialSealabl
     public BlockPlatform(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.METAL).strength(1.0F, 10.0F).sound(SoundType.METAL).noOcclusion().dynamicShape());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1.0F, 10.0F).sound(SoundType.METAL).noOcclusion().dynamicShape());
         this.registerDefaultState(this.stateDefinition.any().setValue(CORNER, EnumCorner.NONE));
     }
 

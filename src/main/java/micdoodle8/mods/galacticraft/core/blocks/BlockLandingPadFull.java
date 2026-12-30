@@ -100,7 +100,7 @@ public class BlockLandingPadFull extends BlockAdvanced implements EntityBlock, I
     public BlockLandingPadFull(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.STONE).strength(1.0F, 10.0F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(1.0F, 10.0F).sound(SoundType.METAL).noOcclusion());
 //        this.maxY = 0.25F;
     }
 

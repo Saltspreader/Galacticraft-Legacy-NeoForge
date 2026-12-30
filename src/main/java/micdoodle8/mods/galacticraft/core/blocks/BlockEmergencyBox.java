@@ -63,7 +63,7 @@ public class BlockEmergencyBox extends BlockAdvancedTile implements EntityBlock,
     public BlockEmergencyBox(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.METAL).strength(4.0F, 70F).sound(SoundType.METAL).lightLevel(state -> 15).noOcclusion());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(4.0F, 70F).sound(SoundType.METAL).lightLevel(state -> 15).noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(KIT, false));
     }
 

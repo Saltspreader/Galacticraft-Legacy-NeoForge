@@ -51,7 +51,7 @@ public class BlockOxygenCollector extends BlockAdvanced implements EntityBlock, 
     public BlockOxygenCollector(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.STONE).strength(1.0F, 2.5F).sound(SoundType.METAL));
+            .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(1.0F, 2.5F).sound(SoundType.METAL));
     }
 
     @Override

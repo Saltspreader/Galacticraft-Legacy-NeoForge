@@ -43,7 +43,7 @@ public class BlockCrashedProbe extends BlockTileGC implements ISortableBlock, En
     public BlockCrashedProbe(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.METAL).strength(4.5F, 2.5F).sound(SoundType.METAL).randomTicks().noOcclusion());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(4.5F, 2.5F).sound(SoundType.METAL).randomTicks().noOcclusion());
     }
 
     @Override

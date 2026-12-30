@@ -48,7 +48,7 @@ public class BlockMinerBase extends Block implements EntityBlock, IShiftDescript
     public BlockMinerBase(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.STONE).strength(3.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(3.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
     }
 
     @Override

@@ -108,7 +108,7 @@ public class BlockWalkway extends BlockTransmitter implements EntityBlock, IShif
     protected BlockWalkway(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.METAL).strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion().dynamicShape());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion().dynamicShape());
         this.registerDefaultState(this.stateDefinition.any().setValue(WALKWAY_TYPE, EnumWalkwayType.WALKWAY));
     }
 

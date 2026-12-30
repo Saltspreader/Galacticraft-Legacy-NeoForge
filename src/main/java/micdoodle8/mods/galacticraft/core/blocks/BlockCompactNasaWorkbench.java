@@ -45,7 +45,7 @@ public class BlockCompactNasaWorkbench extends Block implements EntityBlock, ISh
     public BlockCompactNasaWorkbench(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.METAL).strength(2.5F, 2.5F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(2.5F, 2.5F).sound(SoundType.METAL).noOcclusion());
     }
 
     @Override

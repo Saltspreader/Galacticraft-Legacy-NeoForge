@@ -49,7 +49,7 @@ public class BlockTelemetry extends BlockAdvanced implements EntityBlock, IShift
     public BlockTelemetry(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.METAL).strength(1.0F, 2.5F).sound(SoundType.METAL));
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1.0F, 2.5F).sound(SoundType.METAL));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

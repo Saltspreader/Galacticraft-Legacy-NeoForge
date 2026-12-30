@@ -50,7 +50,7 @@ public class BlockOxygenDistributor extends BlockAdvanced implements EntityBlock
     public BlockOxygenDistributor(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.STONE).strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

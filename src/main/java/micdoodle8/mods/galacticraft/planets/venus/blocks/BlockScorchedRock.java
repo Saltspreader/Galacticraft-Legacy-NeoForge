@@ -25,7 +25,7 @@ public class BlockScorchedRock extends Block implements ISortableBlock
     public BlockScorchedRock(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.STONE).strength(0.9F, 0.5F).randomTicks());
+            .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(0.9F, 0.5F).randomTicks());
     }
 
     @Override

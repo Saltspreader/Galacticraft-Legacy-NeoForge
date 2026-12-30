@@ -48,7 +48,7 @@ public class BlockBeamReflector extends BlockAdvanced implements EntityBlock, IS
     public BlockBeamReflector(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.METAL).strength(0.6F, 2.5F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(0.6F, 2.5F).sound(SoundType.METAL).noOcclusion());
     }
 
     @Override

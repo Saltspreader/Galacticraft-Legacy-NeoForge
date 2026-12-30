@@ -54,7 +54,7 @@ public class BlockShortRangeTelepad extends BlockTileGC implements EntityBlock, 
     protected BlockShortRangeTelepad(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.METAL).strength(3.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
     }
 
     @Override

@@ -54,7 +54,7 @@ public class BlockSolarArrayController extends BlockTileGC implements IShiftDesc
     public BlockSolarArrayController(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.METAL).strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1.0F, 2.5F).sound(SoundType.METAL).noOcclusion());
     }
 
     @Override

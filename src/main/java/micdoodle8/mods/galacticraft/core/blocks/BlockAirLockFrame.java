@@ -99,7 +99,7 @@ public class BlockAirLockFrame extends BlockAdvancedTile implements EntityBlock,
     public BlockAirLockFrame(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.STONE).strength(1.0F, 2.5F).sound(SoundType.METAL));
+            .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(1.0F, 2.5F).sound(SoundType.METAL));
         this.registerDefaultState(this.stateDefinition.any().setValue(AIR_LOCK_TYPE, EnumAirLockType.AIR_LOCK_FRAME));
     }
 

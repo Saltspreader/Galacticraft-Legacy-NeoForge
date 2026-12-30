@@ -43,7 +43,7 @@ public class BlockConcealedRedstone extends Block implements ISortableBlock, Leg
     public BlockConcealedRedstone(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_CORE, assetName)
-            .mapColor(MapColor.METAL).strength(1.0F, 3.0F).sound(SoundType.METAL));
+            .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1.0F, 3.0F).sound(SoundType.METAL));
         this.registerDefaultState(this.stateDefinition.any().setValue(POWER, Integer.valueOf(0)));
     }
 

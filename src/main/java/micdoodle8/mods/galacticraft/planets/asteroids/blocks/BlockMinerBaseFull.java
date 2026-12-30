@@ -52,7 +52,7 @@ public class BlockMinerBaseFull extends Block implements EntityBlock
     public BlockMinerBaseFull(String assetName)
     {
         super(BlockUtil.properties(Constants.MOD_ID_PLANETS, assetName)
-            .mapColor(MapColor.STONE).strength(3.0F, 35F).sound(SoundType.METAL).noOcclusion());
+            .mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(3.0F, 35F).sound(SoundType.METAL).noOcclusion());
     }
 
     @Override
