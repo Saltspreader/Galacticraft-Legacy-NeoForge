@@ -1,10 +1,19 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:component",
-    "predicate": "minecraft:custom_data",
-    "value": "{GalacticraftVariant:1}",
-    "on_true": { "type": "minecraft:model", "model": "galacticraftcore:item/meteor_chunk_hot" },
-    "on_false": { "type": "minecraft:model", "model": "galacticraftcore:item/meteor_chunk" }
+    "type": "minecraft:select",
+    "property": "galacticraftcore:legacy_variant",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftcore:item/meteor_chunk_hot"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "galacticraftcore:item/meteor_chunk"
+    }
   }
 }

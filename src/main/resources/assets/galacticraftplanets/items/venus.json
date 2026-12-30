@@ -1,136 +1,103 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:component",
-    "predicate": "minecraft:custom_data",
-    "value": "{GalacticraftVariant:1}",
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "galacticraftplanets:item/venus_rock_1"
-    },
-    "on_false": {
-      "type": "minecraft:condition",
-      "property": "minecraft:component",
-      "predicate": "minecraft:custom_data",
-      "value": "{GalacticraftVariant:2}",
-      "on_true": {
-        "type": "minecraft:model",
-        "model": "galacticraftplanets:item/venus_rock_2"
+    "type": "minecraft:select",
+    "property": "galacticraftcore:legacy_variant",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_rock_1"
+        }
       },
-      "on_false": {
-        "type": "minecraft:condition",
-        "property": "minecraft:component",
-        "predicate": "minecraft:custom_data",
-        "value": "{GalacticraftVariant:3}",
-        "on_true": {
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_rock_2"
+        }
+      },
+      {
+        "when": 3,
+        "model": {
           "type": "minecraft:model",
           "model": "galacticraftplanets:item/venus_rock_3"
-        },
-        "on_false": {
-          "type": "minecraft:condition",
-          "property": "minecraft:component",
-          "predicate": "minecraft:custom_data",
-          "value": "{GalacticraftVariant:4}",
-          "on_true": {
-            "type": "minecraft:model",
-            "model": "galacticraftplanets:item/dungeon_brick_venus_1"
-          },
-          "on_false": {
-            "type": "minecraft:condition",
-            "property": "minecraft:component",
-            "predicate": "minecraft:custom_data",
-            "value": "{GalacticraftVariant:5}",
-            "on_true": {
-              "type": "minecraft:model",
-              "model": "galacticraftplanets:item/dungeon_brick_venus_2"
-            },
-            "on_false": {
-              "type": "minecraft:condition",
-              "property": "minecraft:component",
-              "predicate": "minecraft:custom_data",
-              "value": "{GalacticraftVariant:6}",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "galacticraftplanets:item/venus_ore_aluminum"
-              },
-              "on_false": {
-                "type": "minecraft:condition",
-                "property": "minecraft:component",
-                "predicate": "minecraft:custom_data",
-                "value": "{GalacticraftVariant:7}",
-                "on_true": {
-                  "type": "minecraft:model",
-                  "model": "galacticraftplanets:item/venus_ore_copper"
-                },
-                "on_false": {
-                  "type": "minecraft:condition",
-                  "property": "minecraft:component",
-                  "predicate": "minecraft:custom_data",
-                  "value": "{GalacticraftVariant:8}",
-                  "on_true": {
-                    "type": "minecraft:model",
-                    "model": "galacticraftplanets:item/venus_ore_galena"
-                  },
-                  "on_false": {
-                    "type": "minecraft:condition",
-                    "property": "minecraft:component",
-                    "predicate": "minecraft:custom_data",
-                    "value": "{GalacticraftVariant:9}",
-                    "on_true": {
-                      "type": "minecraft:model",
-                      "model": "galacticraftplanets:item/venus_ore_quartz"
-                    },
-                    "on_false": {
-                      "type": "minecraft:condition",
-                      "property": "minecraft:component",
-                      "predicate": "minecraft:custom_data",
-                      "value": "{GalacticraftVariant:10}",
-                      "on_true": {
-                        "type": "minecraft:model",
-                        "model": "galacticraftplanets:item/venus_ore_silicon"
-                      },
-                      "on_false": {
-                        "type": "minecraft:condition",
-                        "property": "minecraft:component",
-                        "predicate": "minecraft:custom_data",
-                        "value": "{GalacticraftVariant:11}",
-                        "on_true": {
-                          "type": "minecraft:model",
-                          "model": "galacticraftplanets:item/venus_ore_tin"
-                        },
-                        "on_false": {
-                          "type": "minecraft:condition",
-                          "property": "minecraft:component",
-                          "predicate": "minecraft:custom_data",
-                          "value": "{GalacticraftVariant:12}",
-                          "on_true": {
-                            "type": "minecraft:model",
-                            "model": "galacticraftplanets:item/lead_block"
-                          },
-                          "on_false": {
-                            "type": "minecraft:condition",
-                            "property": "minecraft:component",
-                            "predicate": "minecraft:custom_data",
-                            "value": "{GalacticraftVariant:13}",
-                            "on_true": {
-                              "type": "minecraft:model",
-                              "model": "galacticraftplanets:item/venus_ore_solar"
-                            },
-                            "on_false": {
-                              "type": "minecraft:model",
-                              "model": "galacticraftplanets:item/venus_rock_0"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
+        }
+      },
+      {
+        "when": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/dungeon_brick_venus_1"
+        }
+      },
+      {
+        "when": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/dungeon_brick_venus_2"
+        }
+      },
+      {
+        "when": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_ore_aluminum"
+        }
+      },
+      {
+        "when": 7,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_ore_copper"
+        }
+      },
+      {
+        "when": 8,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_ore_galena"
+        }
+      },
+      {
+        "when": 9,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_ore_quartz"
+        }
+      },
+      {
+        "when": 10,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_ore_silicon"
+        }
+      },
+      {
+        "when": 11,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_ore_tin"
+        }
+      },
+      {
+        "when": 12,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/lead_block"
+        }
+      },
+      {
+        "when": 13,
+        "model": {
+          "type": "minecraft:model",
+          "model": "galacticraftplanets:item/venus_ore_solar"
         }
       }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "galacticraftplanets:item/venus_rock_0"
     }
   }
 }
